@@ -1,0 +1,98 @@
+[
+    {
+        "key": "bandit",
+        "name": "bandit",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["survival_roll", "intimidation_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
+    },
+    {
+        "key": "city_guard",
+        "name": "city guard",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["investigation_roll", "melee_attack_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
+    },
+    {
+        "key": "duelist",
+        "name": "duelist",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["acrobatics_roll", "sleight_of_hand_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
+    },
+    {
+        "key": "trained_archer",
+        "name": "trained archer",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["range_attack_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
+    },
+    {
+        "key": "hunter",
+        "name": "hunter",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["nature_roll", "animal_handling_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
+    },
+    {
+        "key": "noble_knight",
+        "name": "noble knight",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["persuasion_roll", "history_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
+    }
+]

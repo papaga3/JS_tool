@@ -1,0 +1,1213 @@
+[
+    {
+        "key": "animate_dead",
+        "name": "Animate Dead",
+        "levels": {"cleric_spell_list": 4, "magic_user_spell_list": 5},
+        "range": "30'",
+        "target": "others",
+        "duration": "special",
+        "effects": [],
+        "description": "Raises corpses as obedient zombies or skeletons: up to 2 HD of undead per caster level each casting. Skeletons have the creature's HD in life (1 for characters); zombies have 1 more. No one can control more than 4 HD of undead per level."
+    },
+    {
+        "key": "animate_objects",
+        "name": "Animate Objects",
+        "levels": {"cleric_spell_list": 6},
+        "range": "100'+10'/level",
+        "target": "others",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": [],
+        "description": "Brings one unattended, non-magical object per caster level (25 lb per level in all) to life to fight for the caster, using the caster's attack bonus: 1d4 damage for small objects, 1d6-1d8 for big ones; animated weapons use their own damage (1d8 at most). They move 10'."
+    },
+    {
+        "key": "anti_magic_shell",
+        "name": "Anti-Magic Shell",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "10' radius",
+        "target": "self",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["anti_magic_shell"],
+        "description": "Suppresses all magic within 10' of the caster, including the caster's own spells and items."
+    },
+    {
+        "key": "blade_barrier",
+        "name": "Blade Barrier",
+        "levels": {"cleric_spell_list": 6},
+        "range": "90'",
+        "target": "others",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": [],
+        "save": {"against": "death_ray", "result": "half", "note": "a creature where it appears avoids all damage on a save"},
+        "description": "A wall or ring of whirling blades up to 20' high. Passing through deals 1d6 per caster level (15d6 at most). Creatures where it appears may jump clear instead with the save. Missiles through it are at -4."
+    },
+    {
+        "key": "bless",
+        "name": "Bless",
+        "levels": {"cleric_spell_list": 2},
+        "range": "50' radius",
+        "target": "self",
+        "duration": {"unit": "minute", "per_level": 1},
+        "effects": ["blessed"],
+        "description": "The caster and allies within 50' gain +1 to attacks, morale and saves against magical fear (+2 to attacks and fear saves from caster level 7).",
+        "reverse": {
+            "name": "Bane",
+            "target": "others",
+            "effects": ["baned"],
+            "description": "Enemies within 50' suffer -1 to attacks, morale and saves against magical fear (-2 to attacks and fear saves from caster level 7)."
+        }
+    },
+    {
+        "key": "charm_animal",
+        "name": "Charm Animal",
+        "levels": {"cleric_spell_list": 2},
+        "range": "60'",
+        "target": "others",
+        "duration": {"unit": "round", "base": "1d4", "per_level": 1},
+        "effects": ["charmed"],
+        "save": {"against": "spells", "result": "negates", "note": "fantastic creatures only; normal and giant animals get no save"},
+        "description": "Charms animals totaling 1 HD per caster level, chosen by the caster, as charm person. It gives no way to talk with them."
+    },
+    {
+        "key": "charm_monster",
+        "name": "Charm Monster",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "30'",
+        "target": "others",
+        "duration": "special",
+        "effects": ["charmed"],
+        "save": {"against": "spells", "result": "negates", "note": "+5 if it already feels threatened"},
+        "description": "As charm person, but for any living creature: 3d6 HD of creatures with 3 HD or less, or one bigger creature. Not undead, constructs or mindless creatures."
+    },
+    {
+        "key": "charm_person",
+        "name": "Charm Person",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "30'",
+        "target": "others",
+        "duration": "special",
+        "effects": ["charmed"],
+        "save": {"against": "spells", "result": "negates", "note": "+5 if it already feels threatened"},
+        "description": "A humanoid of 4 HD or less (any character, or an orc, goblin and so on) sees the caster as a trusted friend. It saves again every day, week or month, for Intelligence 13+, 9-12 or 8 or less."
+    },
+    {
+        "key": "clairvoyance",
+        "name": "Clairvoyance",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "60'",
+        "target": "self",
+        "duration": {"unit": "turn", "base": 12},
+        "effects": ["clairvoyance"],
+        "description": "The caster sees through the eyes of a creature in a chosen spot up to 60' away."
+    },
+    {
+        "key": "cloudkill",
+        "name": "Cloudkill",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "100'+10'/level",
+        "target": "others",
+        "duration": {"unit": "round", "per_level": 6},
+        "effects": [],
+        "save": {"against": "death_ray", "result": "negates", "note": "4+ HD only"},
+        "description": "A 20' cube of poison gas that drifts 10' per round where the caster directs. Living creatures of 3 HD or less die; those of 4+ HD must save or die."
+    },
+    {
+        "key": "commune",
+        "name": "Commune",
+        "levels": {"cleric_spell_list": 5},
+        "range": "self",
+        "target": "self",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["communing"],
+        "description": "After a turn-long ritual, the caster asks one yes-or-no question per caster level of their deity or its servant."
+    },
+    {
+        "key": "confusion",
+        "name": "Confusion",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "280'+10'/level",
+        "target": "others",
+        "duration": {"unit": "round", "base": 2, "per_level": 1},
+        "effects": ["confused"],
+        "save": {"against": "spells", "result": "negates"},
+        "description": "Up to 3d6 living creatures within 30' act at random each round."
+    },
+    {
+        "key": "conjure_elemental",
+        "name": "Conjure Elemental",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "240'",
+        "target": "others",
+        "duration": "special",
+        "effects": [],
+        "description": "Summons an elemental (one of each kind per day) that serves while the caster concentrates on nothing else. If concentration breaks, it attacks the caster, and only dispel magic or dispel evil can banish it."
+    },
+    {
+        "key": "continual_light",
+        "name": "Continual Light",
+        "levels": {"cleric_spell_list": 3, "magic_user_spell_list": 2},
+        "range": "360'",
+        "target": "others",
+        "duration": {"unit": "year", "per_level": 1},
+        "effects": [],
+        "description": "Daylight in a 30' radius (dimmer to 60') on a spot, object or creature. Cast at a creature's eyes, it blinds it (-4 to attacks) unless it saves vs. Death Ray.",
+        "reverse": {
+            "name": "Continual Darkness",
+            "effects": [],
+            "description": "Complete darkness in the same area that overpowers ordinary light. It can blind in the same way."
+        }
+    },
+    {
+        "key": "create_food",
+        "name": "Create Food",
+        "levels": {"cleric_spell_list": 5},
+        "range": "10'",
+        "target": "others",
+        "duration": "permanent",
+        "effects": [],
+        "description": "Bland but nourishing food for 3 people or 1 horse per caster level for a day. It spoils after a day unless purified."
+    },
+    {
+        "key": "create_water",
+        "name": "Create Water",
+        "levels": {"cleric_spell_list": 4},
+        "range": "10'",
+        "target": "others",
+        "duration": "permanent",
+        "effects": [],
+        "description": "One gallon of clean water per caster level, into containers at hand."
+    },
+    {
+        "key": "cure_blindness",
+        "name": "Cure Blindness",
+        "levels": {"cleric_spell_list": 3},
+        "range": "touch",
+        "target": "any",
+        "duration": "instantaneous",
+        "effects": ["blindness_cure"],
+        "description": "Cures blindness from injury or magic (not from a curse).",
+        "reverse": {
+            "name": "Cause Blindness",
+            "target": "others",
+            "duration": "permanent",
+            "effects": ["blinded"],
+            "description": "A touch (melee attack roll) blinds a living creature, with no save."
+        }
+    },
+    {
+        "key": "cure_disease",
+        "name": "Cure Disease",
+        "levels": {"cleric_spell_list": 3},
+        "range": "touch",
+        "target": "any",
+        "duration": "instantaneous",
+        "effects": ["disease_cure"],
+        "description": "Cures all ordinary diseases and parasites. Magical ones may need a higher-level caster.",
+        "reverse": {
+            "name": "Cause Disease",
+            "target": "others",
+            "duration": {"unit": "day", "base": "1d10"},
+            "effects": ["diseased"],
+            "description": "A touch (melee attack roll) gives a living creature a wasting disease for 1d10 days, with no save."
+        }
+    },
+    {
+        "key": "cure_light_wounds",
+        "name": "Cure Light Wounds",
+        "levels": {"cleric_spell_list": 1},
+        "range": "touch",
+        "target": "any",
+        "duration": "instantaneous",
+        "effects": ["healing"],
+        "description": "Heals 1d6+1, read through the Scarlet Heroes damage table on the total. It harms undead instead.",
+        "reverse": {
+            "name": "Cause Light Wounds",
+            "target": "others",
+            "effects": [],
+            "description": "A touch (attack roll; wasted on a miss) deals 1d6+1 damage. It heals undead instead."
+        }
+    },
+    {
+        "key": "cure_serious_wounds",
+        "name": "Cure Serious Wounds",
+        "levels": {"cleric_spell_list": 4},
+        "range": "touch",
+        "target": "any",
+        "duration": "instantaneous",
+        "effects": ["serious_healing"],
+        "description": "Heals 2d6 + 1 per caster level, read through the Scarlet Heroes damage table on the total. It harms undead instead.",
+        "reverse": {
+            "name": "Cause Serious Wounds",
+            "target": "others",
+            "effects": [],
+            "description": "A touch (attack roll; wasted on a miss) deals 2d6 + 1 per caster level damage. It heals undead instead."
+        }
+    },
+    {
+        "key": "darkvision",
+        "name": "Darkvision",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "hour", "per_level": 1},
+        "effects": ["darkvision"],
+        "description": "The subject sees in the dark up to 60'."
+    },
+    {
+        "key": "death_spell",
+        "name": "Death Spell",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "240'",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "save": {"against": "death_ray", "result": "negates"},
+        "description": "Kills up to 3d12 HD of creatures in a 30' radius. Creatures of 8+ HD, undead and constructs are immune."
+    },
+    {
+        "key": "detect_evil",
+        "name": "Detect Evil",
+        "levels": {"cleric_spell_list": 1, "magic_user_spell_list": 2},
+        "range": "60'",
+        "target": "self",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["detecting_evil"],
+        "description": "The caster sees evil creatures and evilly enchanted items within 60' glow.",
+        "reverse": {
+            "name": "Detect Good",
+            "effects": ["detecting_good"],
+            "description": "The caster sees good creatures and holy enchantments within 60' glow."
+        }
+    },
+    {
+        "key": "detect_invisible",
+        "name": "Detect Invisible",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "60'",
+        "target": "self",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["seeing_invisible"],
+        "description": "The caster sees invisible creatures and objects within 60'."
+    },
+    {
+        "key": "detect_magic",
+        "name": "Detect Magic",
+        "levels": {"cleric_spell_list": 1, "magic_user_spell_list": 1},
+        "range": "60'",
+        "target": "self",
+        "duration": {"unit": "turn", "base": 2},
+        "effects": ["detecting_magic"],
+        "description": "The caster sees magic items and creatures within 60' glow."
+    },
+    {
+        "key": "dimension_door",
+        "name": "Dimension Door",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "10'",
+        "target": "any",
+        "duration": "instantaneous",
+        "effects": [],
+        "save": {"against": "spells", "result": "negates", "note": "unwilling targets only"},
+        "description": "Instantly moves the caster or one creature within 10' (with what it carries) to a spot up to 200' + 20' per caster level away. It fails if the spot is inside something solid."
+    },
+    {
+        "key": "disintegrate",
+        "name": "Disintegrate",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "60'",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "save": {"against": "spells", "result": "negates"},
+        "description": "A green ray destroys one creature or object (up to a 10' cube). A creature's gear drops unharmed."
+    },
+    {
+        "key": "dispel_evil",
+        "name": "Dispel Evil",
+        "levels": {"cleric_spell_list": 5},
+        "range": "touch",
+        "target": "self",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["dispelling_evil"],
+        "description": "Protects the caster against creatures from the nether planes and lets them banish one with a hit, or end one of its spells with a touch."
+    },
+    {
+        "key": "dispel_magic",
+        "name": "Dispel Magic",
+        "levels": {"cleric_spell_list": 4, "magic_user_spell_list": 3},
+        "range": "120'",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "Ends spells and potion effects on one creature or object, or in a 20' cube. Effects from casters of the same or lower level end; each level above the caster gives them a 5% chance to resist. Curses, geas and quest are unaffected."
+    },
+    {
+        "key": "feeblemind",
+        "name": "Feeblemind",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "180'",
+        "target": "others",
+        "duration": "permanent",
+        "effects": ["feebleminded"],
+        "save": {"against": "spells", "result": "negates", "note": "-4 for spellcasters"},
+        "description": "Reduces a living creature's Intelligence and Charisma to 1.",
+        "reverse": {
+            "name": "Restoremind",
+            "target": "any",
+            "duration": "instantaneous",
+            "effects": ["mind_restoration"],
+            "description": "Ends feeblemind."
+        }
+    },
+    {
+        "key": "find_traps",
+        "name": "Find Traps",
+        "levels": {"cleric_spell_list": 2},
+        "range": "30'",
+        "target": "self",
+        "duration": {"unit": "turn", "base": 3},
+        "effects": ["finding_traps"],
+        "description": "Traps within 30' glow for the caster."
+    },
+    {
+        "key": "find_the_path",
+        "name": "Find the Path",
+        "levels": {"cleric_spell_list": 6},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["finding_the_path"],
+        "description": "The subject knows the best route to a named place on the same plane, until arriving or the spell ends."
+    },
+    {
+        "key": "fireball",
+        "name": "Fireball",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "100'+10'/level",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "save": {"against": "spells", "result": "half"},
+        "description": "A bead of fire bursts in a 20' radius: 1d6 damage per caster level. Things that burn may catch fire."
+    },
+    {
+        "key": "flesh_to_stone",
+        "name": "Flesh to Stone",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "30'/level",
+        "target": "others",
+        "duration": "permanent",
+        "effects": ["petrified"],
+        "save": {"against": "paralysis", "result": "negates"},
+        "description": "Turns a living creature and its gear to stone.",
+        "reverse": {
+            "name": "Stone to Flesh",
+            "target": "any",
+            "duration": "instantaneous",
+            "effects": ["petrification_cure"],
+            "description": "Restores a petrified creature as it was."
+        }
+    },
+    {
+        "key": "floating_disc",
+        "name": "Floating Disc",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "0",
+        "target": "self",
+        "duration": {"unit": "turn", "base": 5, "per_level": 1},
+        "effects": ["floating_disc"],
+        "description": "An invisible disc of force follows the caster and carries up to 500 lb. Whatever it carries falls when the spell ends."
+    },
+    {
+        "key": "fly",
+        "name": "Fly",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["flying"],
+        "description": "The subject flies at its normal movement rate."
+    },
+    {
+        "key": "geas",
+        "name": "Geas",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "5'/level",
+        "target": "others",
+        "duration": "special",
+        "effects": ["geased"],
+        "save": {"against": "spells", "result": "negates", "note": "an unwilling target, when cast"},
+        "description": "Compels a creature that understands the caster to do or avoid something (nothing obviously suicidal). An open-ended task ends after a day per caster level. Dispel magic doesn't end it.",
+        "reverse": {
+            "name": "Remove Geas",
+            "target": "any",
+            "duration": "instantaneous",
+            "effects": ["geas_removal"],
+            "description": "Ends a geas."
+        }
+    },
+    {
+        "key": "growth_of_animals",
+        "name": "Growth of Animals",
+        "levels": {"cleric_spell_list": 3},
+        "range": "60'+10'/level",
+        "target": "others",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["enlarged_animal"],
+        "save": {"against": "spells", "result": "negates", "note": "unfriendly animals only"},
+        "description": "One animal grows to double size: double damage and +2 AC. It isn't controlled."
+    },
+    {
+        "key": "growth_of_plants",
+        "name": "Growth of Plants",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "120'",
+        "target": "others",
+        "duration": "permanent",
+        "effects": [],
+        "description": "Ordinary plants become a dense tangle over up to 1,000 sq ft per 5 caster levels: movement through it drops to 5' per round (giants: half speed). There must be plants already.",
+        "reverse": {
+            "name": "Shrink Plants",
+            "effects": [],
+            "description": "Clears overgrown plants in the same area, or undoes growth of plants on plant creatures."
+        }
+    },
+    {
+        "key": "hallucinatory_terrain",
+        "name": "Hallucinatory Terrain",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "400'+40'/level",
+        "target": "others",
+        "duration": {"unit": "turn", "per_level": 12},
+        "effects": [],
+        "save": {"against": "spells", "result": "negates", "note": "only for those who try to see through it"},
+        "description": "Makes a 10-yard cube of outdoor terrain per caster level look, sound and smell like another kind of terrain. Takes a turn to cast."
+    },
+    {
+        "key": "haste",
+        "name": "Haste",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "30'+10'/level",
+        "target": "any",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["hasted"],
+        "description": "One creature per caster level moves and attacks twice as often (not spellcasting or wands).",
+        "reverse": {
+            "name": "Slow",
+            "target": "others",
+            "effects": ["slowed"],
+            "save": {"against": "spells", "result": "negates"},
+            "description": "One creature per caster level moves at half speed and attacks every other round. Haste and slow cancel each other."
+        }
+    },
+    {
+        "key": "heal",
+        "name": "Heal",
+        "levels": {"cleric_spell_list": 6},
+        "range": "touch",
+        "target": "any",
+        "duration": "permanent",
+        "effects": ["full_healing"],
+        "description": "Restores all but 1d4 HP and cures blindness, deafness, confusion, disease, feeblemind, nausea and poison. Recoverable ability losses come back; energy drain doesn't. It harms undead instead.",
+        "reverse": {
+            "name": "Harm",
+            "target": "others",
+            "duration": "instantaneous",
+            "effects": [],
+            "description": "A touch (attack roll) leaves a living creature with only 1d4 HP; it can only kill a creature that had fewer HP than that. It heals undead instead."
+        }
+    },
+    {
+        "key": "hold_monster",
+        "name": "Hold Monster",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "180'",
+        "target": "others",
+        "duration": {"unit": "turn", "base": "2d8"},
+        "effects": ["paralyzed"],
+        "save": {"against": "spells", "result": "negates"},
+        "description": "As hold person, but for any living creature."
+    },
+    {
+        "key": "hold_person",
+        "name": "Hold Person",
+        "levels": {"cleric_spell_list": 2, "magic_user_spell_list": 3},
+        "range": "180'",
+        "target": "others",
+        "duration": {"unit": "turn", "base": "2d8"},
+        "effects": ["paralyzed"],
+        "save": {"against": "spells", "result": "negates", "note": "-2 if cast at a single target"},
+        "description": "Paralyzes living humanoids no bigger than an ogre: one target, or 1d4 of a group."
+    },
+    {
+        "key": "hold_portal",
+        "name": "Hold Portal",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "100'+10'/level",
+        "target": "others",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": [],
+        "description": "A door, gate or window stays shut as if locked. Knock or dispel magic opens it."
+    },
+    {
+        "key": "ice_storm",
+        "name": "Ice Storm",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "300'+30'/level",
+        "target": "others",
+        "duration": {"unit": "round", "base": 1},
+        "effects": [],
+        "save": {"against": "spells", "result": "half"},
+        "description": "Hail falls in a 20' radius, 40' high: 5d6 damage (half for cold-resistant creatures), -2 to attacks, half movement, no running or flying."
+    },
+    {
+        "key": "insect_plague",
+        "name": "Insect Plague",
+        "levels": {"cleric_spell_list": 5},
+        "range": "300'+30'/level",
+        "target": "others",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": [],
+        "description": "Summons one locust swarm per 3 caster levels (6 at most), joined into one; it attacks anyone inside."
+    },
+    {
+        "key": "invisibility",
+        "name": "Invisibility",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "hour", "base": 24},
+        "effects": ["invisible"],
+        "description": "The subject and its gear turn invisible until it attacks or casts a spell (or chooses to end it), for at most 24 hours."
+    },
+    {
+        "key": "invisibility_10_radius",
+        "name": "Invisibility 10' Radius",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["invisible"],
+        "description": "As invisibility, for the subject and everyone within 10' when cast; they see each other. Moving more than 10' from the subject ends it for that one."
+    },
+    {
+        "key": "invisible_stalker",
+        "name": "Invisible Stalker",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "0",
+        "target": "others",
+        "duration": "special",
+        "effects": [],
+        "description": "Summons an invisible stalker to carry out a task. It stays until the task is done, it is slain, or dispel evil is cast on it."
+    },
+    {
+        "key": "knock",
+        "name": "Knock",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "30'",
+        "target": "others",
+        "duration": "special",
+        "effects": [],
+        "description": "Undoes one way a door, chest or shackle is secured: unlocks, unbars, unsticks, ends hold portal, or suspends wizard lock for a turn."
+    },
+    {
+        "key": "levitate",
+        "name": "Levitate",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["levitating"],
+        "save": {"against": "spells", "result": "negates", "note": "unwilling targets, after a touch attack"},
+        "description": "The caster makes the subject rise or sink."
+    },
+    {
+        "key": "light",
+        "name": "Light",
+        "levels": {"cleric_spell_list": 1, "magic_user_spell_list": 1},
+        "range": "120'",
+        "target": "others",
+        "duration": {"unit": "turn", "base": 6, "per_level": 1},
+        "effects": [],
+        "description": "Torchlight in a 30' radius on a spot, object or creature. Cast at a creature's eyes, it blinds it unless it saves vs. Death Ray.",
+        "reverse": {
+            "name": "Darkness",
+            "effects": [],
+            "description": "Darkness in the same area that blocks darkvision and ordinary light. It can blind the same way. Light and darkness cancel each other."
+        }
+    },
+    {
+        "key": "lightning_bolt",
+        "name": "Lightning Bolt",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "100'+10'/level",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "save": {"against": "spells", "result": "half"},
+        "description": "A 5'-wide bolt, 60' long: 1d6 damage per caster level. It may bounce off walls."
+    },
+    {
+        "key": "locate_object",
+        "name": "Locate Object",
+        "levels": {"cleric_spell_list": 3, "magic_user_spell_list": 2},
+        "range": "360'",
+        "target": "self",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["locating_object"],
+        "description": "The caster senses where a known object (or the nearest of a kind) is."
+    },
+    {
+        "key": "lower_water",
+        "name": "Lower Water",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "20'/level",
+        "target": "others",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": [],
+        "description": "Lowers water by 2' per caster level in a radius of 10' per level. On water creatures it acts as slow (save vs. Spells)."
+    },
+    {
+        "key": "magic_jar",
+        "name": "Magic Jar",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "60'",
+        "target": "self",
+        "duration": "special",
+        "effects": [],
+        "description": "The caster's spirit moves into a gem nearby and can try each round to possess a living creature in range (it saves vs. Spells). Meanwhile the caster's body lies as if dead. Many risks: see BF."
+    },
+    {
+        "key": "magic_missile",
+        "name": "Magic Missile",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "100'+10'/level",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "An unerring missile deals 1d6+1 damage. One more missile at levels 4, 7, 10 and 13 (5 at most), aimed at one or several visible targets."
+    },
+    {
+        "key": "magic_mouth",
+        "name": "Magic Mouth",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "30'",
+        "target": "others",
+        "duration": "special",
+        "effects": [],
+        "description": "An illusory mouth on an object speaks a message (3 words per caster level) when something seen or heard within 10' per level triggers it."
+    },
+    {
+        "key": "massmorph",
+        "name": "Massmorph",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "100'+10'/level",
+        "target": "any",
+        "duration": {"unit": "hour", "per_level": 1},
+        "effects": ["disguised_as_terrain"],
+        "description": "1d4+1 willing man-sized creatures per 4 caster levels within 120' (the caster may be one) look like part of the terrain while they stay still."
+    },
+    {
+        "key": "mind_reading",
+        "name": "Mind Reading",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "60'",
+        "target": "self",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["mind_reading"],
+        "description": "The caster hears the surface thoughts of creatures in a chosen direction."
+    },
+    {
+        "key": "mirror_image",
+        "name": "Mirror Image",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "self",
+        "target": "self",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["mirror_images"],
+        "description": "Illusory doubles take the blows meant for the caster."
+    },
+    {
+        "key": "neutralize_poison",
+        "name": "Neutralize Poison",
+        "levels": {"cleric_spell_list": 4},
+        "range": "touch",
+        "target": "any",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "Ends poison in a creature or object. A creature killed by poison in the last 10 rounds revives with 1 HP.",
+        "reverse": {
+            "name": "Poison",
+            "target": "others",
+            "effects": ["poison"],
+            "save": {"against": "death_ray", "result": "negates"},
+            "description": "The caster's touch (attack roll) poisons one creature. The touch stays deadly for 1 round per caster level, until used."
+        }
+    },
+    {
+        "key": "passwall",
+        "name": "Passwall",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "30'",
+        "target": "others",
+        "duration": {"unit": "turn", "base": 3},
+        "effects": [],
+        "description": "Opens a passage 10' deep through wood or stone (deeper from level 12). Anyone inside is pushed out when it ends."
+    },
+    {
+        "key": "phantasmal_force",
+        "name": "Phantasmal Force",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "180'",
+        "target": "others",
+        "duration": "concentration",
+        "effects": [],
+        "save": {"against": "spells", "result": "negates", "note": "to see through it, when it seems unlikely"},
+        "description": "A silent visual illusion up to a 20' cube, moving as the caster wills while they concentrate. Illusory monsters have AC 11 and vanish when hit; the harm they seem to do isn't real (victims wake after 2d8 rounds)."
+    },
+    {
+        "key": "polymorph_other",
+        "name": "Polymorph Other",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "30'",
+        "target": "others",
+        "duration": "permanent",
+        "effects": ["transformed"],
+        "save": {"against": "paralysis", "result": "negates", "note": "unwilling targets"},
+        "description": "Turns a living creature into another living creature of no more HD than the caster's level."
+    },
+    {
+        "key": "polymorph_self",
+        "name": "Polymorph Self",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "self",
+        "target": "self",
+        "duration": {"unit": "hour", "per_level": 1},
+        "effects": ["polymorphed"],
+        "description": "The caster takes another living form."
+    },
+    {
+        "key": "projected_image",
+        "name": "Projected Image",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "240'",
+        "target": "self",
+        "duration": {"unit": "turn", "base": 6},
+        "effects": ["projected_image"],
+        "description": "An illusory double of the caster, which seems to speak and cast the caster's spells."
+    },
+    {
+        "key": "protection_from_evil",
+        "name": "Protection from Evil",
+        "levels": {"cleric_spell_list": 1, "magic_user_spell_list": 1},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["protected_from_evil"],
+        "description": "Wards the subject against evil, summoned and extraplanar creatures.",
+        "reverse": {
+            "name": "Protection from Good",
+            "effects": ["protected_from_good"],
+            "description": "Wards the subject against good creatures in the same way."
+        }
+    },
+    {
+        "key": "protection_from_evil_10_radius",
+        "name": "Protection from Evil 10' Radius",
+        "levels": {"cleric_spell_list": 4, "magic_user_spell_list": 3},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["protected_from_evil"],
+        "description": "As protection from evil, for everyone within 10' of the subject.",
+        "reverse": {
+            "name": "Protection from Good 10' Radius",
+            "effects": ["protected_from_good"],
+            "description": "As protection from good, for everyone within 10' of the subject."
+        }
+    },
+    {
+        "key": "protection_from_normal_missiles",
+        "name": "Protection from Normal Missiles",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "self",
+        "target": "self",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["protected_from_missiles"],
+        "description": "Ordinary small missiles can't hurt the caster."
+    },
+    {
+        "key": "purify_food_and_water",
+        "name": "Purify Food and Water",
+        "levels": {"cleric_spell_list": 1},
+        "range": "10'",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "Makes 2 lb of spoiled or poisoned food and drink per caster level safe. Doesn't work on potions."
+    },
+    {
+        "key": "quest",
+        "name": "Quest",
+        "levels": {"cleric_spell_list": 5},
+        "range": "5'/level",
+        "target": "others",
+        "duration": "special",
+        "effects": ["quested"],
+        "save": {"against": "spells", "result": "negates", "note": "an unwilling target, when cast"},
+        "description": "Compels a creature that understands the caster to do or avoid something (nothing obviously suicidal). An open-ended task ends after a day per caster level. Dispel magic doesn't end it.",
+        "reverse": {
+            "name": "Remove Quest",
+            "target": "any",
+            "duration": "instantaneous",
+            "effects": ["quest_removal"],
+            "description": "Ends a quest."
+        }
+    },
+    {
+        "key": "raise_dead",
+        "name": "Raise Dead",
+        "levels": {"cleric_spell_list": 5},
+        "range": "touch",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "Brings back a humanoid dead no more days than the caster's level, if its spirit is willing. It returns with 1 HP per level and permanently loses a level (a 1st-level character becomes a normal man).",
+        "reverse": {
+            "name": "Slay Living",
+            "effects": [],
+            "save": {"against": "spells", "result": "negates", "note": "takes 2d6 damage instead"},
+            "description": "A touch (attack roll) kills any creature unless it saves; on a save it takes 2d6 damage."
+        }
+    },
+    {
+        "key": "read_languages",
+        "name": "Read Languages",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "0",
+        "target": "self",
+        "duration": "special",
+        "effects": ["reading_languages"],
+        "description": "The caster reads ordinary writing in any language: many texts for 1 turn per level, one book for 3 hours per level, or one document for good."
+    },
+    {
+        "key": "read_magic",
+        "name": "Read Magic",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "0",
+        "target": "self",
+        "duration": "permanent",
+        "effects": [],
+        "description": "Lets the caster read one magical text (a spellbook or scroll). Every Magic-User knows it and can prepare it without a spellbook."
+    },
+    {
+        "key": "regenerate",
+        "name": "Regenerate",
+        "levels": {"cleric_spell_list": 6},
+        "range": "touch",
+        "target": "any",
+        "duration": "permanent",
+        "effects": ["regeneration"],
+        "description": "Regrows lost body parts and heals 3d8, read through the Scarlet Heroes damage table on the total."
+    },
+    {
+        "key": "reincarnate",
+        "name": "Reincarnate",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "touch",
+        "target": "others",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "Brings back a humanoid dead up to a week in a new body (rolled on BF's table; most often human, elf, dwarf or halfling). It loses a level and rerolls Strength, Dexterity and Constitution."
+    },
+    {
+        "key": "remove_curse",
+        "name": "Remove Curse",
+        "levels": {"cleric_spell_list": 3, "magic_user_spell_list": 4},
+        "range": "30'",
+        "target": "any",
+        "duration": "instantaneous",
+        "effects": ["curse_removal"],
+        "description": "Ends ordinary curses on a creature.",
+        "reverse": {
+            "name": "Bestow Curse",
+            "target": "others",
+            "duration": "permanent",
+            "effects": ["cursed"],
+            "save": {"against": "spells", "result": "negates"},
+            "description": "Curses a creature: -4 to an ability score, -4 to attacks and saves, or a 50% chance to do nothing each round."
+        }
+    },
+    {
+        "key": "remove_fear",
+        "name": "Remove Fear",
+        "levels": {"cleric_spell_list": 1},
+        "range": "touch",
+        "target": "any",
+        "duration": "instantaneous",
+        "effects": ["fear_removal"],
+        "description": "Calms a creature. If it is under magical fear, it gets a new save at +1 per caster level.",
+        "reverse": {
+            "name": "Cause Fear",
+            "range": "120'",
+            "target": "others",
+            "duration": {"unit": "turn", "base": 2},
+            "effects": ["frightened"],
+            "save": {"against": "spells", "result": "negates", "note": "creatures of 6+ HD are immune"},
+            "description": "One creature flees in fear."
+        }
+    },
+    {
+        "key": "resist_cold",
+        "name": "Resist Cold",
+        "levels": {"cleric_spell_list": 1},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["cold_resistance"],
+        "description": "The subject shrugs off cold."
+    },
+    {
+        "key": "resist_fire",
+        "name": "Resist Fire",
+        "levels": {"cleric_spell_list": 2},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["fire_resistance"],
+        "description": "The subject shrugs off heat and fire."
+    },
+    {
+        "key": "restoration",
+        "name": "Restoration",
+        "levels": {"cleric_spell_list": 6},
+        "range": "touch",
+        "target": "any",
+        "duration": "permanent",
+        "effects": [],
+        "description": "Removes one energy-drain level (two from caster level 16), or restores 2d4 temporarily drained points of one ability (1 point if the loss was permanent)."
+    },
+    {
+        "key": "shield",
+        "name": "Shield",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "self",
+        "target": "self",
+        "duration": {"unit": "round", "base": 5, "per_level": 1},
+        "effects": ["shielded"],
+        "description": "A floating shield of force guards the caster."
+    },
+    {
+        "key": "silence_15_radius",
+        "name": "Silence 15' Radius",
+        "levels": {"cleric_spell_list": 2},
+        "range": "360'",
+        "target": "any",
+        "duration": {"unit": "round", "per_level": 2},
+        "effects": ["silenced"],
+        "save": {"against": "spells", "result": "negates", "note": "an unwilling creature, or the holder of a targeted item"},
+        "description": "Nothing can be heard within 15' of a spot, object or creature: no speech, no spells."
+    },
+    {
+        "key": "sleep",
+        "name": "Sleep",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "90'",
+        "target": "others",
+        "duration": {"unit": "round", "per_level": 5},
+        "effects": ["asleep"],
+        "save": {"against": "spells", "result": "negates"},
+        "description": "Creatures within 30' of a chosen point fall asleep: several of 3 HD or less, or one of 4 HD. 5+ HD, undead and constructs are immune."
+    },
+    {
+        "key": "speak_with_animals",
+        "name": "Speak with Animals",
+        "levels": {"cleric_spell_list": 2},
+        "range": "special",
+        "target": "self",
+        "duration": {"unit": "turn", "per_level": 1, "every_levels": 4},
+        "effects": ["speaking_with_animals"],
+        "description": "The caster can talk with animals."
+    },
+    {
+        "key": "speak_with_dead",
+        "name": "Speak with Dead",
+        "levels": {"cleric_spell_list": 3},
+        "range": "10'",
+        "target": "self",
+        "duration": {"unit": "round", "per_level": 3},
+        "effects": ["speaking_with_dead"],
+        "description": "A corpse with a mouth answers the caster's questions. Once per corpse per week; not undead."
+    },
+    {
+        "key": "speak_with_monsters",
+        "name": "Speak with Monsters",
+        "levels": {"cleric_spell_list": 6},
+        "range": "special",
+        "target": "self",
+        "duration": {"unit": "turn", "per_level": 1, "every_levels": 5},
+        "effects": ["speaking_with_monsters"],
+        "description": "The caster can talk with monsters."
+    },
+    {
+        "key": "speak_with_plants",
+        "name": "Speak with Plants",
+        "levels": {"cleric_spell_list": 4},
+        "range": "20'",
+        "target": "self",
+        "duration": {"unit": "turn", "base": 1},
+        "effects": ["speaking_with_plants"],
+        "description": "The caster can talk with plants."
+    },
+    {
+        "key": "spiritual_hammer",
+        "name": "Spiritual Hammer",
+        "levels": {"cleric_spell_list": 2},
+        "range": "30'",
+        "target": "self",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["spiritual_hammer"],
+        "description": "A hammer of force fights for the caster."
+    },
+    {
+        "key": "sticks_to_snakes",
+        "name": "Sticks to Snakes",
+        "levels": {"cleric_spell_list": 4},
+        "range": "120'",
+        "target": "others",
+        "duration": {"unit": "turn", "base": 6},
+        "effects": [],
+        "description": "Turns sticks into 1d4 HD of ordinary snakes per 4 caster levels, which obey the caster."
+    },
+    {
+        "key": "striking",
+        "name": "Striking",
+        "levels": {"cleric_spell_list": 3},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["striking"],
+        "description": "One weapon strikes harder and counts as magical."
+    },
+    {
+        "key": "telekinesis",
+        "name": "Telekinesis",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "self",
+        "target": "self",
+        "duration": {"unit": "turn", "base": 3},
+        "effects": ["telekinesis"],
+        "description": "The caster moves objects or creatures by thought."
+    },
+    {
+        "key": "teleport",
+        "name": "Teleport",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "self",
+        "target": "self",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "Moves the caster (plus 300 lb of passengers or cargo, +100 lb per level above 10th) up to 100 miles per caster level. How well the caster knows the place sets the risk (BF's table)."
+    },
+    {
+        "key": "true_seeing",
+        "name": "True Seeing",
+        "levels": {"cleric_spell_list": 5},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": ["true_seeing"],
+        "description": "The subject sees things as they really are."
+    },
+    {
+        "key": "ventriloquism",
+        "name": "Ventriloquism",
+        "levels": {"magic_user_spell_list": 1},
+        "range": "60'",
+        "target": "self",
+        "duration": {"unit": "turn", "per_level": 1},
+        "effects": ["throwing_voice"],
+        "description": "The caster throws their voice."
+    },
+    {
+        "key": "wall_of_fire",
+        "name": "Wall of Fire",
+        "levels": {"cleric_spell_list": 5, "magic_user_spell_list": 4},
+        "range": "180'",
+        "target": "others",
+        "duration": {"unit": "round", "per_level": 1},
+        "effects": [],
+        "save": {"against": "spells", "result": "partial", "note": "a creature where it appears takes only the 10' damage on a save"},
+        "description": "A wall (20' long per caster level) or ring of flames up to 20' high. A hot side deals 1d4 within 20' or 2d4 within 10' each round; passing through deals 2d6 + 1 per level. Undead take double. It can be kept up by concentration instead."
+    },
+    {
+        "key": "wall_of_iron",
+        "name": "Wall of Iron",
+        "levels": {"magic_user_spell_list": 6},
+        "range": "90'",
+        "target": "others",
+        "duration": "permanent",
+        "effects": [],
+        "description": "An iron wall: one 10' square, 1\" thick, per caster level. An unsupported wall can topple: 10d6 damage to those under it (save vs. Death Ray to get clear)."
+    },
+    {
+        "key": "wall_of_stone",
+        "name": "Wall of Stone",
+        "levels": {"magic_user_spell_list": 5},
+        "range": "15'/level",
+        "target": "others",
+        "duration": "permanent",
+        "effects": [],
+        "description": "A stone wall: one 10' square, 1' thick, per caster level, bonded to existing stone. It can enclose creatures (save vs. Death Ray to get out first)."
+    },
+    {
+        "key": "water_breathing",
+        "name": "Water Breathing",
+        "levels": {"magic_user_spell_list": 3},
+        "range": "touch",
+        "target": "any",
+        "duration": {"unit": "hour", "per_level": 2},
+        "effects": ["water_breathing"],
+        "description": "Living creatures touched can breathe water (the duration can be split among them)."
+    },
+    {
+        "key": "web",
+        "name": "Web",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "10'/level",
+        "target": "others",
+        "duration": {"unit": "turn", "per_level": 2},
+        "effects": ["entangled"],
+        "save": {"against": "death_ray", "result": "partial", "note": "a success still moves at half speed"},
+        "description": "Fills up to eight 10' cubes with sticky webs anchored to solid things."
+    },
+    {
+        "key": "wizard_eye",
+        "name": "Wizard Eye",
+        "levels": {"magic_user_spell_list": 4},
+        "range": "240'",
+        "target": "self",
+        "duration": {"unit": "turn", "base": 6},
+        "effects": ["wizard_eye"],
+        "description": "The caster sees through an invisible floating eye."
+    },
+    {
+        "key": "wizard_lock",
+        "name": "Wizard Lock",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "20'",
+        "target": "others",
+        "duration": "permanent",
+        "effects": [],
+        "description": "Magically locks a door, gate, window or shutter. The caster, and Magic-Users 3+ levels higher, open it freely; knock suspends it for a turn; dispel magic ends it."
+    },
+    {
+        "key": "word_of_recall",
+        "name": "Word of Recall",
+        "levels": {"cleric_spell_list": 6},
+        "range": "self (special)",
+        "target": "self",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "Instantly returns the caster (with 300 lb of willing passengers or cargo, +100 lb per level above 10th) to a sanctuary chosen when preparing the spell."
+    }
+]

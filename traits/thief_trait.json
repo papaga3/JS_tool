@@ -1,0 +1,146 @@
+[
+    {
+        "key": "assassin",
+        "name": "assassin",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["stealth_roll", "melee_attack_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "burglar",
+        "name": "burglar",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["stealth_roll", "sleight_of_hand_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "con_man",
+        "name": "con man",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["deception_roll", "persuasion_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "investigator",
+        "name": "investigator",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["insight_roll", "investigation_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "grave_robber",
+        "name": "grave robber",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["history_roll", "perception_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "street_performer",
+        "name": "street performer",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["acrobatics_roll", "performance_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "ranger",
+        "name": "ranger",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["survival_roll", "nature_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "sniper",
+        "name": "sniper",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["perception_roll", "range_attack_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "scout",
+        "name": "scout",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["survival_roll", "perception_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    }
+]

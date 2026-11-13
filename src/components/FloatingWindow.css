@@ -1,0 +1,110 @@
+.floating-window {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #f6efdf;
+  border: 2px solid #2b2118;
+  border-radius: 6px;
+  box-shadow: 0 8px 28px rgba(43, 33, 24, 0.45);
+  overflow: hidden;
+}
+.floating-window[hidden] {
+  display: none;
+}
+/* No text selection or iframe/pointer surprises while dragging or resizing. */
+.floating-window-busy {
+  user-select: none;
+}
+
+.fw-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  background: #2b2118;
+  color: #f6efdf;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  flex: none;
+}
+.floating-window-busy .fw-titlebar {
+  cursor: grabbing;
+}
+.fw-title {
+  flex: 1;
+  font-variant: small-caps;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+.fw-close {
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.fw-close:hover,
+.fw-close:focus-visible {
+  background: #a33;
+}
+
+.fw-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+/* The sheet fills the window instead of being a centred page. */
+.fw-body > .character-sheet {
+  max-width: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.fw-resize {
+  position: absolute;
+  touch-action: none;
+}
+.fw-resize-e,
+.fw-resize-w {
+  top: 36px;
+  bottom: 12px;
+  width: 8px;
+  cursor: ew-resize;
+}
+.fw-resize-e {
+  right: 0;
+}
+.fw-resize-w {
+  left: 0;
+}
+.fw-resize-s {
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 8px;
+  cursor: ns-resize;
+}
+.fw-resize-se,
+.fw-resize-sw {
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+}
+.fw-resize-se {
+  right: 0;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 55%, #8a7a62 55%, #8a7a62 65%, transparent 65%, transparent 75%, #8a7a62 75%, #8a7a62 85%, transparent 85%);
+}
+.fw-resize-sw {
+  left: 0;
+  cursor: nesw-resize;
+}

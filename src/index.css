@@ -1,0 +1,20 @@
+:root {
+  font: 16px/1.4 Georgia, 'Times New Roman', serif;
+  color: #2b2118;
+  background: #d9cfba;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0 12px;
+}
+
+.app-status {
+  margin: 48px auto;
+  text-align: center;
+  font-style: italic;
+}
+.app-status-error {
+  color: #a33;
+}

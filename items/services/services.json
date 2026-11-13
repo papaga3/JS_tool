@@ -1,0 +1,38 @@
+[
+    {
+        "key": "assassination",
+        "name": "assassination",
+        "type": "onetime",
+        "cost": [{
+            "commoner": 100000,
+            "noble": 1000000
+        }]
+    },
+    {
+        "key": "bribe",
+        "name": "bribe",
+        "type": "onetime",
+        "cost": [{
+            "minor": 500,
+            "major": 4000
+        }]
+    },
+    {
+        "key": "item_iden",
+        "name": "item identification",
+        "type": "onetime",
+        "cost": [{"normal": 5000}]
+    },
+    {
+        "key": "spell_casting",
+        "name": "Spell casting",
+        "type": "onetime",
+        "cost": [{"minor": 1000, "major": 5000}]
+    },
+    {
+        "key": "ship_passage",
+        "name": "Ship passage",
+        "type": "continuous",
+        "cost": [{"per_day": 200}]
+    }
+]

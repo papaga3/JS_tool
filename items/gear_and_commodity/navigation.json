@@ -1,0 +1,18 @@
+[
+    {
+        "key": "compass",
+        "name": "compass",
+        "type": "navigation",
+        "cost": 10000,
+        "weight": 1,
+        "bonus_speed": 30
+    },
+    {
+        "key": "map",
+        "name": "map",
+        "type": "navigation",
+        "cost": 1000,
+        "weight": 0,
+        "bonus_speed": 10
+    }
+]

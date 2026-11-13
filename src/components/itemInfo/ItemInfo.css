@@ -1,0 +1,69 @@
+/* Anything with an item info window: question-mark cursor (same as the damage-cap note). */
+.has-item-info {
+  cursor: help;
+}
+.has-item-info:focus-visible {
+  outline: 2px solid #a33;
+  outline-offset: -2px;
+}
+
+/* The shared info window (a popover, so it renders above the shop dialog). */
+.item-info {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: 280px;
+  padding: 8px 12px;
+  color: #2b2118;
+  background: #fffaf0;
+  border: 1px solid #2b2118;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(30, 22, 14, 0.3);
+  font: 14px/1.35 Georgia, 'Times New Roman', serif;
+  /* Hover mode must not steal the pointer from the item underneath. */
+  pointer-events: none;
+}
+.item-info-pinned {
+  pointer-events: auto;
+  border-width: 2px;
+}
+
+.item-info-title {
+  font-weight: bold;
+  font-variant: small-caps;
+  font-size: 1.05rem;
+  text-transform: capitalize;
+}
+.item-info-subtitle {
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.75;
+}
+.item-info dl {
+  display: grid;
+  grid-template-columns: max-content auto;
+  column-gap: 12px;
+  row-gap: 2px;
+  margin: 0;
+}
+.item-info dl > div {
+  display: contents;
+}
+.item-info dt {
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+.item-info dd {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.item-info p {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+}
+.item-info-warn {
+  color: #a33;
+  font-style: italic;
+}

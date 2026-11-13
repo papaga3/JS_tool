@@ -1,0 +1,90 @@
+[
+    {
+        "key": "academic",
+        "name": "academic",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["arcana_roll", "history_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "magic_user"
+    },
+    {
+        "key": "apothecary",
+        "name": "apothecary",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["nature_roll", "medicine_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "magic_user"
+    },
+    {
+        "key": "street_magician",
+        "name": "street magician",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["performance_roll", "sleight_of_hand_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "magic_user"
+    },
+    {
+        "key": "temple_mage",
+        "name": "temple mage",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["religion_roll", "insight_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "magic_user"
+    },
+    {
+        "key": "historian",
+        "name": "historian",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["history_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": [
+                {
+                    "money": {
+                        "dice": "1d4",
+                        "cp_per_point": 1000,
+                        "reason": "sold an antique item"
+                    }
+                }
+            ]
+        },
+        "class": "magic_user"
+    }
+]

@@ -1,0 +1,146 @@
+[
+     {
+        "key": "abbot",
+        "name": "abbot",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["religion_roll", "intimidation_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+    {
+        "key": "charisma_prophet",
+        "name": "charisma prophet",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["religion_roll", "persuasion_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+     {
+        "key": "gifted_cantor",
+        "name": "gifted cantor",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["religion_roll", "performance_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+     {
+        "key": "inquisitor",
+        "name": "inquisitor",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["intimidation_roll", "deception_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+     {
+        "key": "hermit",
+        "name": "hermit",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["nature_roll", "insight_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+     {
+        "key": "temple_priest",
+        "name": "temple priest",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["arcana_roll", "religion_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+     {
+        "key": "temple_healer",
+        "name": "temple healer",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["arcana_roll", "medicine_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+     {
+        "key": "warrior_monk",
+        "name": "warrior monk",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["acrobatics_roll", "melee_attack_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+     {
+        "key": "templar",
+        "name": "templar",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["melee_attack_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": [{"max_weapon_damage": "1d8"}]
+        },
+        "class": "cleric"
+    }
+]

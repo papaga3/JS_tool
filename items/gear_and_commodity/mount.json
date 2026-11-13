@@ -1,0 +1,42 @@
+[
+    {
+        "key": "riding_horse",
+        "name": "riding horse",
+        "type": "mount",
+        "cost": 7500,
+        "capacity": 40,
+        "speed": 100
+    },
+    {
+        "key": "draft_horse",
+        "name": "draft horse",
+        "type": "mount",
+        "cost": 12000,
+        "capacity": 100,
+        "speed": 70
+    },
+    {
+        "key": "war_horse",
+        "name": "war horse",
+        "type": "mount",
+        "cost": 20000,
+        "capacity": 80,
+        "speed": 100
+    },
+    {
+        "key": "ox",
+        "name": "ox",
+        "type": "mount",
+        "cost": 2500,
+        "capacity": 120,
+        "speed": 20
+    },
+    {
+        "key": "ox_wagon",
+        "name": "ox wagon",
+        "type": "mount",
+        "cost": 5000,
+        "capacity": 260,
+        "speed": 30
+    }
+]

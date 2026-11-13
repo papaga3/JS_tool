@@ -1,0 +1,209 @@
+import type { Rng } from './dice'
+import { clampThreat, rollThreatOptions, type ThreatOptions } from './threat'
+import { decayCityHeat, newCity, rollHeatCheck, sameCityName, setCityHeat, type City, type CityInput } from './city'
+
+/** The three Scarlet Heroes adventure types (user, 2026-11-13). */
+export const ADVENTURE_TYPES = ['urban', 'dungeon', 'wilderness'] as const
+export type AdventureType = (typeof ADVENTURE_TYPES)[number]
+
+/** Names and one-line descriptions (our own words). */
+export const ADVENTURE_TYPE_INFO: Record<AdventureType, { name: string; description: string }> = {
+  urban: {
+    name: 'Urban',
+    description: 'An investigation in a town or city: follow leads and race a rival to their goal.',
+  },
+  dungeon: {
+    name: 'Dungeon',
+    description: 'Delve into a ruin, cave or lair, one notable location at a time.',
+  },
+  wilderness: {
+    name: 'Wilderness',
+    description: 'Travel the wild lands hex by hex, meeting whatever lives there.',
+  },
+}
+
+/** XP the hero gains for each completed adventure (user rule: SH's 1 XP per adventure). */
+export const ADVENTURE_XP_REWARD = 1
+
+/** Which of the two offered threat levels the player picked. */
+export type ThreatChoice = 'level' | 'random'
+
+export type Adventure = {
+  id: string
+  type: AdventureType
+  /** The adventure's threat level T (≥ 1). */
+  threat: number
+  threatChoice: ThreatChoice
+  /** The hero's level when the adventure began. */
+  heroLevel: number
+  /** ISO timestamp. */
+  startedAt: string
+  /** Urban adventures: the city it takes place in. */
+  cityId?: string
+}
+
+export const isAdventureType = (v: unknown): v is AdventureType =>
+  typeof v === 'string' && (ADVENTURE_TYPES as readonly string[]).includes(v)
+
+/** The two threat options shown on the "new adventure" screen (rolled once per opening). */
+export function newAdventureOptions(heroLevel: number, rng?: Rng): ThreatOptions {
+  return rollThreatOptions(heroLevel, rng)
+}
+
+/** Starts an adventure of the chosen type with the chosen threat option. */
+export function createAdventure(
+  type: AdventureType,
+  options: ThreatOptions,
+  choice: ThreatChoice,
+  heroLevel: number,
+  now: Date = new Date(),
+): Adventure {
+  return {
+    id: crypto.randomUUID(),
+    type,
+    threat: clampThreat(choice === 'level' ? options.byLevel : options.random.threat),
+    threatChoice: choice,
+    heroLevel,
+    startedAt: now.toISOString(),
+  }
+}
+
+/** The hero's XP after completing an adventure. */
+export const xpAfterAdventure = (xp: number): number => xp + ADVENTURE_XP_REWARD
+
+/**
+ * Everything about adventuring that is saved: the running adventure, every city the hero has been to
+ * (persistent, for the future world map) and where the hero is.
+ */
+export type AdventureState = {
+  current: Adventure | null
+  /** Every known city, in the order they were found. */
+  cities: City[]
+  /** The city the hero is in or near (urban adventures happen here); null until one is named. */
+  currentCityId: string | null
+  /** True after a failed heat check: no urban adventures until a wilderness adventure reaches another city. */
+  mustLeave: boolean
+  /** The last end-of-adventure messages (heat check, decay, arrival), for display. */
+  lastLog: string | null
+}
+
+export const EMPTY_ADVENTURE_STATE: AdventureState = {
+  current: null,
+  cities: [],
+  currentCityId: null,
+  mustLeave: false,
+  lastLog: null,
+}
+
+export const findCity = (state: AdventureState, id: string | null | undefined): City | null =>
+  (id && state.cities.find((c) => c.id === id)) || null
+
+export const currentCity = (state: AdventureState): City | null => findCity(state, state.currentCityId)
+
+/** Why an adventure of this type can't start now, or null if it can. */
+export function startProblem(state: AdventureState, type: AdventureType): string | null {
+  if (state.current) return 'An adventure is already running.'
+  if (type === 'urban' && state.mustLeave) {
+    const name = currentCity(state)?.name ?? 'the city'
+    return `The heat drove you out of ${name}. Travel to another city with a wilderness adventure first.`
+  }
+  return null
+}
+
+/** Adds a city, or returns the known one with the same name (its heat is kept). */
+function addCity(cities: City[], input: CityInput): { cities: City[]; city: City; isNew: boolean } {
+  const known = cities.find((c) => sameCityName(c.name, input.name))
+  if (known) return { cities, city: known, isNew: false }
+  const city = newCity(input)
+  return { cities: [...cities, city], city, isNew: true }
+}
+
+/**
+ * Starts an adventure. An urban adventure takes place in the current city: `firstCity` (name and base
+ * heat) sets it when there is none yet. Throws if the adventure can't start (the UI checks startProblem).
+ */
+export function beginAdventure(state: AdventureState, adventure: Adventure, firstCity?: CityInput): AdventureState {
+  const problem = startProblem(state, adventure.type)
+  if (problem) throw new Error(problem)
+  if (adventure.type !== 'urban') return { ...state, current: adventure, lastLog: null }
+  let { cities } = state
+  let city = currentCity(state)
+  if (!city) {
+    if (!firstCity?.name.trim()) throw new Error('An urban adventure needs a city name.')
+    ;({ cities, city } = addCity(cities, firstCity))
+  }
+  return { ...state, cities, currentCityId: city.id, current: { ...adventure, cityId: city.id }, lastLog: null }
+}
+
+/** Changes the current city's heat (DM's discretion, set by hand). */
+export function changeHeat(state: AdventureState, heat: number): AdventureState {
+  const city = currentCity(state)
+  if (!city) return state
+  const next = setCityHeat(city, heat)
+  return next === city ? state : { ...state, cities: state.cities.map((c) => (c.id === city.id ? next : c)) }
+}
+
+/** Where a completed wilderness adventure ended. */
+export type Destination =
+  | { kind: 'stay' }
+  /** A city the hero already knows (not the current one). */
+  | { kind: 'known'; cityId: string }
+  | { kind: 'new'; city: CityInput }
+
+export type EndOptions = {
+  /** Completed (the caller adds XP) or abandoned. Both end the adventure. */
+  completed: boolean
+  /** After a completed wilderness adventure: where the journey ended (default: stay). */
+  destination?: Destination
+}
+
+/**
+ * Ends the running adventure:
+ * 1. After an **urban** adventure (completed or abandoned), the heat check in its city: 1d10 < heat →
+ *    the hero must leave.
+ * 2. **Heat decays by 1** in every city where the adventure did *not* take place (all of them after a
+ *    dungeon or wilderness adventure), down to each city's base heat.
+ * 3. After a **completed wilderness** adventure the hero may arrive in another known city or a new one
+ *    (at its base heat), which lifts "must leave".
+ */
+export function finishAdventure(state: AdventureState, options: EndOptions, rng?: Rng): AdventureState {
+  const adventure = state.current
+  if (!adventure) return state
+  const logs: string[] = []
+  let { mustLeave, currentCityId } = state
+  const here = adventure.type === 'urban' ? findCity(state, adventure.cityId) : null
+
+  if (here) {
+    const check = rollHeatCheck(here, rng)
+    mustLeave = check.mustLeave
+    logs.push(check.log)
+  }
+
+  const cooled: string[] = []
+  let cities = state.cities.map((c) => {
+    if (c.id === here?.id) return c
+    const next = decayCityHeat(c)
+    if (next !== c) cooled.push(`${next.name} ${next.heat}`)
+    return next
+  })
+  if (cooled.length) logs.push(`Heat cools elsewhere: ${cooled.join(', ')}.`)
+
+  const dest = options.destination
+  if (adventure.type === 'wilderness' && options.completed && dest && dest.kind !== 'stay') {
+    let arrived: City | null = null
+    if (dest.kind === 'known') {
+      arrived = cities.find((c) => c.id === dest.cityId) ?? null
+    } else if (dest.city.name.trim()) {
+      const added = addCity(cities, dest.city)
+      cities = added.cities
+      arrived = added.city
+    }
+    if (arrived && arrived.id !== state.currentCityId) {
+      currentCityId = arrived.id
+      mustLeave = false
+      logs.push(`You arrive in ${arrived.name} (heat ${arrived.heat}).`)
+    }
+  }
+
+  return { current: null, cities, currentCityId, mustLeave, lastLog: logs.length ? logs.join(' ') : null }
+}

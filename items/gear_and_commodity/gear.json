@@ -1,0 +1,30 @@
+[
+    {
+        "key": "backpack",
+        "name": "backpack",
+        "type": "container",
+        "cost": 400,
+        "hold": 40
+    },
+    {
+        "key": "belt_pouch",
+        "name": "belt pouch",
+        "type": "container",
+        "cost": 100,
+        "hold": 5
+    },
+    {
+        "key": "large_sack",
+        "name": "large sack",
+        "type": "container",
+        "cost": 100,
+        "hold": 40
+    },
+    {
+        "key": "small_sack",
+        "name": "small sack",
+        "type": "container",
+        "cost": 50,
+        "hold": 20
+    }
+]

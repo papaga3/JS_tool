@@ -1,0 +1,918 @@
+.character-sheet {
+  --ink: #2b2118;
+  --paper: #f6efdf;
+  --rule: #8a7a62;
+
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 24px 32px 32px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px double var(--ink);
+  border-radius: 6px;
+  text-align: left;
+  font-family: Georgia, 'Times New Roman', serif;
+  box-sizing: border-box;
+}
+
+.character-sheet *,
+.character-sheet *::before,
+.character-sheet *::after {
+  box-sizing: border-box;
+}
+
+.character-sheet input,
+.character-sheet textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  padding: 2px 4px;
+  min-width: 0;
+}
+
+.character-sheet input:focus,
+.character-sheet textarea:focus {
+  outline: 2px solid #a33;
+  outline-offset: 1px;
+}
+
+.character-sheet label,
+.character-sheet th,
+.cs-box-title,
+.cs-spells h2 {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+/* Banner / name */
+.cs-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.cs-create {
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  padding: 6px 14px;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.cs-banner input {
+  width: min(480px, 100%);
+  font-size: 1.6rem;
+  text-align: center;
+  border: 2px solid var(--ink);
+  border-radius: 40px;
+  padding: 8px 16px;
+}
+
+/* Layout rows */
+.cs-top,
+.cs-middle {
+  display: grid;
+  /* minmax(0, …) keeps the three columns equal regardless of their content's width */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+/* Treasure | Weapons: weapons span two of the three columns so edges line up with the top row. */
+.cs-middle > .cs-weapons {
+  grid-column: span 2;
+}
+
+/* Boxed areas */
+.cs-box {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--ink);
+  padding: 6px 8px;
+  min-height: 140px;
+}
+.cs-box textarea {
+  flex: 1;
+  border: none;
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Ability scores */
+.cs-abilities table {
+  border-collapse: collapse;
+}
+.cs-abilities th[scope='row'] {
+  text-align: right;
+  padding-right: 12px;
+}
+.cs-abilities td {
+  padding: 3px 0;
+}
+.cs-abilities td input {
+  width: 64px;
+  text-align: center;
+}
+.cs-mod {
+  display: inline-block;
+  width: 64px;
+  margin-left: 8px;
+  border-bottom: 1px solid var(--ink);
+  text-align: center;
+  min-height: 1.5em;
+}
+.cs-abilities th .cs-mod-toggle {
+  margin-left: 12px;
+}
+.cs-mod-toggle {
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 0 10px;
+  margin-left: 8px;
+  cursor: pointer;
+}
+.cs-mod-toggle:hover {
+  background: #dccca8;
+}
+.cs-mod-system {
+  margin: 6px 0 16px;
+  font-size: 0.8rem;
+}
+
+/* label: input lines */
+.cs-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.cs-line label {
+  white-space: nowrap;
+}
+.cs-line input {
+  flex: 1;
+}
+
+/* Label/value blocks: labels get their own column sized to the longest label,
+   so a label can never overlap its value and all values line up. */
+.cs-stats,
+.cs-identity {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 10px;
+  align-items: baseline;
+}
+.cs-stats > .cs-line,
+.cs-identity > .cs-line {
+  display: contents;
+}
+.cs-stats > .cs-line > label,
+.cs-identity > .cs-line > label {
+  text-align: right;
+}
+.cs-stats {
+  align-content: start;
+}
+/* Class, Race, Level, XP stay compact; the Traits box absorbs the remaining height. */
+.cs-identity {
+  grid-template-rows: repeat(4, auto) 1fr;
+}
+.cs-identity > .cs-box {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  margin-top: 6px;
+}
+.cs-level-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* HP: current / max */
+.cs-hp {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.cs-hp input,
+.cs-hp .cs-computed {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.cs-hp > span {
+  font-weight: bold;
+}
+
+/* Treasure: money */
+.cs-money {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 6px 0 4px;
+}
+.cs-money-label {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+.cs-coins {
+  /* Each coin box needs room for ~5 digits; wrap the +/- buttons below rather than squeeze. */
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+}
+.cs-coin input {
+  min-width: 3ch;
+}
+/* one coin: [ 12 ] gp */
+.cs-coin {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-variant: normal;
+  font-weight: normal;
+}
+.cs-coin input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  text-align: right;
+}
+.cs-coin span {
+  font-size: 0.85rem;
+}
+.cs-stepper button[aria-pressed='true'] {
+  background: #c9b68c;
+}
+.cs-money-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.cs-money-prompt {
+  padding: 6px;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+}
+.cs-money-prompt-title {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+.cs-money-actions {
+  flex-basis: 100%;
+  display: flex;
+  gap: 6px;
+}
+.cs-money-prompt .cs-add {
+  margin-top: 0;
+}
+.cs-money-prompt input[aria-invalid='true'] {
+  border-bottom-color: #a33;
+}
+.cs-money-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #a33;
+  font-size: 0.85rem;
+}
+
+/* Calculated (read-only) values */
+.cs-computed {
+  flex: 1;
+  min-height: 1.5em;
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--ink);
+  background: rgba(43, 33, 24, 0.06);
+}
+
+.character-sheet select {
+  flex: 1;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  padding: 2px 0;
+}
+
+/* Level stepper */
+#cs-level {
+  width: 3em;
+  flex: 1;
+}
+.cs-stepper {
+  display: flex;
+  gap: 2px;
+}
+.cs-stepper button {
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+.cs-stepper button:hover:not(:disabled) {
+  background: #dccca8;
+}
+.cs-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Traits box */
+.cs-traits .cs-line label {
+  width: auto;
+}
+.cs-specials {
+  margin: 0 0 4px;
+  padding-left: 18px;
+  font-style: italic;
+}
+
+.cs-overspent {
+  color: #a33;
+  font-weight: bold;
+}
+
+/* Bought traits */
+.cs-trait-list ul {
+  list-style: none;
+  margin: 2px 0 6px;
+  padding: 0;
+}
+.cs-trait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+.cs-trait-name {
+  flex: 1;
+  min-width: 0;
+}
+.cs-trait-bonus {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+.cs-trait-log {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+.cs-trait-blocked {
+  font-size: 0.8rem;
+  color: #a33;
+}
+.cs-trait-level {
+  min-width: 1.2em;
+  text-align: center;
+  font-weight: bold;
+}
+.cs-trait-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.cs-trait-add .cs-add {
+  margin-top: 0;
+  flex: none;
+}
+/* A select is as wide as its longest option (traits show their bonus text): let it shrink to the box. */
+.cs-trait-add select {
+  min-width: 0;
+  width: 0;
+  text-overflow: ellipsis;
+}
+.cs-add:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Weapons */
+.cs-weapons table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.cs-weapons th {
+  text-align: left;
+}
+.cs-weapons th,
+.cs-weapons td {
+  padding: 3px 4px;
+}
+.cs-weapons td input {
+  width: 100%;
+}
+.cs-weapons td:nth-child(2),
+.cs-weapons td:nth-child(3) {
+  width: 18%;
+}
+.cs-weapons td:nth-child(4) {
+  width: 12%;
+}
+.cs-weapons td input {
+  text-transform: none;
+}
+.cs-weapons td:first-child input {
+  text-transform: capitalize;
+}
+
+.cs-add,
+.cs-remove {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cs-add {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+}
+.cs-remove {
+  border: none;
+  padding: 0 6px;
+  font-size: 1.1rem;
+  opacity: 0.5;
+}
+.cs-remove:hover {
+  opacity: 1;
+}
+
+/* Spells */
+.cs-spells {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+.cs-spells h2 {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.cs-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.cs-slots .cs-line output {
+  width: 40px;
+  flex: none;
+  text-align: center;
+}
+.cs-spell-note {
+  font-size: 0.9rem;
+  color: #6b5d48;
+  font-style: italic;
+}
+.cs-spell-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.cs-spell-day .cs-add {
+  margin-top: 0;
+  flex: none;
+}
+.cs-prepared {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 8px 32px;
+}
+.cs-spells h3 {
+  font-variant: small-caps;
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+.cs-spells h3 small {
+  font-variant: normal;
+  font-weight: normal;
+  color: #6b5d48;
+}
+.cs-prepared ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* One line per slot: name, how to cast, Cast. Selects shrink instead of pushing the button down. */
+.cs-prepared-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.character-sheet .cs-prepared-slot select {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.cs-prepared-slot .cs-slot-name,
+.cs-prepared-slot button {
+  flex: none;
+}
+.cs-slot-empty {
+  color: #6b5d48;
+  font-style: italic;
+}
+.cs-slot-used .cs-slot-name {
+  text-decoration: line-through;
+  color: #6b5d48;
+}
+.cs-slot-cast {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #6b5d48;
+}
+.cs-known {
+  margin-top: 12px;
+}
+.cs-known summary {
+  cursor: pointer;
+  font-variant: small-caps;
+  font-weight: bold;
+}
+.cs-known-level ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+@media (max-width: 800px) {
+  .character-sheet {
+    padding: 16px;
+  }
+  .cs-top,
+  .cs-middle,
+  .cs-middle > .cs-weapons {
+    grid-column: auto;
+  }
+}
+
+/* Per-character trait level cap */
+.cs-trait-max {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+.cs-trait-max > span {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+/* XP with next-level hint */
+.cs-xp {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.cs-xp input {
+  flex: 1;
+  min-width: 0;
+}
+.cs-xp-next {
+  font-size: 0.8rem;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* Box title row with an action button (Gear → Shop) */
+.cs-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cs-shop-button {
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 1px 12px;
+  cursor: pointer;
+}
+.cs-shop-button:hover {
+  background: #dccca8;
+}
+
+/* Active status effects */
+.cs-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: -8px 0 16px;
+  font-size: 0.95rem;
+}
+.cs-status-label {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+.cs-status-none {
+  font-style: italic;
+  opacity: 0.7;
+}
+.cs-status ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-effect {
+  padding: 1px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: #e7dcc2;
+  text-transform: capitalize;
+}
+.cs-effect-encumbered {
+  color: #fff;
+  background: #a33;
+  border-color: #7a2020;
+}
+
+.cs-effect-count {
+  font-weight: bold;
+}
+
+/* Owned armor (Gear box): Worn + Inventory sections */
+.cs-armor {
+  margin: 4px 0 6px;
+}
+.cs-armor-title {
+  display: block;
+  margin-top: 6px;
+  font-variant: small-caps;
+  font-weight: bold;
+}
+.cs-armor-empty {
+  margin: 2px 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.75;
+}
+.cs-armor ul {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+.cs-armor li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+.cs-armor-name {
+  flex: 1;
+  min-width: 0;
+  text-transform: capitalize;
+}
+.cs-armor-stat {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.cs-armor-action {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 0 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cs-armor-action:hover:not(:disabled) {
+  background: #dccca8;
+}
+.cs-armor-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cs-armor-restricted .cs-armor-name,
+.cs-armor-restricted .cs-armor-stat {
+  opacity: 0.5;
+}
+.cs-armor-cant {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #a33;
+  cursor: help;
+  white-space: nowrap;
+}
+
+/* Weapon damage reduced by the class's max weapon damage */
+.cs-dmg-capped {
+  display: block;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: #a33;
+  white-space: nowrap;
+  cursor: help;
+}
+
+/* Weapons tray: ⓘ marker for shop-bought weapons (hover / right-click for details) */
+.cs-weapon-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cs-weapon-name-cell input {
+  flex: 1;
+  min-width: 0;
+}
+.cs-info-mark {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  line-height: 1;
+}
+.cs-info-mark:hover {
+  opacity: 1;
+}
+
+.cs-save-error {
+  margin: 4px 0;
+  color: #a33;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.cs-effect-end {
+  margin-left: 4px;
+  padding: 0 2px;
+  font: inherit;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.cs-effect-end:hover,
+.cs-effect-end:focus-visible {
+  opacity: 1;
+}
+.cs-roll-log {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Weapon damage raised by an active effect (e.g. giant strength) */
+.cs-dmg-boosted {
+  display: block;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: #2f6b2f;
+  white-space: nowrap;
+  cursor: help;
+}
+.cs-temp-hd {
+  margin-left: 6px;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #2f6b2f;
+  cursor: help;
+}
+
+/* Adventure line (under Status) */
+.cs-adventure {
+  margin-top: -8px;
+}
+.cs-adventure-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  font-variant: small-caps;
+  font-weight: bold;
+  padding: 2px 12px;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.cs-adventure-area .cs-status {
+  margin-bottom: 8px;
+}
+.cs-adventure-area {
+  margin-bottom: 16px;
+}
+.cs-city-heat {
+  opacity: 0.8;
+}
+.cs-city-leave {
+  padding: 1px 8px;
+  color: #fff;
+  background: #a33a2a;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+.cs-adventure-log {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Heat meter (urban adventures) */
+.heat-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.heat-label {
+  font-variant: small-caps;
+}
+.heat-meter button {
+  width: 1.6em;
+  font: inherit;
+  line-height: 1.1;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.heat-meter button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.heat-bar {
+  display: inline-flex;
+  gap: 2px;
+}
+.heat-seg {
+  width: 10px;
+  height: 14px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: #fffaf0;
+}
+.heat-seg-on {
+  background: linear-gradient(#e0742c, #a33a2a);
+}
+.heat-chance {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.cs-cities {
+  position: relative;
+  font-size: 0.85rem;
+}
+.cs-cities summary {
+  cursor: pointer;
+}
+.cs-cities ul {
+  position: absolute;
+  z-index: 5;
+  margin: 4px 0 0;
+  padding: 6px 12px;
+  list-style: none;
+  white-space: nowrap;
+  background: #fffaf0;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}

@@ -1,0 +1,38 @@
+[
+    {
+        "key": "sling",
+        "name": "sling",
+        "cost": 100,
+        "damage": "1d4",
+        "atk": 0,
+        "weight": 3,
+        "range": 160,
+        "enchantment": 0,
+        "special": [],
+        "attack_roll_stat": ["dexterity"]
+    },
+    {
+        "key": "bow",
+        "name": "bow",
+        "cost": 4000,
+        "damage": "1d8",
+        "atk": 0,
+        "weight": 3,
+        "range": 210,
+        "enchantment": 0,
+        "special": [],
+        "attack_roll_stat": ["dexterity"]
+    },
+    {
+        "key": "crossbow",
+        "name": "crossbow",
+        "cost": 5500,
+        "damage": "1d10",
+        "atk": 0,
+        "weight": 3,
+        "range": 240,
+        "enchantment": 0,
+        "special": [],
+        "attack_roll_stat": ["dexterity"]
+    }
+]

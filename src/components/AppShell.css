@@ -1,0 +1,185 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: 12px;
+  box-sizing: border-box;
+}
+
+/* Tab bar */
+.app-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 8px 12px 0;
+  border-bottom: 2px solid #2b2118;
+  flex: none;
+}
+.app-tabs-maps {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.app-tab {
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  padding: 6px 16px;
+  border: 2px solid #2b2118;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: #c7bba2;
+  color: #2b2118;
+  cursor: pointer;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-tab:hover {
+  background: #e4dac4;
+}
+.app-tab[aria-selected='true'] {
+  background: #f6efdf;
+  margin-bottom: -2px;
+  padding-bottom: 8px;
+}
+.app-tab:focus-visible {
+  outline: 2px solid #a33;
+  outline-offset: 1px;
+}
+/* The sheet tab is a toggle: dark while the window is shown. */
+.app-tab-sheet[aria-pressed='true'] {
+  background: #2b2118;
+  color: #f6efdf;
+}
+
+/* Views */
+.app-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: #f6efdf;
+  border: 2px solid #2b2118;
+  border-top: none;
+}
+.app-view > * {
+  flex: 1;
+  min-width: 0;
+}
+.map-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #efe6d0;
+  background-image:
+    linear-gradient(rgba(138, 122, 98, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 122, 98, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.map-placeholder {
+  font-variant: small-caps;
+  font-size: 1.6rem;
+  color: #8a7a62;
+}
+.view-empty {
+  align-self: center;
+  text-align: center;
+  font-style: italic;
+  color: #5a4a38;
+  padding: 24px;
+}
+
+/* Location view: NPC list on the left, the map on the right */
+.location-view {
+  display: flex;
+}
+.location-view > .map-canvas {
+  flex: 1;
+}
+.npc-list {
+  width: 240px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-right: 2px solid #2b2118;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.npc-list h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-variant: small-caps;
+}
+.npc-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.npc-list li {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #d2c6ac;
+}
+.npc-list li.npc-selected {
+  background: #e4dac4;
+}
+.npc-name {
+  flex: 1;
+  font: inherit;
+  text-align: left;
+  padding: 4px 6px;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.npc-remove {
+  font: inherit;
+  border: none;
+  background: none;
+  color: #8a7a62;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.npc-remove:hover {
+  color: #a33;
+}
+.npc-empty {
+  margin: 0;
+  font-style: italic;
+  color: #5a4a38;
+}
+.npc-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.npc-notes textarea {
+  font: inherit;
+  font-variant: normal;
+  font-weight: normal;
+  resize: vertical;
+}
+.npc-add {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+}
+.npc-add input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+}
+.npc-add button {
+  font: inherit;
+  cursor: pointer;
+}

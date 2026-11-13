@@ -1,0 +1,33 @@
+{
+    "base_unit": "cp",
+    "currencies": [
+        {
+            "key": "pp",
+            "name": "Platinum Pieces",
+            "value_in_cp": 1000,
+            "display": false,
+            "input": false
+        },
+        {
+            "key": "gp",
+            "name": "Gold Pieces",
+            "value_in_cp": 100,
+            "display": true,
+            "input": true
+        },
+        {
+            "key": "sp",
+            "name": "Silver Pieces",
+            "value_in_cp": 10,
+            "display": true,
+            "input": true
+        },
+        {
+            "key": "cp",
+            "name": "Copper Pieces",
+            "value_in_cp": 1,
+            "display": true,
+            "input": true
+        }
+    ]
+}

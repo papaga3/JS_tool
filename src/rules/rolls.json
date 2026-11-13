@@ -1,0 +1,34 @@
+[
+    { "key": "athletics_roll", "name": "athletics roll", "stat": "strength" },
+
+    { "key": "acrobatics_roll", "name": "acrobatics roll", "stat": "dexterity" },
+    { "key": "sleight_of_hand_roll", "name": "sleight of hand roll", "stat": "dexterity" },
+    { "key": "stealth_roll", "name": "stealth roll", "stat": "dexterity" },
+
+    { "key": "arcana_roll", "name": "arcana roll", "stat": "intelligence" },
+    { "key": "history_roll", "name": "history roll", "stat": "intelligence" },
+    { "key": "investigation_roll", "name": "investigation roll", "stat": "intelligence" },
+    { "key": "nature_roll", "name": "nature roll", "stat": "intelligence" },
+    { "key": "religion_roll", "name": "religion roll", "stat": "intelligence" },
+
+    { "key": "animal_handling_roll", "name": "animal handling roll", "stat": "wisdom" },
+    { "key": "insight_roll", "name": "insight roll", "stat": "wisdom" },
+    { "key": "medicine_roll", "name": "medicine roll", "stat": "wisdom" },
+    { "key": "perception_roll", "name": "perception roll", "stat": "wisdom" },
+    { "key": "survival_roll", "name": "survival roll", "stat": "wisdom" },
+
+    { "key": "deception_roll", "name": "deception roll", "stat": "charisma" },
+    { "key": "intimidation_roll", "name": "intimidation roll", "stat": "charisma" },
+    { "key": "performance_roll", "name": "performance roll", "stat": "charisma" },
+    { "key": "persuasion_roll", "name": "persuasion roll", "stat": "charisma" },
+
+    { "key": "melee_attack_roll", "name": "melee attack roll", "stat": "strength", "attack": true },
+    { "key": "range_attack_roll", "name": "ranged attack roll", "stat": "dexterity", "attack": true },
+
+    { "key": "strength_save", "name": "strength save", "stat": "strength" },
+    { "key": "dexterity_save", "name": "dexterity save", "stat": "dexterity" },
+    { "key": "constitution_save", "name": "constitution save", "stat": "constitution" },
+    { "key": "intelligence_save", "name": "intelligence save", "stat": "intelligence" },
+    { "key": "wisdom_save", "name": "wisdom save", "stat": "wisdom" },
+    { "key": "charisma_save", "name": "charisma save", "stat": "charisma" }
+]

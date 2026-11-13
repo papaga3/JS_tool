@@ -1,0 +1,70 @@
+[
+    {
+        "key": "architect",
+        "name": "architect",
+        "cost_per_day": 500,
+        "roll_bonus": 2,
+        "roll_type": ["history_roll", "insight_roll"],
+        "special": []
+    },
+    {
+        "key": "archer",
+        "name": "archer",
+        "cost_per_day": 70,
+        "roll_bonus": 2,
+        "roll_type": ["range_attack_roll"],
+        "special": []
+    },
+    {
+        "key": "guardsman",
+        "name": "guardsman",
+        "cost_per_day": 30,
+        "roll_bonus": 2,
+        "roll_type": ["melee_attack_roll", "survival_roll", "intimidation_roll"],
+        "special": []
+    },
+    {
+        "key": "guide",
+        "name": "guide",
+        "cost_per_day": 30,
+        "roll_bonus": 2,
+        "roll_type": ["survival_roll", "perception_roll"],
+        "special": []
+    },
+    {
+        "key": "harlot",
+        "name": "harlot",
+        "cost_per_day": 20,
+        "roll_bonus": 2,
+        "roll_type": ["persuasion_roll", "deception_roll"],
+        "special": []
+    },
+    {
+        "key": "physician",
+        "name": "physician",
+        "cost_per_day": 200,
+        "roll_bonus": 2,
+        "roll_type": ["survival_roll", "medicine_roll"],
+        "special": []
+    },
+    {
+        "key": "porter",
+        "name": "porter",
+        "cost_per_day": 20,
+        "roll_bonus": 0,
+        "roll_type": [],
+        "special": [{
+            "bonus_stat": {
+                "capacity": 20
+            }
+        }]
+    },
+    {
+        "key": "armorer",
+        "name": "armorer",
+        "cost_per_day": 100,
+        "roll_bonus": 2,
+        "roll_type": ["arcana_roll", "investigation_roll"],
+        "special": []
+    }
+]

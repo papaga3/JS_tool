@@ -1,0 +1,174 @@
+[
+    {
+        "key": "javelin",
+        "name": "javelin",
+        "type": "light_weapon",
+        "isThrowable": true,
+        "throwRange": 60
+    },
+    {
+        "key": "greatsword",
+        "name": "greatsword",
+        "type": "two_handed"
+    },
+    {
+        "key": "pike",
+        "name": "pike",
+        "type": "two_handed"
+    },
+    {
+        "key": "pole_arm",
+        "name": "pole arm",
+        "type": "two_handed"
+    },
+    {
+        "key": "greataxe",
+        "name": "greataxe",
+        "type": "two_handed"
+    },
+    {
+        "key": "sword",
+        "name": "sword",
+        "type": "one_handed"
+    },
+    {
+        "key": "battle_axe",
+        "name": "battle axe",
+        "type": "one_handed"
+    },
+    {
+        "key": "spear",
+        "name": "spear",
+        "type": "one_handed"
+    },
+    {
+        "key": "warhammer",
+        "name": "warhammer",
+        "type": "one_handed"
+    },
+    {
+        "key": "morningstar",
+        "name": "morningstar",
+        "type": "one_handed"
+    },
+    {
+        "key": "rapier",
+        "name": "rapier",
+        "type": "light_weapon"
+    },
+    {
+        "key": "short_sword",
+        "name": "short sword",
+        "type": "light_weapon"
+    },
+    {
+        "key": "light_spear",
+        "name": "light spear",
+        "type": "light_weapon",
+        "isThrowable": true,
+        "throwRange": 60
+    },
+    {
+        "key": "club",
+        "name": "club",
+        "type": "small_weapon"
+    },
+    {
+        "key": "brass_knuckle",
+        "name": "brass knuckle",
+        "type": "small_weapon"
+    },
+    {
+        "key": "knife",
+        "name": "knife",
+        "type": "small_weapon",
+        "isThrowable": true,
+        "throwRange": 30
+    },
+    {
+        "key": "dagger",
+        "name": "dagger",
+        "type": "small_weapon",
+        "isThrowable": true,
+        "throwRange": 30
+    },
+    {
+        "key": "hand_axe",
+        "name": "hand axe",
+        "type": "light_weapon",
+        "isThrowable": true,
+        "throwRange": 30
+    },
+    {
+        "key": "silver_dagger",
+        "name": "silver dagger",
+        "type": "small_weapon",
+        "isThrowable": true,
+        "throwRange": 30,
+        "cost": 2500,
+        "special": [
+            "silver"
+        ]
+    },
+    {
+        "key": "scimitar",
+        "name": "scimitar",
+        "type": "one_handed"
+    },
+    {
+        "key": "mace",
+        "name": "mace",
+        "type": "one_handed"
+    },
+    {
+        "key": "maul",
+        "name": "maul",
+        "type": "two_handed"
+    },
+    {
+        "key": "cudgel",
+        "name": "cudgel",
+        "type": "small_weapon"
+    },
+    {
+        "key": "walking_staff",
+        "name": "walking staff",
+        "type": "small_weapon"
+    },
+    {
+        "key": "quarterstaff",
+        "name": "quarterstaff",
+        "type": "light_weapon"
+    },
+    {
+        "key": "shortbow",
+        "name": "shortbow",
+        "type": "bow",
+        "damage": "1d6",
+        "range": 150,
+        "cost": 1700
+    },
+    {
+        "key": "longbow",
+        "name": "longbow",
+        "type": "bow"
+    },
+    {
+        "key": "light_crossbow",
+        "name": "light crossbow",
+        "type": "crossbow",
+        "damage": "1d6",
+        "range": 180,
+        "cost": 3300
+    },
+    {
+        "key": "heavy_crossbow",
+        "name": "heavy crossbow",
+        "type": "crossbow"
+    },
+    {
+        "key": "sling",
+        "name": "sling",
+        "type": "sling"
+    }
+]

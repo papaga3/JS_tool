@@ -1,0 +1,108 @@
+[
+    {
+        "key": "hard_laborer",
+        "name": "Hard laborer",
+        "bonus": {
+            "per_level_bonus": [{"capacity": 20}],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "noble",
+        "name": "Noble",
+        "bonus": {
+            "per_level_bonus": [],
+            "one_time_bonus": [
+                {
+                    "money": {
+                        "dice": "1d6",
+                        "cp_per_point": 1000,
+                        "reason": "family money"
+                    }
+                }
+            ]
+        },
+        "class": "generic"
+    },
+    {
+        "key": "fleet_footed",
+        "name": "Fleet footed",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["dexterity_save"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "toxic_resistance",
+        "name": "Toxic resistance",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["constitution_save"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "keen_vision",
+        "name": "Keen vision",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["perception_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "strong_body",
+        "name": "Strong body",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["strength_save", "constitution_save"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "strong_mind",
+        "name": "Strong mind",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["intelligence_save", "wisdom_save"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    }
+]

@@ -1,0 +1,34 @@
+[
+    {
+        "key": "leather_armor",
+        "name": "leather armor",
+        "type": "leather_armor",
+        "cost": 2000,
+        "weight": 15,
+        "applyDexBonus": true
+    },
+    {
+        "key": "chain_mail",
+        "name": "chain mail",
+        "type": "chain_armor",
+        "cost": 6000,
+        "weight": 40,
+        "applyDexBonus": false
+    },
+    {
+        "key": "plate_mail",
+        "name": "plate mail",
+        "type": "plate_armor",
+        "cost": 30000,
+        "weight": 50,
+        "applyDexBonus": false
+    },
+    {
+        "key": "shield",
+        "name": "shield",
+        "type": "shield",
+        "cost": 700,
+        "weight": 5,
+        "applyDexBonus": false
+    }
+]

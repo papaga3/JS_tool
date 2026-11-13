@@ -1,0 +1,56 @@
+[
+    {
+        "key": "shield",
+        "name": "shield",
+        "AC": 0,
+        "bonus_AC": 1,
+        "weight": 10,
+        "cost": 500,
+        "applyDexBonus": false
+    },
+    {
+        "key": "leather_armor",
+        "name": "leather armor",
+        "AC": 13,
+        "bonus_AC": 0,
+        "weight": 10,
+        "cost": 1000,
+        "applyDexBonus": true
+    }, 
+    {
+       "key": "scale_armor",
+        "name": "scale armor",
+        "AC": 14,
+        "bonus_AC": 0,
+        "weight": 40,
+        "cost": 6000,
+        "applyDexBonus": false
+    },
+    {
+        "key": "chain_armor",
+        "name": "chain armor",
+        "AC": 15,
+        "bonus_AC": 0,
+        "weight": 30,
+        "cost": 7000,
+        "applyDexBonus": false
+    },
+    {
+        "key": "banded_armor",
+        "name": "banded armor",
+        "AC": 16,
+        "bonus_AC": 0,
+        "weight": 40,
+        "cost": 9000,
+        "applyDexBonus": false
+    },
+    {
+        "key": "plate_armor",
+        "name": "plate armor",
+        "AC": 17,
+        "bonus_AC": 0,
+        "weight": 50,
+        "cost": 60000,
+        "applyDexBonus": false
+    }
+]

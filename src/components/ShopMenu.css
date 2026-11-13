@@ -1,0 +1,266 @@
+.shop {
+  --ink: #2b2118;
+  --paper: #f6efdf;
+  --rule: #8a7a62;
+
+  width: min(900px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px double var(--ink);
+  border-radius: 6px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.shop::backdrop {
+  background: rgba(30, 22, 14, 0.55);
+}
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--ink);
+}
+.shop-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-variant: small-caps;
+  color: var(--ink);
+}
+.shop-purse {
+  flex: 1;
+  font-size: 0.95rem;
+}
+.shop-close {
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--ink);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.shop-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px 16px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.shop-tabs button {
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  padding: 4px 12px;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.shop-tabs button[aria-selected='true'] {
+  background: var(--paper);
+  border-bottom: 1px solid var(--paper);
+}
+.shop-tabs button:focus-visible,
+.shop-buy:focus-visible,
+.shop-close:focus-visible {
+  outline: 2px solid #a33;
+  outline-offset: 1px;
+}
+
+.shop-panel {
+  padding: 12px 16px;
+  overflow: auto;
+  max-height: calc(100vh - 220px);
+}
+
+.shop-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.shop-table th {
+  text-align: left;
+  font-variant: small-caps;
+  border-bottom: 1px solid var(--ink);
+  padding: 4px 8px;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+.shop-table td {
+  padding: 4px 8px;
+  border-bottom: 1px dotted var(--rule);
+  white-space: nowrap;
+}
+.shop-table .shop-name {
+  text-transform: capitalize;
+  white-space: normal;
+}
+.shop-special {
+  font-size: 0.85rem;
+  font-style: italic;
+  text-transform: none;
+}
+.shop-cost {
+  text-align: right;
+}
+
+.shop-buy {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: #e7dcc2;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.shop-buy:hover:not(:disabled) {
+  background: #dccca8;
+}
+.shop-buy:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.shop-empty {
+  margin: 24px 0;
+  text-align: center;
+  font-style: italic;
+}
+
+.shop-status {
+  min-height: 1.4em;
+  margin: 0;
+  padding: 0 16px 12px;
+  font-size: 0.9rem;
+}
+
+/* Weapons tab controls */
+.shop-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.shop-search,
+.shop-controls select {
+  font: inherit;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.shop-search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.shop-search:focus-visible,
+.shop-controls select:focus-visible,
+.shop-sort:focus-visible {
+  outline: 2px solid #a33;
+  outline-offset: 1px;
+}
+.shop-count {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+.shop-sort {
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+}
+.shop-sort-arrow {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+th[aria-sort='ascending'] .shop-sort-arrow,
+th[aria-sort='descending'] .shop-sort-arrow {
+  opacity: 1;
+}
+
+/* Items the hero's class can't equip */
+.shop-row-restricted td:not(:last-child) {
+  opacity: 0.45;
+}
+.shop-restricted {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #a33;
+  cursor: help;
+  white-space: nowrap;
+}
+.shop-note {
+  margin: 0;
+  padding: 6px 16px 0;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.shop-dmg-base {
+  opacity: 0.55;
+}
+
+/* Alternating row bands for legibility (light / dark), plus a hover highlight. */
+.shop-table tbody tr:nth-child(odd) {
+  background: var(--paper);
+}
+.shop-table tbody tr:nth-child(even) {
+  background: #e9dec5;
+}
+.shop-table tbody tr:hover {
+  background: #dccca8;
+}
+
+/* Hirelings tab */
+.shop-section + .shop-section {
+  margin-top: 18px;
+}
+.shop-section h3 {
+  margin: 0 0 4px;
+  font-variant: small-caps;
+  border-bottom: 1px solid var(--rule);
+}
+.shop-section-text {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+.shop-table .shop-benefit {
+  white-space: normal;
+}
+.retainer-menu {
+  width: min(640px, calc(100vw - 48px));
+}
+
+/* Pagination (30 items per page) */
+.shop-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+.shop-pager-range {
+  font-style: italic;
+  opacity: 0.75;
+}
