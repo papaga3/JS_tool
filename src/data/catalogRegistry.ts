@@ -4,6 +4,8 @@ import type { ServiceDefinition } from '../rules/services'
 import type { ResolvedGear } from '../rules/gear'
 import type { ResolvedPotion } from '../rules/potions'
 import type { ResolvedSpell } from '../rules/spells'
+import type { Monster } from '../rules/monsters'
+import type { TerrainType } from '../rules/terrains'
 import type { TraitDefinition } from '../rules/traits'
 import type { ResolvedWeapon, WeaponType } from '../rules/weapons'
 
@@ -33,6 +35,10 @@ export type ItemCatalog = {
   traitIndex: ReadonlyMap<string, TraitDefinition>
   spells: readonly ResolvedSpell[]
   spellIndex: ReadonlyMap<string, ResolvedSpell>
+  monsters: readonly Monster[]
+  monsterIndex: ReadonlyMap<string, Monster>
+  terrains: readonly TerrainType[]
+  terrainIndex: ReadonlyMap<string, TerrainType>
 }
 
 let current: ItemCatalog | null = null

@@ -1,0 +1,10 @@
+[
+  { "key": "fire", "name": "Fire" },
+  { "key": "riot", "name": "Riot" },
+  { "key": "building_collapse", "name": "Building collapse" },
+  { "key": "flood", "name": "Flood" },
+  { "key": "monster_outbreak", "name": "Monster outbreak" },
+  { "key": "plague_outbreak", "name": "Plague outbreak" },
+  { "key": "magical_accident", "name": "Magical accident" },
+  { "key": "explosion", "name": "Explosion" }
+]

@@ -1,0 +1,12 @@
+[
+  { "key": "vermin", "name": "Vermin", "hit_dice": 1, "armor_class": 11, "attack_bonus": 0, "damage": "1d4", "morale": 7, "skill_bonus": 0, "movement": 20, "icon": "rat", "token": "dcss_tiles/monster/animals/grey_rat.png" },
+  { "key": "rabble", "name": "Rabble", "hit_dice": 1, "armor_class": 11, "attack_bonus": 1, "damage": "1d4", "morale": 8, "skill_bonus": 1, "movement": 30, "icon": "bandit", "token": "dcss_tiles/monster/human_slave.png" },
+  { "key": "thug", "name": "Thug", "hit_dice": 1, "armor_class": 12, "attack_bonus": 1, "damage": "1d6", "morale": 8, "skill_bonus": 1, "movement": 30, "icon": "barbarian", "token": "dcss_tiles/monster/human_new.png" },
+  { "key": "soldier", "name": "Soldier", "hit_dice": 1, "armor_class": 14, "attack_bonus": 1, "damage": "1d6", "morale": 8, "skill_bonus": 1, "movement": 20, "icon": "swordman", "token": "dcss_tiles/monster/vault/vault_guard_new.png" },
+  { "key": "veteran", "name": "Veteran", "hit_dice": 2, "armor_class": 15, "attack_bonus": 2, "damage": "1d8", "morale": 9, "skill_bonus": 1, "movement": 20, "icon": "spartan-helmet", "token": "dcss_tiles/monster/vault/vault_sentinel.png" },
+  { "key": "brute", "name": "Brute", "hit_dice": "T+2", "armor_class": 14, "attack_bonus": "T+2", "damage": "1d10", "morale": 10, "skill_bonus": 2, "movement": 20, "icon": "brute", "token": "dcss_tiles/monster/ogre_new.png" },
+  { "key": "sorcerer", "name": "Sorcerer", "hit_dice": "T+2", "armor_class": 12, "attack_bonus": "T", "damage": "1d4", "morale": 9, "skill_bonus": 2, "movement": 30, "caster_class": "Magic User", "icon": "wizard-face", "token": "dcss_tiles/monster/wizard.png" },
+  { "key": "tank", "name": "Tank", "hit_dice": "T+1", "armor_class": 17, "attack_bonus": "T+1", "damage": "1d8", "morale": 10, "skill_bonus": 2, "movement": 20, "icon": "black-knight-helm", "token": "dcss_tiles/monster/vault/vault_warden.png" },
+  { "key": "swarm", "name": "Swarm", "hit_dice": "2T", "armor_class": 11, "attack_bonus": "T", "damage": "1d6", "morale": 9, "skill_bonus": 0, "movement": 30, "icon": "wasp-sting", "token": "dcss_tiles/monster/animals/giant_mosquito.png" },
+  { "key": "elite_slayer", "name": "Elite Slayer", "hit_dice": "T+3", "armor_class": 15, "attack_bonus": "T+4", "damage": "1d8+2", "morale": 11, "skill_bonus": 3, "movement": 30, "icon": "hooded-figure", "token": "dcss_tiles/monster/deep_elf_blademaster.png" }
+]

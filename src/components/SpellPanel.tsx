@@ -1,3 +1,4 @@
+import ItemIcon from './ItemIcon'
 import { useState, type ReactNode } from 'react'
 import { SPELL_LEVEL_LABELS } from '../character/character'
 import type { ClassDefinition } from '../rules/classes'
@@ -139,6 +140,7 @@ export default function SpellPanel({ cls, level, slotsPerDay, prep, spellbook, o
                     return (
                       <li key={i} className={`cs-prepared-slot${slot.used ? ' cs-slot-used' : ''}`}>
                         <span {...bindItemInfo(spellInfo(spell, cls))} className="cs-slot-name has-item-info">
+                          <ItemIcon category="spells" itemKey={spell.key} size={18} />
                           {spell.name}
                           {spell.reverse ? '*' : ''}
                         </span>
@@ -241,6 +243,7 @@ function SpellGroup({ level, spells, cls }: { level: number; spells: ResolvedSpe
       <ul>
         {spells.map((s) => (
           <li key={s.key} {...bindItemInfo(spellInfo(s, cls))} className="has-item-info">
+            <ItemIcon category="spells" itemKey={s.key} size={18} />
             {s.name}
             {s.reverse && <span title={`Reversible: ${s.reverse.name}`}>*</span>}
           </li>
@@ -256,7 +259,7 @@ function SpellInfoMark({ spell, cls }: { spell: ResolvedSpell; cls: ClassDefinit
   const bindings = bindItemInfo(spellInfo(spell, cls))
   return (
     <span {...bindings} className={`${bindings.className} cs-info-mark`} aria-label={`${spell.name} details`} role="button">
-      ⓘ
+      <ItemIcon category="spells" itemKey={spell.key} size={18} fallback="ⓘ" />
     </span>
   )
 }

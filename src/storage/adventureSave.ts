@@ -1,5 +1,7 @@
 import { EMPTY_ADVENTURE_STATE, isAdventureType, type Adventure, type AdventureState } from '../rules/adventure'
 import { clampHeat, type City } from '../rules/city'
+import { readPlot } from './plotSave'
+import { readScenes } from './sceneSave'
 import type { SaveStore } from './store'
 
 /**
@@ -19,6 +21,8 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
 function readAdventure(v: unknown): Adventure | null {
   if (!isObject(v)) return null
   const { id, type, threat, threatChoice, heroLevel, startedAt, cityId } = v
+  const plot = type === 'urban' ? readPlot(v.plot) : null
+  const scenes = type === 'urban' ? readScenes(v.scenes) : null
   if (typeof id !== 'string' || !isAdventureType(type)) return null
   if (typeof threat !== 'number' || !Number.isInteger(threat) || threat < 1) return null
   if (threatChoice !== 'level' && threatChoice !== 'random') return null
@@ -31,6 +35,8 @@ function readAdventure(v: unknown): Adventure | null {
     heroLevel,
     startedAt,
     ...(typeof cityId === 'string' ? { cityId } : {}),
+    ...(plot ? { plot } : {}),
+    ...(scenes ? { scenes } : {}),
   }
 }
 
@@ -77,6 +83,10 @@ export function readAdventureState(stored: unknown): AdventureState | null {
     currentCityId,
     mustLeave: currentCityId !== null && data.mustLeave === true,
     lastLog: typeof data.lastLog === 'string' ? data.lastLog : null,
+    defyDeathCount:
+      typeof data.defyDeathCount === 'number' && Number.isInteger(data.defyDeathCount) && data.defyDeathCount >= 0
+        ? data.defyDeathCount
+        : 0,
   }
 }
 

@@ -1,0 +1,3197 @@
+[
+  {
+    "key": "ant_giant",
+    "terrains": [
+      "desert",
+      "plains",
+      "forest",
+      "hills",
+      "jungle",
+      "jungle_hills",
+      "dungeon"
+    ],
+    "encounter_level": 5,
+    "frequency": 3
+  },
+  {
+    "key": "ape_carnivorous",
+    "terrains": [
+      "dungeon",
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 2
+  },
+  {
+    "key": "basilisk_common",
+    "terrains": [
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "basilisk_greater",
+    "terrains": [
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "bat",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "giant_bat",
+    "terrains": [
+      "desert",
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "mountains",
+      "snowy_plains",
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 5
+  },
+  {
+    "key": "bear_cave",
+    "terrains": [
+      "forest",
+      "hills",
+      "mountains",
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 8,
+    "frequency": 5
+  },
+  {
+    "key": "bear_grizzly_or_brown",
+    "terrains": [
+      "plains",
+      "forest",
+      "hills",
+      "mountains"
+    ],
+    "encounter_level": 6,
+    "frequency": 3
+  },
+  {
+    "key": "bear_polar",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "freshwater",
+      "forest",
+      "hills",
+      "mountains",
+      "plains"
+    ],
+    "encounter_level": 7,
+    "frequency": 2
+  },
+  {
+    "key": "bee_giant",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 3
+  },
+  {
+    "key": "beetle_giant_fire",
+    "terrains": [
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 2,
+    "frequency": 13
+  },
+  {
+    "key": "beetle_giant_tiger",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "dungeon"
+    ],
+    "encounter_level": 4,
+    "frequency": 13
+  },
+  {
+    "key": "blink_dog_flicker_beast",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "blood_rose_hd_2",
+    "terrains": [
+      "forest",
+      "hills",
+      "plains"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "blood_rose_hd_3",
+    "terrains": [
+      "forest",
+      "hills",
+      "plains"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "blood_rose_hd_4",
+    "terrains": [
+      "forest",
+      "hills",
+      "plains"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "boar",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "snowy_plains",
+      "snowy_forest",
+      "snowy_hills",
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills"
+    ],
+    "encounter_level": 4,
+    "frequency": 13
+  },
+  {
+    "key": "bugbear",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 4,
+    "frequency": 13
+  },
+  {
+    "key": "caecilia_giant",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 7,
+    "frequency": 4
+  },
+  {
+    "key": "cave_locust_giant",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 3,
+    "frequency": 3
+  },
+  {
+    "key": "centaur",
+    "terrains": [
+      "forest",
+      "hills",
+      "plains"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "centipede_giant",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "cheetah",
+    "terrains": [
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 2
+  },
+  {
+    "key": "chimera",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "hills",
+      "mountains",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 10,
+    "frequency": 13
+  },
+  {
+    "key": "cockatrice",
+    "terrains": [
+      "dungeon",
+      "freshwater",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 6,
+    "frequency": 13
+  },
+  {
+    "key": "crab_giant",
+    "terrains": [
+      "swamp",
+      "jungle_swamp",
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 4,
+    "frequency": 3
+  },
+  {
+    "key": "crocodile",
+    "terrains": [
+      "swamp",
+      "jungle_swamp",
+      "freshwater"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "crocodile_large",
+    "terrains": [
+      "swamp",
+      "jungle_swamp",
+      "freshwater"
+    ],
+    "encounter_level": 7,
+    "frequency": 1
+  },
+  {
+    "key": "crocodile_giant",
+    "terrains": [
+      "swamp",
+      "jungle_swamp",
+      "freshwater"
+    ],
+    "encounter_level": 16,
+    "frequency": 3
+  },
+  {
+    "key": "dinosaur_deinonychus",
+    "terrains": [
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 4,
+    "frequency": 1
+  },
+  {
+    "key": "dinosaur_pterodactyl",
+    "terrains": [
+      "jungle_mountains",
+      "jungle_hills",
+      "jungle",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "dinosaur_pteranodon",
+    "terrains": [
+      "jungle_mountains",
+      "jungle_hills",
+      "jungle",
+      "jungle_swamp"
+    ],
+    "encounter_level": 6,
+    "frequency": 13
+  },
+  {
+    "key": "dinosaur_stegosaurus",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 12,
+    "frequency": 13
+  },
+  {
+    "key": "dinosaur_triceratops",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 12,
+    "frequency": 13
+  },
+  {
+    "key": "dinosaur_tyrannosaurus_rex",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 19,
+    "frequency": 4
+  },
+  {
+    "key": "dog",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 2,
+    "frequency": 13
+  },
+  {
+    "key": "dog_riding",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "desert",
+      "swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 4
+  },
+  {
+    "key": "doppleganger",
+    "terrains": [
+      "snowy_mountains",
+      "dungeon",
+      "mountains",
+      "swamp",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "camel",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_plains",
+      "desert",
+      "forest",
+      "hills",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "donkey",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "horse_draft",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 4,
+    "frequency": 13
+  },
+  {
+    "key": "horse_riding",
+    "terrains": [
+      "desert",
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "mountains",
+      "snowy_plains",
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "horse_war",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 4,
+    "frequency": 4
+  },
+  {
+    "key": "mule",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "pony",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 4
+  },
+  {
+    "key": "dragon_forest_green_dragon",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "dungeon",
+      "freshwater",
+      "forest",
+      "hills",
+      "swamp",
+      "sea",
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 2
+  },
+  {
+    "key": "dragon_ice_white_dragon",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "freshwater",
+      "desert",
+      "swamp"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "dragon_mountain_red_dragon",
+    "terrains": [
+      "dungeon",
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "freshwater",
+      "forest",
+      "hills",
+      "mountains",
+      "sea",
+      "jungle",
+      "jungle_mountains"
+    ],
+    "encounter_level": 11,
+    "frequency": 2
+  },
+  {
+    "key": "dragon_sea_gray_dragon",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 9,
+    "frequency": 3
+  },
+  {
+    "key": "dragon_swamp_black_dragon",
+    "terrains": [
+      "dungeon",
+      "freshwater",
+      "mountains",
+      "swamp",
+      "sea",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 8,
+    "frequency": 2
+  },
+  {
+    "key": "dragon_turtle",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 31,
+    "frequency": 2
+  },
+  {
+    "key": "dryad",
+    "terrains": [
+      "forest"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "eagle_giant",
+    "terrains": [
+      "forest",
+      "hills",
+      "mountains",
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 5,
+    "frequency": 3
+  },
+  {
+    "key": "efreeti",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 11,
+    "frequency": 13
+  },
+  {
+    "key": "elemental_air_staff",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_air_device",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_air_spell",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_earth_staff",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_earth_device",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_earth_spell",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_fire_staff",
+    "terrains": [
+      "desert",
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_fire_device",
+    "terrains": [
+      "desert",
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_fire_spell",
+    "terrains": [
+      "desert",
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_water_staff",
+    "terrains": [
+      "dungeon",
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_water_device",
+    "terrains": [
+      "dungeon",
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elemental_water_spell",
+    "terrains": [
+      "dungeon",
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 13,
+    "frequency": 1
+  },
+  {
+    "key": "elephant_asiatic",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 13
+  },
+  {
+    "key": "elephant_african",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 13
+  },
+  {
+    "key": "fish_giant_barracuda",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 10,
+    "frequency": 3
+  },
+  {
+    "key": "fish_huge_barracuda",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 6,
+    "frequency": 3
+  },
+  {
+    "key": "fish_giant_bass",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 3,
+    "frequency": 3
+  },
+  {
+    "key": "fish_giant_catfish",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 9,
+    "frequency": 3
+  },
+  {
+    "key": "fish_giant_piranha",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 5,
+    "frequency": 3
+  },
+  {
+    "key": "fly_giant",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 2
+  },
+  {
+    "key": "frog_giant_and_toad_giant",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "jungle_swamp",
+      "jungle",
+      "dungeon",
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 3,
+    "frequency": 5
+  },
+  {
+    "key": "gargoyle",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "dungeon",
+      "freshwater",
+      "forest",
+      "mountains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "ghost",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 11,
+    "frequency": 1
+  },
+  {
+    "key": "ghoul",
+    "terrains": [
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "ghast",
+    "terrains": [
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 2
+  },
+  {
+    "key": "giant_cloud",
+    "terrains": [
+      "snowy_hills",
+      "snowy_mountains",
+      "hills",
+      "mountains",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 13,
+    "frequency": 2
+  },
+  {
+    "key": "giant_cyclops",
+    "terrains": [
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon",
+      "hills",
+      "mountains",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 14,
+    "frequency": 2
+  },
+  {
+    "key": "giant_fire",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 12,
+    "frequency": 2
+  },
+  {
+    "key": "giant_frost",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains"
+    ],
+    "encounter_level": 11,
+    "frequency": 2
+  },
+  {
+    "key": "giant_hill",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 2
+  },
+  {
+    "key": "giant_stone",
+    "terrains": [
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon",
+      "hills",
+      "mountains",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 10,
+    "frequency": 2
+  },
+  {
+    "key": "giant_storm",
+    "terrains": [
+      "snowy_mountains",
+      "freshwater",
+      "mountains",
+      "sea",
+      "jungle_mountains"
+    ],
+    "encounter_level": 16,
+    "frequency": 2
+  },
+  {
+    "key": "gnoll",
+    "terrains": [
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "gnome",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 1,
+    "frequency": 2
+  },
+  {
+    "key": "goblin",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "golem_amber",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 11,
+    "frequency": 1
+  },
+  {
+    "key": "golem_bone",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 9,
+    "frequency": 1
+  },
+  {
+    "key": "golem_bronze",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 21,
+    "frequency": 1
+  },
+  {
+    "key": "golem_clay",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 12,
+    "frequency": 4
+  },
+  {
+    "key": "golem_flesh",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "golem_iron",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 18,
+    "frequency": 4
+  },
+  {
+    "key": "golem_stone",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 15,
+    "frequency": 4
+  },
+  {
+    "key": "golem_wood",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "gorgon",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 13
+  },
+  {
+    "key": "griffon",
+    "terrains": [
+      "snowy_hills",
+      "snowy_mountains",
+      "freshwater",
+      "desert",
+      "hills",
+      "mountains",
+      "sea",
+      "jungle_mountains"
+    ],
+    "encounter_level": 8,
+    "frequency": 13
+  },
+  {
+    "key": "antelope",
+    "terrains": [
+      "forest",
+      "hills",
+      "plains"
+    ],
+    "encounter_level": 2,
+    "frequency": 13
+  },
+  {
+    "key": "hangman_tree",
+    "terrains": [
+      "forest",
+      "hills",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 6,
+    "frequency": 1
+  },
+  {
+    "key": "harpy",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "freshwater",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "sea",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "hawk",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "freshwater",
+      "desert",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "sea",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 2
+  },
+  {
+    "key": "hawk_giant",
+    "terrains": [
+      "desert",
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "mountains",
+      "snowy_plains",
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "jungle",
+      "jungle_hills",
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 5,
+    "frequency": 3
+  },
+  {
+    "key": "hellhound_3_hd",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "hills",
+      "mountains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "hellhound_4_hd",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "hills",
+      "mountains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "hellhound_5_hd",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "hills",
+      "mountains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "hellhound_6_hd",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "hills",
+      "mountains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "hellhound_7_hd",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "hills",
+      "mountains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "hippogriff",
+    "terrains": [
+      "snowy_hills",
+      "snowy_mountains",
+      "freshwater",
+      "hills",
+      "mountains",
+      "sea",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 4,
+    "frequency": 13
+  },
+  {
+    "key": "hobgoblin",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "hydra_5_heads",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "hydra_6_heads",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "hydra_7_heads",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "hydra_8_heads",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "hydra_9_heads",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "hydra_10_heads",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "hydra_11_heads",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "hydra_12_heads",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 10,
+    "frequency": 4
+  },
+  {
+    "key": "hyena",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "hyenodon",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 4,
+    "frequency": 1
+  },
+  {
+    "key": "insect_swarm_small",
+    "terrains": [
+      "swamp",
+      "forest"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "insect_swarm_medium",
+    "terrains": [
+      "swamp",
+      "forest"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "insect_swarm_large",
+    "terrains": [
+      "swamp",
+      "forest"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "invisible_stalker",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 9,
+    "frequency": 13
+  },
+  {
+    "key": "jaguar",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 4
+  },
+  {
+    "key": "jelly_black_black_pudding",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 11,
+    "frequency": 13
+  },
+  {
+    "key": "jelly_glass_gelatinous_cube",
+    "terrains": [
+      "dungeon",
+      "mountains",
+      "jungle_mountains"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "jelly_gray_gray_ooze",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 4,
+    "frequency": 3
+  },
+  {
+    "key": "jelly_green_green_slime",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "jelly_ochre",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 6,
+    "frequency": 13
+  },
+  {
+    "key": "kobold",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "leech_giant",
+    "terrains": [
+      "dungeon",
+      "freshwater",
+      "swamp",
+      "jungle_swamp"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "lion",
+    "terrains": [
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 6,
+    "frequency": 13
+  },
+  {
+    "key": "living_statue_crystal",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 4,
+    "frequency": 2
+  },
+  {
+    "key": "living_statue_iron",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 5,
+    "frequency": 2
+  },
+  {
+    "key": "living_statue_stone",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 6,
+    "frequency": 2
+  },
+  {
+    "key": "lizard_giant_draco",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "dungeon"
+    ],
+    "encounter_level": 5,
+    "frequency": 5
+  },
+  {
+    "key": "lizard_giant_gecko",
+    "terrains": [
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 4,
+    "frequency": 5
+  },
+  {
+    "key": "lizard_giant_horned_chameleon",
+    "terrains": [
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 6,
+    "frequency": 5
+  },
+  {
+    "key": "lizard_giant_tuatara",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "dungeon"
+    ],
+    "encounter_level": 7,
+    "frequency": 5
+  },
+  {
+    "key": "lizard_man_common",
+    "terrains": [
+      "dungeon",
+      "freshwater",
+      "swamp",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 2
+  },
+  {
+    "key": "lizard_man_subterranean_troglodyte",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "lycanthrope_werebear",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "swamp"
+    ],
+    "encounter_level": 7,
+    "frequency": 3
+  },
+  {
+    "key": "lycanthrope_wereboar",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_plains",
+      "desert",
+      "forest",
+      "hills",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 3
+  },
+  {
+    "key": "lycanthrope_wererat",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "swamp"
+    ],
+    "encounter_level": 4,
+    "frequency": 3
+  },
+  {
+    "key": "lycanthrope_weretiger",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 6,
+    "frequency": 3
+  },
+  {
+    "key": "lycanthrope_werewolf",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 3
+  },
+  {
+    "key": "mastodon",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "manticore",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "freshwater",
+      "desert",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "sea",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "medusa",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "mermaid",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 2,
+    "frequency": 5
+  },
+  {
+    "key": "minotaur",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon",
+      "forest",
+      "hills",
+      "mountains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "mountain_lion",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "desert",
+      "hills",
+      "mountains",
+      "plains",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 4,
+    "frequency": 4
+  },
+  {
+    "key": "mummy",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 6,
+    "frequency": 13
+  },
+  {
+    "key": "nixie",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 2,
+    "frequency": 2
+  },
+  {
+    "key": "octopus_giant",
+    "terrains": [
+      "freshwater",
+      "sea"
+    ],
+    "encounter_level": 9,
+    "frequency": 13
+  },
+  {
+    "key": "ogre",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 10
+  },
+  {
+    "key": "orc",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "owlbear",
+    "terrains": [
+      "dungeon",
+      "forest",
+      "mountains",
+      "swamp"
+    ],
+    "encounter_level": 6,
+    "frequency": 13
+  },
+  {
+    "key": "pegasus",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "freshwater",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "sea",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "pixie",
+    "terrains": [
+      "snowy_forest",
+      "forest",
+      "jungle"
+    ],
+    "encounter_level": 2,
+    "frequency": 1
+  },
+  {
+    "key": "purple_worm_hd_16",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_17",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_18",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_19",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_20",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_11",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_12",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_13",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_14",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "purple_worm_hd_15",
+    "terrains": [
+      "snowy_hills",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "hills",
+      "plains",
+      "jungle_hills"
+    ],
+    "encounter_level": 16,
+    "frequency": 13
+  },
+  {
+    "key": "rat",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "rat_giant",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "rhagodessa_giant",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "mountains",
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 5,
+    "frequency": 1
+  },
+  {
+    "key": "rhinoceros_black",
+    "terrains": [
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 13
+  },
+  {
+    "key": "rhinoceros_woolly",
+    "terrains": [
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 13,
+    "frequency": 13
+  },
+  {
+    "key": "roc",
+    "terrains": [
+      "jungle_mountains"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "roc_large",
+    "terrains": [
+      "jungle_mountains"
+    ],
+    "encounter_level": 13,
+    "frequency": 3
+  },
+  {
+    "key": "roc_giant",
+    "terrains": [
+      "jungle_mountains"
+    ],
+    "encounter_level": 33,
+    "frequency": 2
+  },
+  {
+    "key": "rock_baboon",
+    "terrains": [
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "rot_grub",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 1,
+    "frequency": 3
+  },
+  {
+    "key": "rust_monster",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 6,
+    "frequency": 5
+  },
+  {
+    "key": "sabre_tooth_cat",
+    "terrains": [
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 2
+  },
+  {
+    "key": "salamander_flame",
+    "terrains": [
+      "desert",
+      "jungle_hills",
+      "jungle_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 9,
+    "frequency": 3
+  },
+  {
+    "key": "salamander_frost",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 13,
+    "frequency": 3
+  },
+  {
+    "key": "scorpion_giant",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 4
+  },
+  {
+    "key": "sea_serpent",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "shadow",
+    "terrains": [
+      "snowy_forest",
+      "snowy_mountains",
+      "dungeon",
+      "forest",
+      "mountains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "shark_bull",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "shark_great_white",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 9,
+    "frequency": 13
+  },
+  {
+    "key": "shark_mako",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "shrew_giant",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 2,
+    "frequency": 5
+  },
+  {
+    "key": "shrieker_wailing_morel",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 4,
+    "frequency": 13
+  },
+  {
+    "key": "skeleton",
+    "terrains": [
+      "dungeon",
+      "swamp",
+      "jungle_swamp"
+    ],
+    "encounter_level": 1,
+    "frequency": 13
+  },
+  {
+    "key": "snake_pit_viper_and_rattlesnake",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "mountains",
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 2,
+    "frequency": 5
+  },
+  {
+    "key": "snake_python",
+    "terrains": [
+      "swamp",
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains"
+    ],
+    "encounter_level": 6,
+    "frequency": 5
+  },
+  {
+    "key": "snake_sea",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 4,
+    "frequency": 4
+  },
+  {
+    "key": "snake_spitting_cobra",
+    "terrains": [
+      "desert",
+      "plains",
+      "forest",
+      "hills",
+      "mountains",
+      "dungeon"
+    ],
+    "encounter_level": 2,
+    "frequency": 5
+  },
+  {
+    "key": "spectre",
+    "terrains": [
+      "snowy_mountains",
+      "dungeon",
+      "mountains",
+      "swamp",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 7,
+    "frequency": 2
+  },
+  {
+    "key": "spider_giant_black_widow",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "mountains",
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 4,
+    "frequency": 13
+  },
+  {
+    "key": "spider_giant_crab",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "mountains",
+      "jungle_swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "dungeon"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "spider_giant_tarantula",
+    "terrains": [
+      "desert"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "sprite",
+    "terrains": [
+      "forest"
+    ],
+    "encounter_level": 1,
+    "frequency": 2
+  },
+  {
+    "key": "squid_giant_male",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "squid_giant_female",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "stirge",
+    "terrains": [
+      "snowy_forest",
+      "dungeon",
+      "forest",
+      "jungle"
+    ],
+    "encounter_level": 2,
+    "frequency": 13
+  },
+  {
+    "key": "tentacle_worm",
+    "terrains": [
+      "dungeon",
+      "mountains"
+    ],
+    "encounter_level": 4,
+    "frequency": 4
+  },
+  {
+    "key": "tiger",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 7,
+    "frequency": 4
+  },
+  {
+    "key": "titanothere",
+    "terrains": [
+      "desert",
+      "forest",
+      "hills",
+      "plains",
+      "swamp"
+    ],
+    "encounter_level": 13,
+    "frequency": 4
+  },
+  {
+    "key": "treant",
+    "terrains": [
+      "snowy_forest",
+      "forest",
+      "swamp",
+      "jungle",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 13
+  },
+  {
+    "key": "troll",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "unicorn",
+    "terrains": [
+      "hills"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "alicorn",
+    "terrains": [
+      "hills"
+    ],
+    "encounter_level": 5,
+    "frequency": 2
+  },
+  {
+    "key": "urgoblin",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 4
+  },
+  {
+    "key": "vampire_hd_7",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 6
+  },
+  {
+    "key": "vampire_hd_8",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 6
+  },
+  {
+    "key": "vampire_hd_9",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 9,
+    "frequency": 6
+  },
+  {
+    "key": "water_termite_giant_hd_1",
+    "terrains": [
+      "freshwater",
+      "sea",
+      "swamp",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 5
+  },
+  {
+    "key": "water_termite_giant_hd_2",
+    "terrains": [
+      "freshwater",
+      "sea",
+      "swamp",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 5
+  },
+  {
+    "key": "water_termite_giant_hd_3",
+    "terrains": [
+      "freshwater",
+      "sea",
+      "swamp",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 5
+  },
+  {
+    "key": "water_termite_giant_hd_4",
+    "terrains": [
+      "freshwater",
+      "sea",
+      "swamp",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 5
+  },
+  {
+    "key": "weasel_giant",
+    "terrains": [
+      "plains",
+      "swamp",
+      "forest",
+      "hills",
+      "mountains",
+      "snowy_plains",
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains"
+    ],
+    "encounter_level": 6,
+    "frequency": 3
+  },
+  {
+    "key": "whale_killer",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 7,
+    "frequency": 13
+  },
+  {
+    "key": "whale_narwhal",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 13,
+    "frequency": 13
+  },
+  {
+    "key": "whale_sperm",
+    "terrains": [
+      "sea"
+    ],
+    "encounter_level": 37,
+    "frequency": 13
+  },
+  {
+    "key": "wight",
+    "terrains": [
+      "snowy_mountains",
+      "dungeon",
+      "mountains",
+      "swamp",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 4,
+    "frequency": 13
+  },
+  {
+    "key": "wolf",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "wolf_dire",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 2
+  },
+  {
+    "key": "wraith",
+    "terrains": [
+      "snowy_mountains",
+      "dungeon",
+      "mountains",
+      "swamp",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 5,
+    "frequency": 13
+  },
+  {
+    "key": "wyvern",
+    "terrains": [
+      "dungeon",
+      "desert",
+      "forest",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 8,
+    "frequency": 13
+  },
+  {
+    "key": "yellow_mold",
+    "terrains": [
+      "dungeon"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "zombie",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 13
+  },
+  {
+    "key": "zombraire",
+    "terrains": [
+      "snowy_forest",
+      "snowy_hills",
+      "snowy_mountains",
+      "snowy_plains",
+      "dungeon",
+      "desert",
+      "forest",
+      "hills",
+      "mountains",
+      "plains",
+      "swamp",
+      "jungle",
+      "jungle_hills",
+      "jungle_mountains",
+      "jungle_swamp"
+    ],
+    "encounter_level": 3,
+    "frequency": 1
+  },
+  {
+    "key": "skeletaire",
+    "terrains": [
+      "desert",
+      "swamp",
+      "snowy_forest",
+      "jungle_swamp",
+      "dungeon"
+    ],
+    "encounter_level": 2,
+    "frequency": 1
+  }
+]

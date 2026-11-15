@@ -1,0 +1,15 @@
+.item-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.item-info-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.item-info-head .item-icon {
+  margin-right: 0;
+}

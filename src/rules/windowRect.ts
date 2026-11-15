@@ -25,6 +25,12 @@ export function defaultRect(viewport: { width: number; height: number }, top = 4
   return clampRect({ x: (viewport.width - width) / 2, y: top, width, height }, viewport)
 }
 
+/** The default place for a small side window (the dice roller): at the right, below `top`. */
+export function sideRect(viewport: { width: number; height: number }, width = 380, top = 48): Rect {
+  const height = Math.min(640, viewport.height - top - 16)
+  return clampRect({ x: viewport.width - width - 12, y: top, width, height }, viewport)
+}
+
 export const isRect = (v: unknown): v is Rect =>
   typeof v === 'object' &&
   v !== null &&

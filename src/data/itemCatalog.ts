@@ -13,8 +13,10 @@ import { resolveService, type ServiceEntry } from '../rules/services'
 import { resolveGear, type GearEntry } from '../rules/gear'
 import { resolvePotion, type PotionEntry } from '../rules/potions'
 import { knownSpellLists, resolveSpell, type SpellEntry } from '../rules/spells'
+import { resolveMonster, type MonsterEntry } from '../rules/monsters'
+import { resolveTerrain, type TerrainEntry } from '../rules/terrains'
 import { setItemCatalog, type ItemCatalog } from './catalogRegistry'
-import { itemSource, type ItemSource, type RawItemData } from './itemSource'
+import { itemSource, type ItemSource, type RawEntry, type RawItemData } from './itemSource'
 
 /**
  * Resolves raw item data into a catalog: weapons and armors inherit their type's fields, and
@@ -54,6 +56,8 @@ export function buildItemCatalog(raw: RawItemData): ItemCatalog {
   const traits: TraitDefinition[] = (raw.traits as unknown as TraitEntry[]).map((e) => resolveTrait(e))
   const spellLists = knownSpellLists()
   const spells = (raw.spells as unknown as SpellEntry[]).map((e) => resolveSpell(e, spellLists))
+  const monsters = withSpawns(raw.monsters as unknown as MonsterEntry[], raw.monsterSpawns).map(resolveMonster)
+  const terrains = (raw.terrains as unknown as TerrainEntry[]).map(resolveTerrain)
 
   return {
     weaponTypes,
@@ -76,7 +80,28 @@ export function buildItemCatalog(raw: RawItemData): ItemCatalog {
     traitIndex: indexByKey(traits),
     spells,
     spellIndex: indexByKey(spells),
+    monsters,
+    monsterIndex: indexByKey(monsters),
+    terrains,
+    terrainIndex: indexByKey(terrains),
   }
+}
+
+/**
+ * Adds where each monster lives (monsters/spawn/*.json) to its entry. A monster's own `terrains` /
+ * `encounter_level` / `frequency` win. A spawn row for an unknown monster is a data error.
+ */
+function withSpawns(entries: readonly MonsterEntry[], spawns: readonly RawEntry[]): MonsterEntry[] {
+  const byKey = new Map(spawns.map((s) => [s.key, s]))
+  const known = new Set(entries.map((e) => e.key))
+  const stray = spawns.filter((s) => !known.has(s.key)).map((s) => s.key)
+  if (stray.length) throw new Error(`monsters/spawn: no monster with key ${stray.map((k) => `"${k}"`).join(', ')}`)
+  return entries.map((e) => {
+    const s = byKey.get(e.key)
+    if (!s) return e
+    const { key: _key, ...fields } = s // eslint-disable-line @typescript-eslint/no-unused-vars
+    return { ...(fields as Partial<MonsterEntry>), ...e }
+  })
 }
 
 function resolveAll<E extends { key: string; type: string }, R>(

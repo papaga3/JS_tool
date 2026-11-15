@@ -15,6 +15,8 @@ import { formatModifier } from '../rules/abilityModifiers'
 import type { ThreatOptions } from '../rules/threat'
 import type { CityInput } from '../rules/city'
 import CityFields from './CityFields'
+import { drawPlot } from '../rules/plots'
+import { urbanData } from '../data/urbanData'
 import './CharacterCreator.css'
 
 type Props = {
@@ -58,7 +60,10 @@ export default function NewAdventureMenu({ open, onClose, heroLevel, state, onSt
   const canStart = !!type && !startProblem(state, type) && (!needsCityName || !!city.name.trim())
   const start = () => {
     if (!type || !options || !canStart) return
-    onStart(createAdventure(type, options, choice, heroLevel), needsCityName ? city : undefined)
+    const adventure = createAdventure(type, options, choice, heroLevel)
+    // Urban adventures draw their plot once, at random, when they start (user rule).
+    const withPlot = type === 'urban' ? { ...adventure, plot: drawPlot(urbanData()) } : adventure
+    onStart(withPlot, needsCityName ? city : undefined)
   }
 
   const r = options?.random

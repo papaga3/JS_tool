@@ -1,3 +1,5 @@
+import ItemIcon from '../ItemIcon'
+import MonsterToken from '../MonsterToken'
 import {
   useCallback,
   useEffect,
@@ -136,7 +138,14 @@ export default function ItemInfoProvider({ children }: { children: ReactNode }) 
       >
         {shown && (
           <>
-            <div className="item-info-title">{shown.info.title}</div>
+            <div className="item-info-head">
+              {shown.info.token ? (
+                <MonsterToken token={shown.info.token} size={64} />
+              ) : (
+                shown.info.icon && <ItemIcon category={shown.info.icon.category} itemKey={shown.info.icon.key} size={36} />
+              )}
+              <div className="item-info-title">{shown.info.title}</div>
+            </div>
             <div className="item-info-subtitle">{shown.info.subtitle}</div>
             <dl>
               {shown.info.lines.map((l, i) => (

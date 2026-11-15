@@ -1,3 +1,4 @@
+import ItemIcon from './ItemIcon'
 import { findGear, type OwnedGear } from '../rules/gear'
 import { gearInfo } from '../rules/itemInfo'
 import { useItemInfo } from './itemInfo/ItemInfoContext'
@@ -20,7 +21,10 @@ export default function OwnedGearList({ owned, onDrop }: Props) {
           if (!g) return null
           return (
             <li key={o.id} {...bindItemInfo(gearInfo(g, true))} className="has-item-info">
-              <span className="cs-armor-name">{g.name}</span>
+              <span className="cs-armor-name">
+                <ItemIcon category="gear" itemKey={g.key} />
+                {g.name}
+              </span>
               <span className="cs-armor-stat">
                 {g.weight} lb{g.capacityBonus ? ` · +${g.capacityBonus} lb capacity` : ''}
                 {g.speed !== null ? ` · ${g.speed}% speed` : ''}

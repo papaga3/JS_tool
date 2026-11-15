@@ -1,3 +1,7 @@
+import { revealAfterInvestigation, type Plot, type UrbanData } from './plots'
+import { emptyScenes, ensureFightDifficulty, resolveScene, type SceneResolution, type SceneState } from './scenes'
+import { findChallenge } from './challenges'
+import { rollDie } from './dice'
 import type { Rng } from './dice'
 import { clampThreat, rollThreatOptions, type ThreatOptions } from './threat'
 import { decayCityHeat, newCity, rollHeatCheck, sameCityName, setCityHeat, type City, type CityInput } from './city'
@@ -40,6 +44,10 @@ export type Adventure = {
   startedAt: string
   /** Urban adventures: the city it takes place in. */
   cityId?: string
+  /** Urban adventures: the plot drawn when it started (plots.ts). */
+  plot?: Plot
+  /** Urban adventures: the Victory Point race and the scenes played (scenes.ts). Missing = not started. */
+  scenes?: SceneState
 }
 
 export const isAdventureType = (v: unknown): v is AdventureType =>
@@ -85,6 +93,8 @@ export type AdventureState = {
   mustLeave: boolean
   /** The last end-of-adventure messages (heat check, decay, arrival), for display. */
   lastLog: string | null
+  /** Defy Death rolls made in the current adventure (sets the die: d4, d6…; defyDeath.ts). Reset when it ends. */
+  defyDeathCount: number
 }
 
 export const EMPTY_ADVENTURE_STATE: AdventureState = {
@@ -93,6 +103,7 @@ export const EMPTY_ADVENTURE_STATE: AdventureState = {
   currentCityId: null,
   mustLeave: false,
   lastLog: null,
+  defyDeathCount: 0,
 }
 
 export const findCity = (state: AdventureState, id: string | null | undefined): City | null =>
@@ -125,14 +136,22 @@ function addCity(cities: City[], input: CityInput): { cities: City[]; city: City
 export function beginAdventure(state: AdventureState, adventure: Adventure, firstCity?: CityInput): AdventureState {
   const problem = startProblem(state, adventure.type)
   if (problem) throw new Error(problem)
-  if (adventure.type !== 'urban') return { ...state, current: adventure, lastLog: null }
+  // A new adventure starts with a fresh Defy Death die (d4).
+  if (adventure.type !== 'urban') return { ...state, current: adventure, lastLog: null, defyDeathCount: 0 }
   let { cities } = state
   let city = currentCity(state)
   if (!city) {
     if (!firstCity?.name.trim()) throw new Error('An urban adventure needs a city name.')
     ;({ cities, city } = addCity(cities, firstCity))
   }
-  return { ...state, cities, currentCityId: city.id, current: { ...adventure, cityId: city.id }, lastLog: null }
+  return {
+    ...state,
+    cities,
+    currentCityId: city.id,
+    current: { ...adventure, cityId: city.id },
+    lastLog: null,
+    defyDeathCount: 0,
+  }
 }
 
 /** Changes the current city's heat (DM's discretion, set by hand). */
@@ -205,5 +224,74 @@ export function finishAdventure(state: AdventureState, options: EndOptions, rng?
     }
   }
 
-  return { current: null, cities, currentCityId, mustLeave, lastLog: logs.length ? logs.join(' ') : null }
+  return {
+    current: null,
+    cities,
+    currentCityId,
+    mustLeave,
+    lastLog: logs.length ? logs.join(' ') : null,
+    defyDeathCount: 0, // the Defy Death die resets with the adventure (user)
+  }
 }
+
+/** Changes the running adventure's plot (no-op without one). */
+export function updatePlot(state: AdventureState, change: (plot: Plot) => Plot): AdventureState {
+  const plot = state.current?.plot
+  if (!state.current || !plot) return state
+  const next = change(plot)
+  return next === plot ? state : { ...state, current: { ...state.current, plot: next } }
+}
+
+/** The running urban adventure's scenes (empty until the first scene). */
+export const adventureScenes = (adventure: Adventure | null): SceneState => adventure?.scenes ?? emptyScenes()
+
+/**
+ * Changes the running urban adventure's scenes with a pure function (no-op otherwise). If that brings up a
+ * fight, its difficulty is rolled with `rng` (1d8 + ⌊T/2⌋, the adventure's threat).
+ */
+export function updateScenes(
+  state: AdventureState,
+  change: (scenes: SceneState) => SceneState,
+  rng?: Rng,
+): AdventureState {
+  const current = state.current
+  if (current?.type !== 'urban') return state
+  const before = adventureScenes(current)
+  const next = ensureFightDifficulty(change(before), current.threat, rng)
+  return next === before ? state : { ...state, current: { ...current, scenes: next } }
+}
+
+/**
+ * Resolves the current urban scene (scenes.ts `resolveScene`). A won Investigation scene also reveals the
+ * plot's hidden people and facts (plots.ts `revealAfterInvestigation`).
+ */
+export function resolveUrbanScene(
+  state: AdventureState,
+  success: boolean,
+  data: UrbanData,
+  rng?: Rng,
+  extra?: SceneResolution,
+): AdventureState {
+  const current = state.current
+  const scene = current?.type === 'urban' ? adventureScenes(current).active : null
+  if (!current || !scene) return state
+  // "Outmaneuver an official": afterwards, 1d2: on 1 the city's heat rises by 1.
+  let heated = state
+  const notes = [...(extra?.notes ?? [])]
+  if (findChallenge(scene.challenge.key)?.heatOnD2) {
+    const die = rollDie(2, rng)
+    const city = findCity(state, current.cityId)
+    if (die === 1 && city && city.id === state.currentCityId) heated = changeHeat(state, city.heat + 1)
+    notes.push(`Heat: 1d2 = ${die}${die === 1 && city ? `: ${city.name} heat +1 (now ${city.heat + 1})` : ': no change'}`)
+  }
+  const next = updateScenes(heated, (s) => resolveScene(s, success, rng, { ...extra, notes }), rng)
+  if (!success || scene.type !== 'investigation') return next
+  return updatePlot(next, (p) => revealAfterInvestigation(p, data))
+}
+
+/** Defy Death is only possible during an adventure (user). */
+export const canDefyDeath = (state: AdventureState): boolean => state.current !== null
+
+/** One more Defy Death this adventure (the next one uses a bigger die). No-op outside an adventure. */
+export const recordDefyDeath = (state: AdventureState): AdventureState =>
+  canDefyDeath(state) ? { ...state, defyDeathCount: state.defyDeathCount + 1 } : state

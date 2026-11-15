@@ -6,7 +6,10 @@ export type NpcContextValue = {
   npcs: Npc[]
   /** Adds an NPC by name to a location (ignored if the name is blank). */
   addNpc: (name: string, locationId: string) => void
+  /** Adds ready-made NPCs (from the UNE generator or a rival party). */
+  addNpcs: (npcs: Npc[]) => void
   updateNpc: (id: string, change: Partial<Omit<Npc, 'id'>>) => void
+  /** Removes an NPC and every relation other NPCs have to it. */
   removeNpc: (id: string) => void
   /** Forgets every NPC (e.g. a new character). */
   resetNpcs: () => void

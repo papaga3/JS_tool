@@ -1,3 +1,4 @@
+import ItemIcon from './ItemIcon'
 import { findPotion, type OwnedPotion } from '../rules/potions'
 import { potionInfo } from '../rules/itemInfo'
 import { useItemInfo } from './itemInfo/ItemInfoContext'
@@ -24,7 +25,10 @@ export default function PotionList({ potions, onDrink, onDrop, lastResult }: Pro
             if (!p) return null
             return (
               <li key={o.id} {...bindItemInfo(potionInfo(p, true))} className="has-item-info">
-                <span className="cs-armor-name">{p.name}</span>
+                <span className="cs-armor-name">
+                  <ItemIcon category="potions" itemKey={p.key} />
+                  {p.name}
+                </span>
                 <span className="cs-armor-stat">{p.weight} lb</span>
                 <button type="button" className="cs-armor-action" onClick={() => onDrink(o.id)}>
                   Drink

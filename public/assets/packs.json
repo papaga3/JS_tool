@@ -1,0 +1,47 @@
+[
+  {
+    "key": "dcss_tiles",
+    "name": "Dungeon Crawl Stone Soup 32x32 tiles (full: base + supplemental)",
+    "author": "Dungeon Crawl Stone Soup artists (see dcss_tiles/README.txt)",
+    "source": "https://opengameart.org/content/dungeon-crawl-32x32-tiles-supplemental",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "temp"
+  },
+  {
+    "key": "kenney_tiny_town",
+    "name": "Tiny Town",
+    "author": "Kenney (www.kenney.nl)",
+    "source": "https://opengameart.org/content/tiny-town",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "temp"
+  },
+  {
+    "key": "kenney_roguelike_characters",
+    "name": "Roguelike Characters pack",
+    "author": "Kenney (www.kenney.nl)",
+    "source": "https://opengameart.org/content/roguelike-character-pack",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "temp"
+  },
+  {
+    "key": "kenney_scribble_dungeons",
+    "name": "Scribble Dungeons",
+    "author": "Kenney (www.kenney.nl)",
+    "source": "https://opengameart.org/content/scribble-dungeons",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "temp"
+  },
+  {
+    "key": "pixel32_world_hex",
+    "name": "Pixel World Hex Tileset",
+    "author": "pixel32",
+    "source": "https://opengameart.org/content/pixel-world-hex-tileset",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "temp"
+  }
+]

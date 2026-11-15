@@ -1,0 +1,50 @@
+/* The Credits tab, pinned to the bottom-right corner of the app. */
+.credits-tab {
+  position: fixed;
+  right: 16px;
+  bottom: 0;
+  z-index: 40;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 3px 12px 4px;
+  color: #f6efdf;
+  background: #2b2118;
+  border: 1px solid #2b2118;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.credits-tab:hover,
+.credits-tab[aria-pressed='true'] {
+  opacity: 1;
+}
+
+.credits-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.credits-body h3 {
+  margin: 4px 0;
+}
+.credits-body p {
+  margin: 4px 0;
+  line-height: 1.4;
+}
+.credits-category summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 2px 0;
+}
+.credits-icons {
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+  columns: 3 220px;
+  font-size: 0.85rem;
+}
+.credits-icons li {
+  break-inside: avoid;
+  padding: 1px 0;
+}

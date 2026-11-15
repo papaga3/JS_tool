@@ -56,6 +56,12 @@ Either a keyword, `"instantaneous"`, `"permanent"`, `"special"` or `"concentrati
   Create Character. *Read magic* is just one of the choices.
 - A **Cleric** (`spells_known: "all"`) knows its whole list and needs no scrolls.
 
+## Icons
+
+A spell's icon is `public/icons/spells/<spell key>.svg` (game-icons.net, CC BY 3.0), with a row in that folder's
+`CREDITS.md` (shown in the app's Credits window). **Icons are optional**: a spell without one simply shows none. If you
+add an icon, add its CREDITS row too (a test checks the CREDITS file matches the folder). Scrolls all use one icon (`public/icons/scrolls/scroll.svg`).
+
 ## Judgment calls (confirm or change)
 
 - Scroll weight 0.1 lb (as a potion; BF gives none).

@@ -1,0 +1,22 @@
+[
+  { "key": "clerk", "name": "Clerk" },
+  { "key": "blacksmith", "name": "Blacksmith" },
+  { "key": "mage", "name": "Mage" },
+  { "key": "noble", "name": "Noble" },
+  { "key": "slave", "name": "Slave" },
+  { "key": "farmer", "name": "Farmer" },
+  { "key": "sailor", "name": "Sailor" },
+  { "key": "laborer", "name": "Laborer" },
+  { "key": "artisan", "name": "Artisan" },
+  { "key": "artist", "name": "Artist" },
+  { "key": "conman", "name": "Conman" },
+  { "key": "urchin", "name": "Urchin" },
+  { "key": "diplomat", "name": "Diplomat" },
+  { "key": "merchant", "name": "Merchant" },
+  { "key": "guard", "name": "Guard" },
+  { "key": "priest", "name": "Priest" },
+  { "key": "innkeeper", "name": "Innkeeper" },
+  { "key": "healer", "name": "Healer" },
+  { "key": "scholar", "name": "Scholar" },
+  { "key": "thief", "name": "Thief" }
+]

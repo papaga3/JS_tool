@@ -26,7 +26,7 @@ describe('NPCs', () => {
   it('creates, filters by location, updates and removes', () => {
     const a = createNpc('  Mira the fence ', 'city:c1', 'n1')
     const b = createNpc('Old Tam', 'city:c2', 'n2')
-    expect(a).toEqual({ id: 'n1', name: 'Mira the fence', locationId: 'city:c1', notes: '' })
+    expect(a).toMatchObject({ id: 'n1', name: 'Mira the fence', locationId: 'city:c1', notes: '', profile: null, relationship: 'neutral', relations: [] })
     const all = [a, b]
     expect(npcsAt(all, 'city:c2')).toEqual([b])
     expect(npcsAt(all, null)).toEqual([])
@@ -34,6 +34,11 @@ describe('NPCs', () => {
     expect(updateNpc(all, 'n1', { notes: '' })).toBe(all)
     expect(updateNpc(all, 'zz', { notes: 'x' })).toBe(all)
     expect(removeNpc(all, 'n1')).toEqual([b])
+  })
+  it('removing an NPC drops relations to it', () => {
+    const a = createNpc('A', 'city:c1', 'a', { relations: [{ npcId: 'b', relationship: 'hostile', mood: 'guarded' }] })
+    const b = createNpc('B', 'city:c1', 'b')
+    expect(removeNpc([a, b], 'b')).toEqual([{ ...a, relations: [] }])
   })
   it('needs a name', () => {
     expect(() => createNpc('  ', 'city:c1')).toThrow()

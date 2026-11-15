@@ -1,3 +1,4 @@
+import ItemIcon from './ItemIcon'
 import type { OwnedArmor } from '../character/character'
 import { armorSlot, findArmor, type ResolvedArmor } from '../rules/armor'
 import { formatModifier } from '../rules/abilityModifiers'
@@ -48,7 +49,10 @@ export default function ArmorList({
         {...bindItemInfo(armorInfo(toResolved(a), heroClass, a.equipped))}
         className={restriction ? 'has-item-info cs-armor-restricted' : 'has-item-info'}
       >
-        <span className="cs-armor-name">{a.name}</span>
+        <span className="cs-armor-name">
+          <ItemIcon category="armors" itemKey={a.key} />
+          {a.name}
+        </span>
         <span className="cs-armor-stat">
           {statText(a)} · {a.weight} lb
         </span>

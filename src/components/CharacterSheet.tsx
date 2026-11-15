@@ -58,10 +58,10 @@ import PotionList from './PotionList'
 import SpellPanel from './SpellPanel'
 import ScrollList from './ScrollList'
 import { learnScrollProblem, LEARN_SPELL_COST_CP, scrollSpell, scrollWeightLb } from '../rules/scrolls'
-import { markSpellCast, slotsByLevel, type CastChoice } from '../rules/spellPrep'
+import { markSpellCast, slotsByLevel, startNewDay, type CastChoice } from '../rules/spellPrep'
 import { castSpell, findSpell } from '../rules/spells'
 import { activeEffectBonuses } from '../rules/effects'
-import { findEffect, isRemovableSource } from '../game/player'
+import { findEffect } from '../game/player'
 import { addDamageBonus } from '../rules/damage'
 import {
   drinkPotion,
@@ -82,7 +82,8 @@ import {
 } from '../rules/services'
 import { coinWeightLb, formatMoney } from '../rules/money'
 import { specialistRollModifier, totalSpecialistStatBonus, type SpecialistDefinition } from '../rules/specialists'
-import type { RollModifier } from '../rules/rolls'
+import { findRoll, heroRollModifiers, type RollModifier } from '../rules/rolls'
+import { fightLossHp } from '../rules/challenges'
 import TraitList from './TraitList'
 import {
   enchantedDamage,
@@ -94,7 +95,11 @@ import { armorSlot, computeArmorClass, type ResolvedArmor } from '../rules/armor
 import ArmorList from './ArmorList'
 import WeaponInfoMark from './WeaponInfoMark'
 import { capWeaponDamage, weaponDamage } from '../rules/damage'
-import { attackBonusVariants } from '../rules/attack'
+import { attackBonusVariants, weaponAttackModifiers } from '../rules/attack'
+import type { HeroAttackOption, HeroCombatant } from '../rules/combat'
+import { allWeaponTypes } from '../rules/weapons'
+import { parseDice } from '../rules/damage'
+import { rollStatModifier } from '../rules/rolls'
 
 /** Why `cls` can't wear an owned armor piece, or null. */
 const armorRestriction = (
@@ -106,8 +111,8 @@ import { usePlayer } from '../game/PlayerContext'
 import StatusEffects from './StatusEffects'
 import AdventureBar from './AdventureBar'
 import { xpAfterAdventure } from '../rules/adventure'
-import { useNpcs } from '../game/NpcContext'
-import { useAdventure } from '../game/AdventureContext'
+import { useGameSession } from '../game/GameSessionContext'
+import { useHeroActions } from '../game/HeroActionsContext'
 import './CharacterSheet.css'
 
 type TextField = {
@@ -124,8 +129,7 @@ export default function CharacterSheet() {
   const [character, setCharacter] = useState<Character>(createEmptyCharacter)
   const [modSystem, setModSystem] = useState<ModifierSystem>('scarletHeroes')
   const { player, updatePlayer, addStatusEffect, clearStatusEffect } = usePlayer()
-  const { resetAdventures } = useAdventure()
-  const { resetNpcs } = useNpcs()
+  const { gameId, newGame } = useGameSession()
 
   // Restore the saved sheet on start and autosave every change (src/storage/).
   const savedSheet = useMemo<SavedSheet>(() => ({ character, modSystem }), [character, modSystem])
@@ -170,6 +174,7 @@ export default function CharacterSheet() {
   const heroClass = classWithTraits(selectedClass, character.takenTraits)
   const conMod = getAbilityModifier(character.scores.con, modSystem) ?? 0
   const maxHp = selectedClass ? String(computeMaxHp(selectedClass, level, conMod)) : ''
+
   // Bonuses from active status effects (potions now, spells later). Same stat: highest counts.
   const effects = activeEffectBonuses(
     player.statusEffects.map((e) => ({
@@ -302,18 +307,25 @@ export default function CharacterSheet() {
   // Shop: buying a weapon pays its cost and puts it in the first empty tray row (or a new row).
   const [shopOpen, setShopOpen] = useState(false)
   const [creatorOpen, setCreatorOpen] = useState(false)
-  // A new character replaces the current one: player-applied status effects go too
-  // (rule-driven ones, like encumbered, are re-derived from the new sheet).
+  // A new character is a new game (user, 2026-11-14): the sheet is replaced, and newGame() forgets the
+  // adventure, cities, NPCs and player-applied effects, and remounts every view keyed on gameId
+  // (this form included, so the sheet's sub-panels drop their logs and drafts).
   const createCharacter = (created: Character) => {
+    const hasGame = !!(character.name.trim() || character.characterClass)
+    if (
+      hasGame &&
+      !window.confirm(
+        'Start a new game? The current hero, adventure, cities, NPCs and status effects will be lost.',
+      )
+    )
+      return
     setCharacter(created)
     setXpDraft(null)
     setPotionLog(null)
     setTraitLog(null)
-    updatePlayer((p) => ({ ...p, statusEffects: p.statusEffects.filter((e) => !isRemovableSource(e.source)) }))
-    // The running adventure, the cities and their NPCs belonged to the old hero: forgotten, without XP.
-    resetAdventures()
-    resetNpcs()
+    setShopOpen(false)
     setCreatorOpen(false)
+    newGame()
   }
   const buyWeapon = (w: ResolvedWeapon) =>
     setCharacter((c) => {
@@ -389,6 +401,125 @@ export default function CharacterSheet() {
       ...(specialist ? [specialist] : []),
     ]
   }
+  // The hero as combat sees them (src/rules/combat.ts): one attack per weapons-tray row. Shop weapons use
+  // their best attack stat, enchantment and class cap; hand-written rows use STR, their atk and their damage.
+  const buildCombatProfile = (): HeroCombatant => {
+    const max = maxHp === '' ? 0 : Number(maxHp)
+    const hpText = character.currentHp.trim()
+    const hp = /^-?\d+$/.test(hpText) ? Number(hpText) : max
+    const meleeEffect = meleeExtra ? [{ source: effects.meleeAttack.source ?? 'effects', amount: meleeExtra }] : []
+    const attacks: HeroAttackOption[] = []
+    character.weapons.forEach((w, i) => {
+      if (!w.name.trim()) return
+      const shop = w.itemKey ? findWeapon(w.itemKey) : undefined
+      if (shop) {
+        const { roll, modifiers } = weaponAttackModifiers(shop, character.scores, baseAttack)
+        const melee = shop.category === 'melee'
+        const dmg = weaponDamage(shop.damage, shop.enchantment, heroClass?.max_weapon_damage).damage
+        attacks.push({
+          id: `w${i}`,
+          name: w.name,
+          rollKey: roll.key,
+          modifiers: [...modifiers, ...(melee ? meleeEffect : []), ...heroRollBonuses(roll.key)],
+          damage: melee ? addDamageBonus(dmg, effects.meleeDamage.amount) : dmg,
+          rangeFt: melee ? 0 : shop.range,
+        })
+        // A throwable melee weapon can also be thrown (battle map: up to its throwing range).
+        if (melee && shop.isThrowable && shop.throwRange > 0) {
+          const thrown = weaponAttackModifiers(shop, character.scores, baseAttack, { thrown: true })
+          attacks.push({
+            id: `w${i}-thrown`,
+            name: `${w.name} (thrown)`,
+            rollKey: thrown.roll.key,
+            modifiers: [...thrown.modifiers, ...heroRollBonuses(thrown.roll.key)],
+            damage: dmg,
+            rangeFt: shop.throwRange,
+          })
+        }
+        return
+      }
+      const dmg = capWeaponDamage(w.dmg, heroClass?.max_weapon_damage).damage
+      if (!parseDice(dmg)) return
+      attacks.push({
+        id: `w${i}`,
+        name: w.name,
+        rollKey: 'melee_attack_roll',
+        modifiers: [
+          { source: 'strength', amount: rollStatModifier(character.scores, 'strength') },
+          { source: 'attack bonus', amount: baseAttack },
+          { source: w.name, amount: Number.parseInt(w.atk, 10) || 0 },
+          ...meleeEffect,
+          ...heroRollBonuses('melee_attack_roll'),
+        ],
+        damage: addDamageBonus(dmg, effects.meleeDamage.amount),
+        rangeFt: 0,
+      })
+    })
+    if (attacks.length === 0) {
+      const unarmed = allWeaponTypes().find((t) => t.key === 'unarmed')?.damage ?? '1d2'
+      attacks.push({
+        id: 'unarmed',
+        name: 'Unarmed',
+        rollKey: 'melee_attack_roll',
+        modifiers: [
+          { source: 'strength', amount: rollStatModifier(character.scores, 'strength') },
+          { source: 'attack bonus', amount: baseAttack },
+          ...meleeEffect,
+          ...heroRollBonuses('melee_attack_roll'),
+        ],
+        damage: unarmed,
+        rangeFt: 0,
+      })
+    }
+    return {
+      name: character.name.trim() || 'You',
+      hp,
+      maxHp: max,
+      armorClass: ac.total,
+      level,
+      frayDie: selectedClass?.fray_die ?? null,
+      omniFray: selectedClass?.special?.includes('omni_fray_die') ?? false,
+      attacks,
+    }
+  }
+
+  // Hero actions for the urban scenes (ScenePanel): resting (a new day restores HP to max and readies
+  // cast spells), the hero's roll modifiers for challenges, and HP after a lost fight. Re-registered on
+  // every render so the handlers always see the current character.
+  const { register: registerHeroActions } = useHeroActions()
+  useEffect(() => {
+    registerHeroActions({
+      rollModifiers: (rollKey) => {
+        const roll = findRoll(rollKey)
+        return roll ? [...heroRollModifiers(roll, character.scores), ...heroRollBonuses(rollKey)] : []
+      },
+      applyFightLoss: (outcome) => {
+        const hp = fightLossHp(outcome, maxHp === '' ? null : Number(maxHp))
+        if (hp === null) return outcome === 'captured' ? 'HP unchanged (no class, so no max HP).' : null
+        setCharacter((c) => ({ ...c, currentHp: String(hp) }))
+        return `HP set to ${hp}.`
+      },
+      combatProfile: buildCombatProfile,
+      setHp: (hp) => setCharacter((c) => ({ ...c, currentHp: String(Math.max(0, hp)) })),
+      moneyCp: () => character.moneyCp,
+      pay: (cp) => {
+        if (cp > character.moneyCp) return false
+        setCharacter((c) => ({ ...c, moneyCp: c.moneyCp - cp }))
+        return true
+      },
+      rest: () => {
+        setCharacter((c) => ({
+          ...c,
+          currentHp: maxHp === '' ? c.currentHp : maxHp,
+          spellPrep: startNewDay(c.spellPrep),
+        }))
+        return maxHp === ''
+          ? 'A new day: spells readied (no class, so HP is unchanged).'
+          : `A new day: HP restored to ${maxHp}, spells readied.`
+      },
+    })
+    return () => registerHeroActions(null)
+  })
   const changeTraits = (takenTraits: TakenTrait[]) => {
     const grants = traitMoneyGrants(character.takenTraits, takenTraits, character.paidTraitMoney)
     const cp = grants.reduce((sum, g) => sum + g.cp, 0)
@@ -516,7 +647,7 @@ export default function CharacterSheet() {
   )
 
   return (
-    <form className="character-sheet" onSubmit={(e) => e.preventDefault()}>
+    <form key={gameId} className="character-sheet" onSubmit={(e) => e.preventDefault()}>
       <header className="cs-banner">
         <input
           aria-label="Character name"

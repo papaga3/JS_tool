@@ -1,0 +1,16 @@
+[
+  {
+    "key": "culprits_status",
+    "name": "Culprit's status",
+    "effect": { "antagonist_min_power": "comparable" }
+  },
+  { "key": "evidence_stolen", "name": "Evidence stolen" },
+  {
+    "key": "no_witnesses",
+    "name": "No witnesses",
+    "effect": { "no_witness": true }
+  },
+  { "key": "official_bribes", "name": "Official bribes" },
+  { "key": "target_is_poor", "name": "Target is poor" },
+  { "key": "witness_is_intimidated", "name": "Witness is intimidated" }
+]

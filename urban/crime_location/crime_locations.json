@@ -1,0 +1,8 @@
+[
+  { "key": "business", "name": "Business" },
+  { "key": "home", "name": "Home" },
+  { "key": "isolated_area", "name": "Isolated area" },
+  { "key": "public_street", "name": "Public street" },
+  { "key": "social_hub", "name": "Social hub" },
+  { "key": "wilderness", "name": "Wilderness" }
+]

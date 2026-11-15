@@ -1,0 +1,52 @@
+[
+  { "key": "vermin", "min": 1, "max": 1, "foes": [{ "foe": "vermin", "count": "1d6" }] },
+  { "key": "rabble", "min": 2, "max": 3, "foes": [{ "foe": "rabble", "count": "1d4+T" }] },
+  {
+    "key": "rabble_veteran",
+    "min": 4,
+    "max": 4,
+    "foes": [
+      { "foe": "rabble", "count": "1d4+T" },
+      { "foe": "veteran", "count": 1 }
+    ]
+  },
+  { "key": "soldiers", "min": 5, "max": 5, "foes": [{ "foe": "soldier", "count": "1d4+T" }] },
+  {
+    "key": "thugs_veteran",
+    "min": 6,
+    "max": 6,
+    "foes": [
+      { "foe": "thug", "count": "1d6+T" },
+      { "foe": "veteran", "count": 1 }
+    ]
+  },
+  {
+    "key": "sorcerer_vermin",
+    "min": 7,
+    "max": 7,
+    "foes": [
+      { "foe": "sorcerer", "count": 1 },
+      { "foe": "vermin", "count": "1d6+T" }
+    ]
+  },
+  {
+    "key": "brute_thugs",
+    "min": 8,
+    "max": 8,
+    "foes": [
+      { "foe": "brute", "count": 1 },
+      { "foe": "thug", "count": "1d4+T" }
+    ]
+  },
+  {
+    "key": "tank_thugs",
+    "min": 9,
+    "max": 9,
+    "foes": [
+      { "foe": "tank", "count": 1 },
+      { "foe": "thug", "count": "1d4+T" }
+    ]
+  },
+  { "key": "swarm", "min": 10, "max": 10, "foes": [{ "foe": "swarm", "count": 1 }] },
+  { "key": "elite_slayer", "min": 11, "max": 11, "foes": [{ "foe": "elite_slayer", "count": 1 }] }
+]

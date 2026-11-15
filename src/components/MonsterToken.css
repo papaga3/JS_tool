@@ -1,0 +1,13 @@
+.monster-token {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  margin-right: 6px;
+  /* 32×32 pixel art: keep the pixels crisp when scaled up. */
+  image-rendering: pixelated;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.12);
+}
+.item-info-head .monster-token {
+  margin-right: 0;
+}

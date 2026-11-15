@@ -1,3 +1,5 @@
+import ItemIcon from './ItemIcon'
+import { SCROLL_ICON_KEY } from '../rules/icons'
 import { useState } from 'react'
 import type { ClassDefinition } from '../rules/classes'
 import { scrollInfo } from '../rules/itemInfo'
@@ -42,7 +44,10 @@ export default function ScrollList({ scrolls, cls, level, spellbook, moneyCp, on
             const problem = learnScrollProblem(spell, hero)
             return (
               <li key={o.id} {...bindItemInfo(scrollInfo(spell, cls, problem))} className="has-item-info">
-                <span className="cs-armor-name">{scrollName(spell)}</span>
+                <span className="cs-armor-name">
+                  <ItemIcon category="scrolls" itemKey={SCROLL_ICON_KEY} />
+                  {scrollName(spell)}
+                </span>
                 <span className="cs-armor-stat">{SCROLL_WEIGHT_LB} lb</span>
                 <button
                   type="button"

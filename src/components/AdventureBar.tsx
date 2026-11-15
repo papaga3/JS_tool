@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { useAdventure } from '../game/AdventureContext'
-import { ADVENTURE_TYPE_INFO, ADVENTURE_XP_REWARD, currentCity, type Destination } from '../rules/adventure'
+import { useHeroActions } from '../game/HeroActionsContext'
+import { ADVENTURE_TYPE_INFO, ADVENTURE_XP_REWARD, adventureScenes, currentCity, type Destination } from '../rules/adventure'
 import NewAdventureMenu from './NewAdventureMenu'
+import { PLOT_INFO } from '../rules/plots'
 import HeatMeter from './HeatMeter'
 import CompleteWildernessMenu from './CompleteWildernessMenu'
+import DefyDeathButton from './DefyDeathButton'
 
 type Props = {
   heroLevel: number
@@ -24,6 +27,10 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
   const others = cities.filter((c) => c.id !== city?.id)
   const [menuOpen, setMenuOpen] = useState(false)
   const [wildCompleteOpen, setWildCompleteOpen] = useState(false)
+  const [defyLog, setDefyLog] = useState<string | null>(null)
+  /** The rest the hero takes before setting out (user: every adventure starts rested). */
+  const [restLog, setRestLog] = useState<string | null>(null)
+  const heroActions = useHeroActions()
 
   const finish = (destination?: Destination) => {
     onComplete()
@@ -31,6 +38,9 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
   }
   // A wilderness adventure first asks where the journey ended.
   const complete = () => (adventure?.type === 'wilderness' ? setWildCompleteOpen(true) : finish())
+  // Urban adventures end through the Victory Point race (scenes.ts): Complete only once it is won.
+  const outcome = adventure?.type === 'urban' ? adventureScenes(adventure).outcome : null
+  const urbanUndecided = adventure?.type === 'urban' && outcome === null
   const abandon = () => {
     if (window.confirm('Abandon this adventure? You gain no XP for it.')) endAdventure({ completed: false })
   }
@@ -47,13 +57,37 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
               <strong title={adventure.threatChoice === 'level' ? 'Equal to your level' : 'Randomized'}>
                 T {adventure.threat}
               </strong>
+              {adventure.plot && (
+                <>
+                  , plot <strong title="See the city tab">{PLOT_INFO[adventure.plot.key].name}</strong>
+                </>
+              )}
             </span>
-            <button type="button" className="cs-adventure-btn" onClick={complete}>
-              Complete (+{ADVENTURE_XP_REWARD} XP)
-            </button>
-            <button type="button" className="cs-adventure-btn" onClick={abandon}>
-              Abandon
-            </button>
+            {outcome === 'lost' ? (
+              <button
+                type="button"
+                className="cs-adventure-btn"
+                title="The opponent won the Victory Point race. No XP."
+                onClick={() => endAdventure({ completed: false })}
+              >
+                End (lost)
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="cs-adventure-btn"
+                  disabled={urbanUndecided}
+                  title={urbanUndecided ? 'Win the final Action scene first (see the city tab)' : undefined}
+                  onClick={complete}
+                >
+                  Complete (+{ADVENTURE_XP_REWARD} XP)
+                </button>
+                <button type="button" className="cs-adventure-btn" onClick={abandon}>
+                  Abandon
+                </button>
+              </>
+            )}
           </>
         ) : (
           <>
@@ -99,6 +133,23 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
         </div>
       )}
       {lastLog && <p className="cs-adventure-log">{lastLog}</p>}
+      {adventure && (
+      <div className="cs-status cs-defy">
+        <span className="cs-status-label">Danger:</span>
+        <DefyDeathButton
+          what="this danger"
+          className="cs-adventure-btn"
+          onResult={(r) => setDefyLog(r.log)}
+        />
+        {state.defyDeathCount > 0 && (
+          <span className="cs-city-heat" title="Resets when the adventure is completed or abandoned">
+            used {state.defyDeathCount}× this adventure
+          </span>
+        )}
+      </div>
+      )}
+      {adventure && restLog && <p className="cs-adventure-log">{restLog}</p>}
+      {adventure && defyLog && <p className="cs-adventure-log">{defyLog}</p>}
 
       <CompleteWildernessMenu
         open={wildCompleteOpen}
@@ -117,6 +168,9 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
         heroLevel={heroLevel}
         state={state}
         onStart={(a, firstCity) => {
+          // Every adventure starts rested (user, 2026-11-15): HP to max, spells readied, as a new day.
+          const rested = heroActions.current()?.rest() ?? null
+          setRestLog(rested && `Setting out rested. ${rested}`)
           startAdventure(a, firstCity)
           setMenuOpen(false)
         }}

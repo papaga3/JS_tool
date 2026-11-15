@@ -6,7 +6,8 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // public/assets: third-party art packs (one ships a Tiled tileset named .tsx, which is XML).
+  globalIgnores(['dist', 'public/assets']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

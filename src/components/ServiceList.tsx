@@ -1,3 +1,4 @@
+import ItemIcon from './ItemIcon'
 import { findService, findTier, type ActiveService } from '../rules/services'
 import { serviceInfo } from '../rules/itemInfo'
 import { formatMoney } from '../rules/money'
@@ -23,7 +24,10 @@ export default function ServiceList({ services, onStop }: Props) {
           const name = def.tiers.length > 1 ? `${def.name} (${tier.label})` : def.name
           return (
             <li key={a.id} {...bindItemInfo(serviceInfo(def, tier, true))} className="has-item-info">
-              <span className="cs-armor-name">{name}</span>
+              <span className="cs-armor-name">
+                <ItemIcon category="services" itemKey={def.key} />
+                {name}
+              </span>
               <span className="cs-armor-stat">{formatMoney(tier.cost)}/day</span>
               <button
                 type="button"

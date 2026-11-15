@@ -1,0 +1,44 @@
+{
+  "source": "Original placeholder lists written for this app (not UNE's). Used when ref/une/une.json is missing.",
+  "npc_modifier": [
+    "anxious", "boastful", "weathered", "soft-spoken", "greedy", "honest", "reckless", "bitter", "grieving", "ambitious",
+    "superstitious", "loyal", "sly", "cheerful", "proud", "scarred", "gossiping", "stubborn", "devout", "secretive"
+  ],
+  "npc_noun": [
+    "innkeeper", "smuggler", "guard captain", "fishwife", "scribe", "tanner", "moneylender", "acolyte", "sellsword", "herbalist",
+    "rat-catcher", "bard", "noblewoman", "ferryman", "alchemist", "cutpurse", "stablehand", "magistrate", "sailor", "cartographer"
+  ],
+  "motivation_verb": [
+    "protect", "hoard", "expose", "escape", "avenge", "win", "hide", "restore", "corrupt", "befriend",
+    "ruin", "repay", "uncover", "flee", "earn", "control", "forget", "prove", "rescue", "destroy"
+  ],
+  "motivation_noun": [
+    "a debt", "a rival", "an heirloom", "a guild",
+    "a lost child", "a secret", "the old temple", "a lover",
+    "the harbor", "a curse", "a forged letter", "the city watch",
+    "a buried hoard", "an old oath", "a sickness", "a reputation",
+    "a map", "a prophecy", "the tax rolls", "a stolen relic"
+  ],
+  "bearing": [
+    { "demeanor": "calculating", "max": 12, "words": ["deal", "scheme", "leverage", "trade", "trap"] },
+    { "demeanor": "unhinged", "max": 24, "words": ["visions", "panic", "nonsense", "omens", "ravings"] },
+    { "demeanor": "warm", "max": 36, "words": ["thanks", "welcome", "a gift", "kinship", "good news"] },
+    { "demeanor": "menacing", "max": 49, "words": ["threats", "a warning", "a duel", "a ransom", "revenge"] },
+    { "demeanor": "probing", "max": 62, "words": ["a favor", "an inquiry", "a test", "a challenge", "an errand"] },
+    { "demeanor": "informed", "max": 75, "words": ["gossip", "a ledger", "a sighting", "a confession", "old lore"] },
+    { "demeanor": "cryptic", "max": 88, "words": ["a riddle", "half-truths", "a hidden door", "a stranger", "a sign"] },
+    { "demeanor": "judgmental", "max": 100, "words": ["your kind", "your past", "a grudge", "your manners", "your company"] }
+  ],
+  "focus": [
+    { "max": 10, "value": "current task" },
+    { "max": 20, "value": "gear" },
+    { "max": 30, "value": "money" },
+    { "max": 40, "value": "companions" },
+    { "max": 50, "value": "reputation" },
+    { "max": 60, "value": "past deeds" },
+    { "max": 70, "value": "next move" },
+    { "max": 80, "value": "home town" },
+    { "max": 90, "value": "foes" },
+    { "max": 100, "value": "secrets" }
+  ]
+}

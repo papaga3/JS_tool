@@ -24,6 +24,15 @@ export type RawItemData = {
   traits: RawEntry[]
   /** Spells (spells/*.json): not items either, but scrolls may carry them later. */
   spells: RawEntry[]
+  /** Monsters (monsters/*.json, Scarlet Heroes format): not items, loaded the same way. */
+  monsters: RawEntry[]
+  /**
+   * Where monsters live (monsters/spawn/*.json: `key` = a monster's key, plus `terrains`, `encounter_level`,
+   * `frequency`), merged into the monsters at load. Kept apart because the BFRPG spawn data is OGL 1.0a.
+   */
+  monsterSpawns: RawEntry[]
+  /** Terrain types (terrain/*.json): battle maps now, the world map and dungeons later. */
+  terrains: RawEntry[]
 }
 
 export interface ItemSource {
@@ -61,6 +70,9 @@ export function createJsonItemSource(): ItemSource {
         potions,
         traits,
         spells,
+        monsters,
+        monsterSpawns,
+        terrains,
       ] =
         await Promise.all([
           loadFolder(
@@ -107,6 +119,18 @@ export function createJsonItemSource(): ItemSource {
             import.meta.glob('../../spells/*.json', { import: 'default' }),
             'spells',
           ),
+          loadFolder(
+            import.meta.glob('../../monsters/*.json', { import: 'default' }),
+            'monsters',
+          ),
+          loadFolder(
+            import.meta.glob('../../monsters/spawn/*.json', { import: 'default' }),
+            'monster spawns',
+          ),
+          loadFolder(
+            import.meta.glob('../../terrain/*.json', { import: 'default' }),
+            'terrains',
+          ),
         ])
       return {
         meleeWeaponTypes,
@@ -120,6 +144,9 @@ export function createJsonItemSource(): ItemSource {
         potions,
         traits,
         spells,
+        monsters,
+        monsterSpawns,
+        terrains,
       }
     },
   }

@@ -183,3 +183,598 @@
   font: inherit;
   cursor: pointer;
 }
+
+/* NPCs */
+.npc-actions {
+  display: flex;
+  gap: 4px;
+}
+.npc-actions button,
+.npc-row button,
+.npc-delete {
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  padding: 2px 10px;
+  border: 1px solid #2b2118;
+  border-radius: 4px;
+  background: #e7dcc2;
+  color: #2b2118;
+  cursor: pointer;
+}
+.npc-actions button:hover,
+.npc-row button:hover,
+.npc-delete:hover {
+  background: #d9cfba;
+}
+.npc-actions button {
+  flex: 1;
+}
+.npc-tag {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-variant: small-caps;
+  background: #2b2118;
+  color: #f6efdf;
+}
+.npc-placeholder {
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #a33;
+  cursor: help;
+}
+
+.npc-detail {
+  width: 340px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-right: 2px solid #2b2118;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: #fbf6ea;
+}
+.npc-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.npc-detail-head input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: bold;
+  border: none;
+  border-bottom: 1px solid #2b2118;
+  background: transparent;
+}
+.npc-detail p,
+.npc-detail ul {
+  margin: 0;
+}
+.npc-relations {
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+.npc-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.npc-row label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.npc-row select {
+  font: inherit;
+  font-variant: normal;
+  font-weight: normal;
+}
+.npc-result {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px;
+  border-left: 3px solid #8a7a62;
+  background: #efe6d0;
+}
+.npc-log-line {
+  font-size: 0.8rem;
+  color: #5a4a38;
+}
+.npc-delete {
+  align-self: flex-start;
+  margin-top: auto;
+  color: #a33;
+}
+
+/* Generator dialogs (inside the shop/creator frame) */
+.npcgen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.npcgen-sentence {
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.npcgen-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant: small-caps;
+  font-weight: bold;
+}
+.npcgen-name input,
+.npcgen-rival-head input {
+  flex: 1;
+  font: inherit;
+  font-variant: normal;
+  font-weight: normal;
+}
+.npc-log {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: #5a4a38;
+}
+.npcgen-rival {
+  padding: 8px 10px;
+  border: 1px solid #8a7a62;
+  border-radius: 4px;
+}
+.npcgen-rival p {
+  margin: 4px 0 0;
+}
+.npcgen-rival-head {
+  display: flex;
+  gap: 8px;
+}
+.npcgen-rival-head select,
+.npcgen-pairs select {
+  font: inherit;
+}
+.npcgen h3 {
+  margin: 4px 0 0;
+  font-variant: small-caps;
+}
+.npcgen-pairs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.npcgen-pairs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Job titles */
+.job-select {
+  display: inline-flex;
+  gap: 4px;
+  flex: 1;
+}
+.job-select select {
+  flex: 1;
+  font: inherit;
+  font-variant: normal;
+  font-weight: normal;
+}
+.job-select button {
+  font: inherit;
+  border: 1px solid #2b2118;
+  border-radius: 4px;
+  background: #e7dcc2;
+  cursor: pointer;
+  padding: 0 6px;
+}
+.npc-job {
+  display: block;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #5a4a38;
+}
+
+/* Plot roles: one color each, so the antagonist and the victim are never confused. */
+.role-antagonist {
+  --role: #9b2222;
+}
+.role-target {
+  --role: #1f4f8a;
+}
+.role-rescue {
+  --role: #2d6b33;
+}
+.role-actor {
+  --role: #6b4a8a;
+}
+.role-challenge {
+  --role: #8a5a1f;
+}
+.role-banner {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--role);
+  color: #fff;
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+.role-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--role);
+  color: #fff;
+  font-variant: small-caps;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.role-badge-small {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  padding: 0 6px;
+}
+
+/* Plot and scene cards (on the city map) */
+.adventure-board {
+  align-self: stretch;
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.adventure-board > .plot-panel {
+  flex: 1 1 340px;
+  max-width: 600px;
+}
+.plot-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #fbf6ea;
+  border: 2px solid #2b2118;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(43, 33, 24, 0.25);
+  box-sizing: border-box;
+}
+.plot-panel p {
+  margin: 0;
+}
+.plot-panel header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.plot-panel h2 {
+  margin: 0;
+  font-variant: small-caps;
+}
+.plot-kicker {
+  font-variant: small-caps;
+  color: #8a7a62;
+}
+.plot-goal {
+  padding: 6px 10px;
+  border-left: 3px solid #2b2118;
+  background: #efe6d0;
+}
+.plot-slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.plot-slots li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.plot-slot-hidden {
+  color: #5a4a38;
+}
+.plot-slot-hidden .role-badge {
+  opacity: 0.55;
+}
+.plot-note {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #5a4a38;
+}
+.plot-npc {
+  font: inherit;
+  font-weight: bold;
+  border: none;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.plot-redraw {
+  font: inherit;
+  font-size: 0.8rem;
+  border: none;
+  background: none;
+  color: #8a7a62;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.plot-draw,
+.scene-buttons button:not(.plot-redraw) {
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  padding: 2px 10px;
+  border: 1px solid #2b2118;
+  border-radius: 4px;
+  background: #e7dcc2;
+  cursor: pointer;
+}
+
+/* Scenes: the Victory Point race */
+.vp-meter {
+  display: grid;
+  grid-template-columns: 7.5em 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.vp-label {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+.vp-track {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+}
+.vp-seg {
+  height: 14px;
+  border: 1px solid #2b2118;
+  background: #efe6d0;
+}
+.vp-hero .vp-seg-on {
+  background: #2f6f3a;
+}
+.vp-opponent .vp-seg-on {
+  background: #a3322b;
+}
+.vp-value {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5em;
+  text-align: right;
+}
+.scene-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.9rem;
+}
+.scene-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.scene-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.scene-challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.scene-buttons button.scene-chosen {
+  background: #2b2118;
+  color: #fbf6ea;
+}
+.scene-buttons select {
+  font: inherit;
+  padding: 2px 4px;
+}
+.scene-rest {
+  margin-left: auto;
+}
+.scene-active {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px dashed #2b2118;
+  background: #efe6d0;
+}
+.scene-final {
+  border: 2px solid #2f6f3a;
+}
+.scene-final-btn {
+  border-color: #2f6f3a !important;
+}
+.scene-outcome {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px;
+  border-left: 4px solid;
+}
+.scene-won {
+  border-color: #2f6f3a;
+  background: #e2efd9;
+}
+.scene-lost {
+  border-color: #a3322b;
+  background: #f4dcd8;
+}
+.plot-log {
+  font-size: 0.85rem;
+  color: #5a4a38;
+}
+.plot-log ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* Drawing a plot role */
+.actor-candidates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.actor-candidates button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: inherit;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #8a7a62;
+  border-radius: 4px;
+  background: #fbf6ea;
+  cursor: pointer;
+}
+.actor-candidates button:hover {
+  background: #efe6d0;
+}
+.actor-candidates span {
+  font-size: 0.85rem;
+  color: #5a4a38;
+}
+.actor-new {
+  align-self: flex-start;
+}
+
+/* Combat window */
+.combat {
+  width: min(1320px, 98vw);
+}
+.combat-fight-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+.combat-map {
+  flex: none;
+  max-width: 100%;
+  overflow: auto;
+}
+.combat-map p {
+  max-width: 600px;
+}
+.combat-fight-layout .combat-fight {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.combat h3 {
+  margin: 10px 0 4px;
+  font-variant: small-caps;
+}
+.combat-groups {
+  margin: 0;
+  padding-left: 18px;
+}
+.combat-groups li {
+  margin-bottom: 4px;
+}
+.combat-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.combat-quick input {
+  font: inherit;
+  padding: 1px 4px;
+}
+.combat-error {
+  color: #9b2222;
+  margin: 4px 0 0;
+}
+.combat-fight {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.combat-hero {
+  margin: 0;
+}
+.combat-enemies {
+  border-collapse: collapse;
+  width: 100%;
+}
+.combat-enemies th,
+.combat-enemies td {
+  text-align: left;
+  padding: 2px 6px;
+  border-bottom: 1px solid #d8cdb4;
+}
+.combat-target {
+  background: #f1e3c4;
+}
+.combat-out {
+  color: #8a7a62;
+  text-decoration: line-through;
+}
+.combat-log {
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding-left: 28px;
+  font-size: 0.85rem;
+  color: #3d3024;
+  border-top: 1px dashed #8a7a62;
+}
+
+.combat-results {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.combat-results li {
+  padding: 2px 0;
+  border-bottom: 1px solid #e7dcc2;
+}
+
+.combat-spells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+.combat-spell-used {
+  color: #8a7a62;
+  text-decoration: line-through;
+}

@@ -2,3 +2,4 @@
 import { loadItemCatalog } from '../data/itemCatalog'
 
 await loadItemCatalog()
+

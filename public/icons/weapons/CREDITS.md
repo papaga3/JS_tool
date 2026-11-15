@@ -4,7 +4,7 @@ Icons from [game-icons.net](https://game-icons.net) (source: https://github.com/
 licensed under **Creative Commons Attribution 3.0** (https://creativecommons.org/licenses/by/3.0/).
 Unmodified, renamed to the weapon `key` from `items/weapons.json`.
 
-Attribution must stay with the app (e.g. surfaced in an in-app credits/about page).
+Attribution must stay with the app (it is shown in the in-app Credits window).
 
 | File | Original icon | Author | Source |
 | --- | --- | --- | --- |

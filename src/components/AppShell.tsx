@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react'
 import CharacterSheet from './CharacterSheet'
+import CreditsWindow from './CreditsWindow'
+import DiceRoller from './DiceRoller'
 import FloatingWindow from './FloatingWindow'
 import LocationView from './LocationView'
 import { useAdventure } from '../game/AdventureContext'
+import { useGameSession } from '../game/GameSessionContext'
 import { currentLocation } from '../rules/location'
-import { defaultRect, type Rect } from '../rules/windowRect'
+import { defaultRect, sideRect, type Rect } from '../rules/windowRect'
 import { usePersistence } from '../storage/usePersistence'
 import { DEFAULT_LAYOUT, loadLayout, saveLayout, type Layout, type MapView } from '../storage/layoutSave'
 import './AppShell.css'
@@ -19,11 +22,16 @@ export default function AppShell() {
   usePersistence({ value: layout, load: loadLayout, save: saveLayout, restore: setLayout, label: 'layout' })
 
   const { state } = useAdventure()
+  // A new game remounts the map views and the dice roller, so nothing from the old game lingers.
+  const { gameId } = useGameSession()
   const location = useMemo(() => currentLocation(state), [state])
 
   // First run: place the window for this screen (not saved until it is moved or resized).
   const [fallbackRect] = useState<Rect>(() => defaultRect({ width: window.innerWidth, height: window.innerHeight }))
   const sheetRect = layout.sheetRect ?? fallbackRect
+  const [diceFallback] = useState<Rect>(() => sideRect({ width: window.innerWidth, height: window.innerHeight }))
+  const diceRect = layout.diceRect ?? diceFallback
+  const [creditsOpen, setCreditsOpen] = useState(false)
 
   const showView = (view: MapView) => setLayout((l) => (l.view === view ? l : { ...l, view }))
   const tabs: { view: MapView; label: string }[] = [
@@ -59,13 +67,22 @@ export default function AppShell() {
         >
           Character sheet
         </button>
+        <button
+          type="button"
+          className="app-tab app-tab-sheet"
+          aria-pressed={layout.diceOpen}
+          title={layout.diceOpen ? 'Hide the dice roller' : 'Show the dice roller'}
+          onClick={() => setLayout((l) => ({ ...l, diceOpen: !l.diceOpen }))}
+        >
+          Dice
+        </button>
       </nav>
 
       <main className="app-view" role="tabpanel" id={`view-${layout.view}`} aria-labelledby={`tab-${layout.view}`}>
         {layout.view === 'world' ? (
           <div className="map-canvas world-map" aria-label="World map" />
         ) : (
-          <LocationView location={location} />
+          <LocationView key={gameId} location={location} />
         )}
       </main>
 
@@ -78,6 +95,27 @@ export default function AppShell() {
       >
         <CharacterSheet />
       </FloatingWindow>
+
+      <FloatingWindow
+        title="Dice"
+        open={layout.diceOpen}
+        rect={diceRect}
+        onRectChange={(diceRect) => setLayout((l) => ({ ...l, diceRect }))}
+        onClose={() => setLayout((l) => ({ ...l, diceOpen: false }))}
+      >
+        <DiceRoller key={gameId} />
+      </FloatingWindow>
+
+      <button
+        type="button"
+        className="credits-tab"
+        aria-pressed={creditsOpen}
+        title="Credits and licences"
+        onClick={() => setCreditsOpen(true)}
+      >
+        Credits
+      </button>
+      <CreditsWindow open={creditsOpen} onClose={() => setCreditsOpen(false)} />
     </div>
   )
 }

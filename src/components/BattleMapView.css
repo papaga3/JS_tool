@@ -1,0 +1,103 @@
+/* Battle map */
+.bm {
+  position: relative;
+  display: grid;
+  border: 2px solid #5a4a38;
+  background: #e9dfc8;
+  user-select: none;
+  touch-action: none;
+  flex: none;
+}
+.bm-cell {
+  box-sizing: border-box;
+  border-right: 1px solid rgba(90, 74, 56, 0.18);
+  border-bottom: 1px solid rgba(90, 74, 56, 0.18);
+  cursor: crosshair;
+}
+.bm-floor {
+  background: #e9dfc8;
+}
+.bm-wall {
+  background: #4b4037;
+}
+.bm-difficult {
+  background: repeating-linear-gradient(45deg, #cdb98f 0 3px, #e1d2ae 3px 6px);
+}
+.bm-partial_cover {
+  background: radial-gradient(circle, #8fa36a 0 35%, #e9dfc8 36%);
+}
+.bm-heavy_cover {
+  background: radial-gradient(circle, #4f6b36 0 48%, #e9dfc8 50%);
+}
+/* Water: a blue layer over whatever terrain the square has. */
+.bm-water {
+  box-shadow: inset 0 0 0 999px rgba(62, 120, 178, 0.55);
+}
+.bm-hl-move {
+  outline: 2px solid rgba(46, 140, 64, 0.85);
+  outline-offset: -3px;
+  cursor: pointer;
+}
+.bm-hl-dash {
+  outline: 2px dashed rgba(196, 140, 30, 0.9);
+  outline-offset: -3px;
+  cursor: pointer;
+}
+.bm-token {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bm-token img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.bm-token-enemy {
+  box-shadow: inset 0 0 0 2px rgba(155, 34, 34, 0.7);
+  border-radius: 3px;
+}
+.bm-token-selected {
+  box-shadow: 0 0 0 3px #d18b1f;
+  z-index: 2;
+}
+.bm-token-dead {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.bm-hero {
+  width: 86%;
+  height: 86%;
+  border-radius: 50%;
+  background: #2d5f9a;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f4ecd8;
+}
+
+.bm-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  font-size: 0.85rem;
+  margin: 4px 0;
+}
+.bm-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #5a4a38;
+  vertical-align: middle;
+  margin-right: 3px;
+}

@@ -1,3 +1,4 @@
+import ItemIcon from './ItemIcon'
 import { describeSpecialist, findSpecialist, type HiredSpecialist } from '../rules/specialists'
 import { specialistInfo } from '../rules/itemInfo'
 import { formatMoney } from '../rules/money'
@@ -21,7 +22,10 @@ export default function HirelingList({ hired, onDismiss }: Props) {
           if (!def) return null
           return (
             <li key={h.id} {...bindItemInfo(specialistInfo(def, true))} className="has-item-info">
-              <span className="cs-armor-name">{def.name}</span>
+              <span className="cs-armor-name">
+                <ItemIcon category="specialists" itemKey={def.key} />
+                {def.name}
+              </span>
               <span className="cs-armor-stat">
                 {describeSpecialist(def) || '—'} · {formatMoney(def.cost_per_day)}/day
               </span>

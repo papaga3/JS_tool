@@ -1,3 +1,6 @@
+import { SCROLL_ICON_KEY, type IconCategory } from './icons'
+import { findTerrain } from './terrains'
+import type { Monster, MonsterInstance } from './monsters'
 import { formatModifier } from './abilityModifiers'
 import { armorSlot, type ResolvedArmor } from './armor'
 import { classRestriction, type ClassDefinition } from './classes'
@@ -22,6 +25,10 @@ export type ItemInfo = {
   lines: { label: string; value: string }[]
   /** Highlighted notes, e.g. class restrictions. `warn` ones are shown in red. */
   notes: { text: string; warn?: boolean }[]
+  /** The item's icon, if it has one (see src/rules/icons.ts). */
+  icon?: { category: IconCategory; key: string }
+  /** A monster's token: a PNG path under public/assets/ (shown instead of the icon, larger). */
+  token?: string
 }
 
 export function weaponInfo(w: ResolvedWeapon, cls: ClassDefinition | undefined): ItemInfo {
@@ -63,6 +70,7 @@ export function weaponInfo(w: ResolvedWeapon, cls: ClassDefinition | undefined):
   }
   return {
     title: w.name,
+    icon: { category: 'weapons', key: w.key },
     subtitle: `${w.typeName} · ${w.category === 'ranged' ? 'ranged' : 'melee'} weapon`,
     lines,
     notes,
@@ -92,6 +100,7 @@ export function armorInfo(
   if (worn !== undefined) lines.push({ label: 'Status', value: worn ? 'Worn' : 'In inventory' })
   return {
     title: a.name,
+    icon: { category: 'armors', key: a.key },
     subtitle: `${a.typeName} · ${isShield ? 'shield' : 'body armor'}`,
     lines,
     notes: restriction ? [{ text: restriction, warn: true }] : [],
@@ -115,6 +124,7 @@ export function specialistInfo(
   if (hired) lines.push({ label: 'Status', value: 'Hired' })
   return {
     title: s.name,
+    icon: { category: 'specialists', key: s.key },
     subtitle: 'specialist · stays out of danger',
     lines,
     notes: [
@@ -141,6 +151,7 @@ export function serviceInfo(
   if (active) lines.push({ label: 'Status', value: 'Active' })
   return {
     title: s.name,
+    icon: { category: 'services', key: s.key },
     subtitle: `${s.type === 'continuous' ? 'continuous' : 'one-time'} service`,
     lines,
     notes: [
@@ -164,6 +175,7 @@ export function gearInfo(g: ResolvedGear, owned?: boolean): ItemInfo {
   if (owned) lines.push({ label: 'Status', value: 'Owned' })
   return {
     title: g.name,
+    icon: { category: 'gear', key: g.key },
     subtitle: g.typeName.toLowerCase(),
     lines,
     notes: [{ text: gearTypeRule(g.type) }],
@@ -184,7 +196,7 @@ export function potionInfo(p: ResolvedPotion, owned?: boolean): ItemInfo {
   if (owned) lines.push({ label: 'Status', value: 'Carried' })
   const notes: ItemInfo['notes'] = []
   if (p.cursed) notes.push({ text: 'Cursed', warn: true })
-  return { title: p.name, subtitle: 'potion · one drink', lines, notes }
+  return { title: p.name, subtitle: 'potion · one drink', lines, notes, icon: { category: 'potions', key: p.key } }
 }
 
 const SPELL_LIST_LABELS: Record<string, string> = {
@@ -222,7 +234,13 @@ export function spellInfo(s: ResolvedSpell, cls: ClassDefinition | undefined): I
     )
     notes.push({ text: `${s.reverse.name}: ${s.reverse.description}` })
   }
-  return { title: s.name, subtitle: `spell · ${levels}${s.reverse ? ' · reversible' : ''}`, lines, notes }
+  return {
+    title: s.name,
+    subtitle: `spell · ${levels}${s.reverse ? ' · reversible' : ''}`,
+    lines,
+    notes,
+    icon: { category: 'spells', key: s.key },
+  }
 }
 
 /**
@@ -239,8 +257,53 @@ export function scrollInfo(s: ResolvedSpell, cls: ClassDefinition | undefined, l
   )
   return {
     title: `Scroll of ${s.name}`,
+    icon: { category: 'scrolls', key: SCROLL_ICON_KEY },
     subtitle: `scroll · ${info.subtitle.replace(/^spell · /, '')}`,
     lines: [...info.lines, { label: 'Weight', value: `${SCROLL_WEIGHT_LB} lb` }],
     notes,
   }
+}
+
+/** Longest description shown in a monster's info window (the BFRPG texts can run long). */
+const MONSTER_INFO_DESCRIPTION_MAX = 400
+
+const shorten = (text: string, max: number): string =>
+  text.length <= max ? text : `${text.slice(0, max).replace(/\s+\S*$/, '')}…`
+
+/**
+ * A monster's sheet for the info window: from the monster list (`Monster`), or a spawned enemy
+ * (`MonsterInstance`: its current HP, rolled weapon and treasure).
+ */
+export function monsterInfo(m: Monster | MonsterInstance): ItemInfo {
+  const spawned = 'maxHp' in m
+  const lines = [
+    { label: 'Hit dice', value: m.hitDice },
+    { label: 'HP', value: spawned ? `${m.hp}/${m.maxHp}` : String(m.hp) },
+    { label: 'Armor class', value: String(m.armorClass) },
+    { label: 'Attacks', value: m.attacks.map((a) => a.text).join(' or ') + (m.attackMode === 'all' ? ' (all each action)' : '') },
+    { label: 'Morale', value: m.morale >= 13 ? '13 (never flees)' : String(m.morale) },
+  ]
+  if (spawned) {
+    if (m.weapon) lines.push({ label: 'Weapon', value: `${m.weapon.name} (${m.weapon.damage})` })
+    lines.push({ label: 'Treasure', value: m.treasure ?? 'none' })
+  } else {
+    lines.push(
+      { label: 'Movement', value: m.movement },
+      { label: 'Skill bonus', value: formatModifier(m.skillBonus) },
+      { label: 'Appearing', value: m.numberAppearing },
+      ...(m.terrains.length
+        ? [{ label: 'Lives in', value: m.terrains.map((t) => findTerrain(t)?.name ?? t).join(', ') }]
+        : []),
+      ...(m.encounterLevel !== null
+        ? [{ label: 'Encounter level', value: `${m.encounterLevel}${m.frequency !== null ? ` (frequency ${m.frequency})` : ''}` }]
+        : []),
+      {
+        label: 'Treasure',
+        value: m.treasure.mode === 'auto' ? 'rolled from HD' : m.treasure.mode === 'none' ? 'none' : m.treasure.code,
+      },
+    )
+  }
+  const notes: ItemInfo['notes'] = m.special.map((text) => ({ text }))
+  notes.push({ text: shorten(m.description, MONSTER_INFO_DESCRIPTION_MAX) })
+  return { title: m.name, subtitle: 'Monster', lines, notes, token: m.token }
 }

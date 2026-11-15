@@ -1,0 +1,8 @@
+[
+  { "key": "poor_people", "name": "Poor people" },
+  { "key": "ethnic_minority", "name": "Ethnic minority" },
+  { "key": "religious_minority", "name": "Religious minority" },
+  { "key": "foreigners", "name": "Foreigners" },
+  { "key": "demi_humans", "name": "Demi-humans (dwarves, elves, halflings)" },
+  { "key": "former_convicts", "name": "Former convicts" }
+]

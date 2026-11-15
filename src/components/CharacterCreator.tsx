@@ -1,3 +1,4 @@
+import ItemIcon from './ItemIcon'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ABILITIES, ABILITY_LABELS, type Ability, type Character } from '../character/character'
 import {
@@ -341,6 +342,7 @@ export default function CharacterCreator({ open, onClose, modSystem, onCreate }:
                   <li key={s.key} {...bindItemInfo(spellInfo(s, cls))} className="has-item-info">
                     <label className={full ? 'creator-spell-full' : undefined}>
                       <input type="checkbox" checked={on} disabled={full} onChange={() => togglePick(s.key)} />
+                      <ItemIcon category="spells" itemKey={s.key} size={18} />
                       {s.name}
                       {s.reverse ? '*' : ''}
                     </label>

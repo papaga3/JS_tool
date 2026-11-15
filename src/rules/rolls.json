@@ -1,4 +1,11 @@
 [
+    { "key": "strength_check", "name": "strength check", "stat": "strength" },
+    { "key": "dexterity_check", "name": "dexterity check", "stat": "dexterity" },
+    { "key": "constitution_check", "name": "constitution check", "stat": "constitution" },
+    { "key": "intelligence_check", "name": "intelligence check", "stat": "intelligence" },
+    { "key": "wisdom_check", "name": "wisdom check", "stat": "wisdom" },
+    { "key": "charisma_check", "name": "charisma check", "stat": "charisma" },
+
     { "key": "athletics_roll", "name": "athletics roll", "stat": "strength" },
 
     { "key": "acrobatics_roll", "name": "acrobatics roll", "stat": "dexterity" },

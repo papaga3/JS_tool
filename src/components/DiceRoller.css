@@ -1,0 +1,62 @@
+.dice-roller {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+}
+.dice-roller h3,
+.dice-roller h4 {
+  margin: 6px 0 0;
+}
+.dice-free {
+  display: flex;
+  gap: 6px;
+}
+.dice-free input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.05rem;
+}
+.dice-latest {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid #8a7a62;
+  border-radius: 4px;
+  background: #f6efdf;
+}
+.dice-latest-title {
+  font-size: 0.85rem;
+  color: #5a4a36;
+}
+.dice-latest-result {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+.dice-success {
+  border-color: #3f7a3a;
+  background: #e6f1df;
+}
+.dice-failure {
+  border-color: #9a3a2e;
+  background: #f6e2dc;
+}
+.dice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.dice-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dice-history {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 0.85rem;
+  max-height: 180px;
+  overflow-y: auto;
+}

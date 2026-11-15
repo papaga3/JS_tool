@@ -834,6 +834,10 @@
   border-radius: 20px;
   cursor: pointer;
 }
+.cs-adventure-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .cs-adventure-area .cs-status {
   margin-bottom: 8px;
 }
@@ -915,4 +919,15 @@
   background: #fffaf0;
   border: 1px solid var(--ink);
   border-radius: 4px;
+}
+
+/* Item icons in the sheet's lists and the weapons-tray marker */
+.cs-armor-name .item-icon {
+  margin-right: 6px;
+}
+.cs-info-mark .item-icon {
+  margin-right: 0;
+}
+.cs-info-mark:has(.item-icon) {
+  opacity: 1;
 }

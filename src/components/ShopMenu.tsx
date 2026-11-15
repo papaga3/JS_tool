@@ -1,3 +1,4 @@
+import ItemIcon from './ItemIcon'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { formatMoney } from '../rules/money'
 import {
@@ -350,6 +351,7 @@ export default function ShopMenu({
               className={rowClass(classRestriction(heroClass, 'weapon', w.type, w.typeName))}
             >
               <td className="shop-name">
+                <ItemIcon category="weapons" itemKey={w.key} />
                 {w.name}
                 {w.special.length > 0 && (
                   <span className="shop-special"> ({w.special.join(', ')})</span>
@@ -401,7 +403,10 @@ export default function ShopMenu({
               {...bindItemInfo(armorInfo(a, heroClass))}
               className={rowClass(classRestriction(heroClass, 'armor', a.type, a.typeName))}
             >
-              <td className="shop-name">{a.name}</td>
+              <td className="shop-name">
+                <ItemIcon category="armors" itemKey={a.key} />
+                {a.name}
+              </td>
               <td>{a.typeName}</td>
               <td>{armorSlot(a) === 'body' ? a.AC : '—'}</td>
               <td>{a.bonus_AC ? formatModifier(a.bonus_AC) : '—'}</td>
@@ -471,7 +476,10 @@ export default function ShopMenu({
             </tr>,
             (sp) => (
               <tr key={sp.key} {...bindItemInfo(specialistInfo(sp))} className={rowClass(null)}>
-                <td className="shop-name">{sp.name}</td>
+                <td className="shop-name">
+                  <ItemIcon category="specialists" itemKey={sp.key} />
+                  {sp.name}
+                </td>
                 <td className="shop-benefit">{describeSpecialist(sp) || '—'}</td>
                 <td>{hiredCount(sp.key) || '—'}</td>
                 <td className="shop-cost">{formatMoney(sp.cost_per_day)}</td>
@@ -514,7 +522,10 @@ export default function ShopMenu({
           </tr>,
           (r) => (
             <tr key={r.key} {...bindItemInfo(serviceInfo(r.service, r.tier))} className={rowClass(null)}>
-              <td className="shop-name">{r.name}</td>
+              <td className="shop-name">
+                <ItemIcon category="services" itemKey={r.service.key} />
+                {r.name}
+              </td>
               <td className="shop-name">{r.service.tiers.length > 1 ? r.tier.label : '—'}</td>
               <td>{SERVICE_TYPE_LABELS[r.service.type]}</td>
               <td className="shop-cost">
@@ -568,7 +579,10 @@ export default function ShopMenu({
           </tr>,
           (p) => (
             <tr key={p.key} {...bindItemInfo(potionInfo(p))} className={rowClass(null)}>
-              <td className="shop-name">{p.name}</td>
+              <td className="shop-name">
+                <ItemIcon category="potions" itemKey={p.key} />
+                {p.name}
+              </td>
               <td className="shop-benefit">
                 {p.effects.map((e) => e.description ?? e.name).join(' ')}
               </td>
@@ -608,7 +622,10 @@ export default function ShopMenu({
           </tr>,
           (g) => (
             <tr key={g.key} {...bindItemInfo(gearInfo(g))} className={rowClass(null)}>
-              <td className="shop-name">{g.name}</td>
+              <td className="shop-name">
+                <ItemIcon category="gear" itemKey={g.key} />
+                {g.name}
+              </td>
               <td>{g.typeName}</td>
               <td>{g.hold ? `${g.hold} lb` : '—'}</td>
               <td>{g.capacityBonus ? `+${g.capacityBonus} lb` : '—'}</td>
