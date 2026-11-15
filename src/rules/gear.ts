@@ -25,6 +25,25 @@ export type GearEntry = {
   speed?: number
   /** Navigation: % added on top of the speed, like a shield's bonus AC. Stacks. */
   bonus_speed?: number
+  /** Ship (BFRPG Water Transportation): miles per day, whether it can sail the sea, cargo, hull. */
+  miles_per_day?: number
+  sea_going?: boolean
+  cargo_tons?: number
+  hardness?: number
+  hull_hp?: number
+  crew?: number
+}
+
+/** A ship's stats (BFRPG vehicles; DESIGN_NOTES "Ships"). */
+export type ShipStats = {
+  milesPerDay: number
+  /** Small boats (canoe, raft, rowboat, riverboat) are freshwater only. */
+  seaGoing: boolean
+  cargoTons: number
+  hardness: number
+  hullHp: number
+  /** Listed crew; repairs count 20 % of it (rounded up, at least 1). */
+  crew: number
 }
 
 /** What a type's rules work out for an item. */
@@ -41,6 +60,8 @@ export type GearStats = {
   speed: number | null
   /** Travel speed % added on top of `speed` (navigation gear); stacks. 0 for other types. */
   bonusSpeed: number
+  /** Ships only. */
+  ship: ShipStats | null
 }
 
 type GearTypeRule = {
@@ -82,6 +103,7 @@ export const GEAR_TYPES = {
         capacityBonus: round2(hold * CONTAINER_CAPACITY_PER_HOLD),
         speed: null,
         bonusSpeed: 0,
+        ship: null,
       }
     },
   },
@@ -100,6 +122,7 @@ export const GEAR_TYPES = {
       capacityBonus: requireNumber(e, 'capacity', 'lb'),
       speed: requireNumber(e, 'speed', '%'),
       bonusSpeed: 0,
+      ship: null,
     }),
   },
   /** Navigation gear (compass, map): `bonus_speed` % added on top of the mount speed. Stacks. */
@@ -112,7 +135,34 @@ export const GEAR_TYPES = {
       capacityBonus: 0,
       speed: null,
       bonusSpeed: requireNumber(e, 'bonus_speed', '%'),
+      ship: null,
     }),
+  },
+  /**
+   * Ships (BFRPG Water Transportation, user 2026-11-15): needed to cross water hexes on the world map. No
+   * crew needed; they weigh 0 for the hero and carry their own inventory (cargo).
+   */
+  ship: {
+    name: 'Ship',
+    rule: 'Ships cross water on the world map (small boats: rivers and lakes only) and carry their own cargo.',
+    resolve: (e) => {
+      if (typeof e.sea_going !== 'boolean') throw new Error(`gear "${e.key}": a ship needs "sea_going" (true/false)`)
+      return {
+        hold: 0,
+        weight: 0,
+        capacityBonus: 0,
+        speed: null,
+        bonusSpeed: 0,
+        ship: {
+          milesPerDay: requireNumber(e, 'miles_per_day', 'miles', true),
+          seaGoing: e.sea_going,
+          cargoTons: requireNumber(e, 'cargo_tons', 'tons'),
+          hardness: requireNumber(e, 'hardness', 'points'),
+          hullHp: requireNumber(e, 'hull_hp', 'HP', true),
+          crew: requireNumber(e, 'crew', 'sailors', true),
+        },
+      }
+    },
   },
 } as const satisfies Record<string, GearTypeRule>
 
@@ -156,8 +206,19 @@ export const gearTypeRule = (type: GearTypeKey): string => GEAR_TYPES[type].rule
 export const allGear = (): readonly ResolvedGear[] => getItemCatalog().gear
 export const findGear = (key: string): ResolvedGear | undefined => getItemCatalog().gearIndex.get(key)
 
-/** A gear item the hero owns. `id` tells apart two of the same item. */
-export type OwnedGear = { id: string; key: string }
+/**
+ * A gear item the hero owns. `id` tells apart two of the same item. Ships also keep their hull damage, cargo
+ * lost and hold here (`ship`; see shipState.ts).
+ */
+export type OwnedGear = {
+  id: string
+  key: string
+  ship?: {
+    hullDamage: number
+    cargoLossPct: number
+    hold: { food: { key: string; count: number }[]; gear: OwnedGear[]; potions: { id: string; key: string }[]; moneyCp: number }
+  }
+}
 
 /** Total weight (lb) of owned gear. */
 export function gearWeightLb(owned: readonly OwnedGear[]): number {

@@ -94,5 +94,53 @@
             "one_time_bonus": []
         },
         "class": "fighter"
+    },
+    {
+        "key": "gladiator",
+        "name": "gladiator",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["performance_roll", "intimidation_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
+    },
+    {
+        "key": "sailor",
+        "name": "sailor",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["athletics_roll", "acrobatics_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
+    },
+    {
+        "key": "cavalry_rider",
+        "name": "cavalry rider",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["animal_handling_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "fighter"
     }
 ]

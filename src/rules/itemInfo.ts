@@ -285,6 +285,9 @@ export function monsterInfo(m: Monster | MonsterInstance): ItemInfo {
   ]
   if (spawned) {
     if (m.weapon) lines.push({ label: 'Weapon', value: `${m.weapon.name} (${m.weapon.damage})` })
+    // Fights saved before these fields existed may lack them.
+    if (m.movementText) lines.push({ label: 'Movement', value: m.movementText })
+    if (m.size) lines.push({ label: 'Size', value: m.size === 'large' ? 'large (2×2)' : m.size })
     lines.push({ label: 'Treasure', value: m.treasure ?? 'none' })
   } else {
     lines.push(

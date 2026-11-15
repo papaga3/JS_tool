@@ -26,6 +26,7 @@ import { describeRoll } from '../rules/applyEffects'
 import { formatMoney } from '../rules/money'
 import { spellInfo } from '../rules/itemInfo'
 import { useItemInfo } from './itemInfo/ItemInfoContext'
+import { DEFAULT_START_TOWN } from '../rules/world'
 import './CharacterCreator.css'
 
 type Props = {
@@ -33,7 +34,8 @@ type Props = {
   onClose: () => void
   modSystem: ModifierSystem
   /** Called with the finished character; it replaces the current one. */
-  onCreate: (character: Character) => void
+  /** `townName`: the start town of the new game (default Kau; user: can be renamed at a new game). */
+  onCreate: (character: Character, townName: string) => void
 }
 
 type Step = 'class' | 'abilities' | 'spells' | 'summary'
@@ -62,6 +64,7 @@ export default function CharacterCreator({ open, onClose, modSystem, onCreate }:
   const dialogRef = useRef<HTMLDialogElement>(null)
   const bindItemInfo = useItemInfo()
   const [step, setStep] = useState<Step>('class')
+  const [townName, setTownName] = useState(DEFAULT_START_TOWN)
   const [className, setClassName] = useState('')
   const [rolls, setRolls] = useState<AbilityRoll[] | null>(null)
   /** order[i] = index into `rolls` assigned to ABILITIES[i]. */
@@ -156,7 +159,7 @@ export default function CharacterCreator({ open, onClose, modSystem, onCreate }:
   const create = () => {
     if (!cls || !scores || !money) return
     if (usesSpells && !spellsDone) return
-    onCreate(buildNewCharacter({ cls, scores, moneyCp: money.cp, conMod: mod(scores.con), spellbook }))
+    onCreate(buildNewCharacter({ cls, scores, moneyCp: money.cp, conMod: mod(scores.con), spellbook }), townName.trim() || DEFAULT_START_TOWN)
   }
 
   const reachable = (s: Step) =>
@@ -379,6 +382,19 @@ export default function CharacterCreator({ open, onClose, modSystem, onCreate }:
               <dt>Starting money</dt>
               <dd>
                 {formatMoney(money.cp)} <small>(3d6 × 10 gp: {describeRoll(money.roll)})</small>
+              </dd>
+              <dt>
+                <label htmlFor="creator-town">Start town</label>
+              </dt>
+              <dd>
+                <input
+                  id="creator-town"
+                  value={townName}
+                  maxLength={40}
+                  onChange={(e) => setTownName(e.target.value)}
+                  placeholder={DEFAULT_START_TOWN}
+                />{' '}
+                <small>(a metropolis at the centre of the new world map)</small>
               </dd>
             </dl>
             <p className="creator-warning" role="note">

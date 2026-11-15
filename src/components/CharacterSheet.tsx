@@ -58,8 +58,14 @@ import PotionList from './PotionList'
 import SpellPanel from './SpellPanel'
 import ScrollList from './ScrollList'
 import { learnScrollProblem, LEARN_SPELL_COST_CP, scrollSpell, scrollWeightLb } from '../rules/scrolls'
+import { addFood, eatFood, foodDays, foodWeightLb, type FoodItem } from '../rules/food'
+import { bestVessel, shipInUse } from '../rules/ships'
+import { holdCapacityLb, holdWeightLb, shipStateOf, type ShipState } from '../rules/shipState'
+import type { SellableItem, ShopStock } from '../rules/shopStock'
+import { createPortal } from 'react-dom'
+import { useWorld } from '../game/WorldContext'
 import { markSpellCast, slotsByLevel, startNewDay, type CastChoice } from '../rules/spellPrep'
-import { castSpell, findSpell } from '../rules/spells'
+import { castSpell, findSpell, type ResolvedSpell } from '../rules/spells'
 import { activeEffectBonuses } from '../rules/effects'
 import { findEffect } from '../game/player'
 import { addDamageBonus } from '../rules/damage'
@@ -70,6 +76,7 @@ import {
   type ResolvedPotion,
 } from '../rules/potions'
 import {
+  findGear,
   gearCapacityBonusLb,
   travelSpeed,
   gearWeightLb,
@@ -91,7 +98,7 @@ import {
   weaponAttackBonus,
   type ResolvedWeapon,
 } from '../rules/weapons'
-import { armorSlot, computeArmorClass, type ResolvedArmor } from '../rules/armor'
+import { armorSlot, computeArmorClass, findArmor, type ResolvedArmor } from '../rules/armor'
 import ArmorList from './ArmorList'
 import WeaponInfoMark from './WeaponInfoMark'
 import { capWeaponDamage, weaponDamage } from '../rules/damage'
@@ -100,6 +107,13 @@ import type { HeroAttackOption, HeroCombatant } from '../rules/combat'
 import { allWeaponTypes } from '../rules/weapons'
 import { parseDice } from '../rules/damage'
 import { rollStatModifier } from '../rules/rolls'
+import {
+  STAT_POINTS_PER_TRAIT_POINT,
+  canUntradeTraitPoint,
+  raiseScoreProblem,
+  remainingStatPoints,
+  totalStatPoints,
+} from '../rules/statPoints'
 
 /** Why `cls` can't wear an owned armor piece, or null. */
 const armorRestriction = (
@@ -119,16 +133,11 @@ type TextField = {
   [K in keyof Character]: Character[K] extends string ? K : never
 }[keyof Character]
 
-function parseScore(raw: string): number | null {
-  if (raw.trim() === '') return null
-  const n = Number(raw)
-  return Number.isFinite(n) ? Math.trunc(n) : null
-}
-
 export default function CharacterSheet() {
   const [character, setCharacter] = useState<Character>(createEmptyCharacter)
   const [modSystem, setModSystem] = useState<ModifierSystem>('scarletHeroes')
   const { player, updatePlayer, addStatusEffect, clearStatusEffect } = usePlayer()
+  const { world } = useWorld()
   const { gameId, newGame } = useGameSession()
 
   // Restore the saved sheet on start and autosave every change (src/storage/).
@@ -142,8 +151,27 @@ export default function CharacterSheet() {
   const setField = (field: TextField, value: string) =>
     setCharacter((c) => ({ ...c, [field]: value }))
 
-  const setScore = (ability: Ability, raw: string) =>
-    setCharacter((c) => ({ ...c, scores: { ...c.scores, [ability]: parseScore(raw) } }))
+  // Scores are set by character creation; afterwards only stat points raise them (and ▼ undoes a raise).
+  const raiseScore = (ability: Ability) =>
+    setCharacter((c) => {
+      const score = c.scores[ability]
+      if (raiseScoreProblem(score, remainingStatPoints(c.statPointTraits, c.statIncreases))) return c
+      return {
+        ...c,
+        scores: { ...c.scores, [ability]: (score ?? 0) + 1 },
+        statIncreases: { ...c.statIncreases, [ability]: c.statIncreases[ability] + 1 },
+      }
+    })
+  const undoRaise = (ability: Ability) =>
+    setCharacter((c) => {
+      const score = c.scores[ability]
+      if (score === null || c.statIncreases[ability] < 1) return c
+      return {
+        ...c,
+        scores: { ...c.scores, [ability]: score - 1 },
+        statIncreases: { ...c.statIncreases, [ability]: c.statIncreases[ability] - 1 },
+      }
+    })
 
   const updateWeapon = (index: number, patch: Partial<Weapon>) =>
     setCharacter((c) => ({
@@ -213,9 +241,18 @@ export default function CharacterSheet() {
         (traitMelee ? `; melee${fx(traitMelee, 'traits')}` : '') +
         (traitRanged ? `; ranged/thrown${fx(traitRanged, 'traits')}` : '')
   const frayDie = selectedClass?.fray_die ?? ''
-  const traitPoints = computeTraitPoints(selectedClass)
+  const traitPoints = computeTraitPoints(selectedClass, level)
   const strMod = getAbilityModifier(character.scores.str, modSystem) ?? 0
-  const remainingTraitPoints = traitPoints - spentTraitPoints(character.takenTraits)
+  // Trait points go into traits or are traded for stat points.
+  const remainingTraitPoints =
+    traitPoints - spentTraitPoints(character.takenTraits) - character.statPointTraits
+  const statPoints = totalStatPoints(character.statPointTraits)
+  const remainingStats = remainingStatPoints(character.statPointTraits, character.statIncreases)
+  const tradeTraitPoint = (delta: 1 | -1) =>
+    setCharacter((c) => {
+      if (delta === -1 && !canUntradeTraitPoint(c.statPointTraits, c.statIncreases)) return c
+      return { ...c, statPointTraits: c.statPointTraits + delta }
+    })
   const capacityLb = computeCapacityLb(
     strMod,
     totalTraitBonus(character.takenTraits, CAPACITY_STAT, selectedClass?.class_name) +
@@ -229,6 +266,7 @@ export default function CharacterSheet() {
         gearWeightLb(character.ownedGear) +
         potionWeightLb(character.potions) +
         scrollWeightLb(character.scrolls) +
+        foodWeightLb(character.food) +
         coinWeightLb(character.moneyCp)) *
         100,
     ) / 100
@@ -305,12 +343,13 @@ export default function CharacterSheet() {
     setCharacter((c) => ({ ...c, armors: c.armors.filter((a) => a.id !== id) }))
 
   // Shop: buying a weapon pays its cost and puts it in the first empty tray row (or a new row).
-  const [shopOpen, setShopOpen] = useState(false)
+  // The shop opens from the world map (the hex the hero is in sets its stock; user, 2026-11-15).
+  const [shopStock, setShopStock] = useState<ShopStock | null>(null)
   const [creatorOpen, setCreatorOpen] = useState(false)
   // A new character is a new game (user, 2026-11-14): the sheet is replaced, and newGame() forgets the
   // adventure, cities, NPCs and player-applied effects, and remounts every view keyed on gameId
   // (this form included, so the sheet's sub-panels drop their logs and drafts).
-  const createCharacter = (created: Character) => {
+  const createCharacter = (created: Character, townName?: string) => {
     const hasGame = !!(character.name.trim() || character.characterClass)
     if (
       hasGame &&
@@ -323,9 +362,9 @@ export default function CharacterSheet() {
     setXpDraft(null)
     setPotionLog(null)
     setTraitLog(null)
-    setShopOpen(false)
+    setShopStock(null)
     setCreatorOpen(false)
-    newGame()
+    newGame({ townName })
   }
   const buyWeapon = (w: ResolvedWeapon) =>
     setCharacter((c) => {
@@ -389,6 +428,45 @@ export default function CharacterSheet() {
         potions: [...c.potions, { id: crypto.randomUUID(), key: p.key }],
       }
     })
+  const buyFood = (f: FoodItem, count: number) =>
+    setCharacter((c) => {
+      const cost = f.cost * count
+      if (count < 1 || cost > c.moneyCp) return c
+      return { ...c, moneyCp: c.moneyCp - cost, food: addFood(c.food, f.key, count) }
+    })
+  const buyScroll = (spell: ResolvedSpell, cost: number) =>
+    setCharacter((c) =>
+      cost > c.moneyCp ? c : { ...c, moneyCp: c.moneyCp - cost, scrolls: [...c.scrolls, { id: crypto.randomUUID(), key: spell.key }] },
+    )
+  // The hero's items a shop could buy: shop weapons, armor, gear (not ships), potions (magic), food.
+  const sellables: SellableItem[] = [
+    ...character.weapons.flatMap((w, i) => {
+      const item = w.itemKey ? findWeapon(w.itemKey) : undefined
+      return item ? [{ id: `w:${i}`, name: w.name, cost: item.cost, magic: item.enchantment > 0, kind: 'Weapon' }] : []
+    }),
+    ...character.armors.flatMap((a) => {
+      const item = findArmor(a.key)
+      return item ? [{ id: `a:${a.id}`, name: a.name, cost: item.cost, magic: /\+\d/.test(item.name), kind: 'Armor' }] : []
+    }),
+    ...character.ownedGear.flatMap((g) => {
+      const item = findGear(g.key)
+      return item && item.type !== 'ship' ? [{ id: `g:${g.id}`, name: item.name, cost: item.cost, magic: false, kind: item.typeName }] : []
+    }),
+    ...character.potions.flatMap((p) => {
+      const item = findPotion(p.key)
+      return item ? [{ id: `p:${p.id}`, name: item.name, cost: item.cost ?? 0, magic: true, kind: 'Potion' }] : []
+    }),
+  ]
+  const sellItem = (it: SellableItem, price: number) =>
+    setCharacter((c) => {
+      const [kind, ref] = [it.id.slice(0, 1), it.id.slice(2)]
+      const paid = { ...c, moneyCp: c.moneyCp + price }
+      if (kind === 'w') return { ...paid, weapons: c.weapons.map((w, n) => (String(n) === ref ? emptyWeapon() : w)) }
+      if (kind === 'a') return { ...paid, armors: c.armors.filter((a) => a.id !== ref) }
+      if (kind === 'g') return { ...paid, ownedGear: c.ownedGear.filter((g) => g.id !== ref) }
+      if (kind === 'p') return { ...paid, potions: c.potions.filter((p) => p.id !== ref) }
+      return c
+    })
   const [potionLog, setPotionLog] = useState<string | null>(null)
   // Traits: newly added traits that pay money once (e.g. historian) are rolled here, outside the
   // state updater so a re-run updater can't roll twice.
@@ -396,9 +474,18 @@ export default function CharacterSheet() {
   // The hero's extra modifiers for a roll: traits (they stack) and the best hired specialist.
   const heroRollBonuses = (rollKey: string): RollModifier[] => {
     const specialist = specialistRollModifier(character.specialists, rollKey)
+    const isAttack = !!findRoll(rollKey)?.attack
+    // Effects on checks and saves (sick −2) and on ranged attacks (snow blind −4).
+    const checkFx = !isAttack && effects.checks.amount ? [{ source: effects.checks.source ?? 'effects', amount: effects.checks.amount }] : []
+    const rangedFx =
+      rollKey === 'range_attack_roll' && effects.rangedAttack.amount
+        ? [{ source: effects.rangedAttack.source ?? 'effects', amount: effects.rangedAttack.amount }]
+        : []
     return [
       ...traitRollModifiers(character.takenTraits, rollKey, selectedClass?.class_name),
       ...(specialist ? [specialist] : []),
+      ...checkFx,
+      ...rangedFx,
     ]
   }
   // The hero as combat sees them (src/rules/combat.ts): one attack per weapons-tray row. Shop weapons use
@@ -479,6 +566,7 @@ export default function CharacterSheet() {
       level,
       frayDie: selectedClass?.fray_die ?? null,
       omniFray: selectedClass?.special?.includes('omni_fray_die') ?? false,
+      token: selectedClass?.token,
       attacks,
     }
   }
@@ -506,6 +594,154 @@ export default function CharacterSheet() {
         if (cp > character.moneyCp) return false
         setCharacter((c) => ({ ...c, moneyCp: c.moneyCp - cp }))
         return true
+      },
+      food: () => character.food,
+      travelSpeed: () => travelSpeed(character.ownedGear).total,
+      speedModifier: () => effects.travelSpeed.amount,
+      vessel: () => bestVessel(character.ownedGear, character.services),
+      openShop: (stock) => setShopStock(stock),
+      carriedGear: () => character.ownedGear,
+      carriedPotions: () => character.potions,
+      ship: () => {
+        const g = shipInUse(character.ownedGear)
+        const item = g ? findGear(g.key) : undefined
+        if (!g || !item?.ship) return null
+        return {
+          gearId: g.id,
+          name: item.name,
+          hullHp: item.ship.hullHp,
+          hardness: item.ship.hardness,
+          crew: item.ship.crew,
+          cargoTons: item.ship.cargoTons,
+          state: shipStateOf(g),
+        }
+      },
+      updateShip: (gearId, change) =>
+        setCharacter((c) => ({
+          ...c,
+          ownedGear: c.ownedGear.map((g) => (g.id === gearId ? { ...g, ship: change(shipStateOf(g)) } : g)),
+        })),
+      loseShip: (gearId) => setCharacter((c) => ({ ...c, ownedGear: c.ownedGear.filter((g) => g.id !== gearId) })),
+      moveCargo: (gearId, what, toShip) => {
+        const g = character.ownedGear.find((x) => x.id === gearId)
+        const item = g ? findGear(g.key) : undefined
+        if (!g || !item?.ship) return 'No ship.'
+        const st = shipStateOf(g)
+        const capacity = holdCapacityLb(item.ship.cargoTons, st.cargoLossPct)
+        const move = (c: Character, hold: ShipState['hold'], hero: Partial<Character>): Character => ({
+          ...c,
+          ...hero,
+          ownedGear: (hero.ownedGear ?? c.ownedGear).map((x) => (x.id === gearId ? { ...x, ship: { ...shipStateOf(x), hold } } : x)),
+        })
+        if (what.kind === 'food') {
+          const from = toShip ? character.food : st.hold.food
+          const have = from.find((f) => f.key === what.key)?.count ?? 0
+          const n = Math.min(have, what.count)
+          if (n <= 0) return 'Nothing to move.'
+          const lessFrom = from.map((f) => (f.key === what.key ? { ...f, count: f.count - n } : f)).filter((f) => f.count > 0)
+          if (toShip) {
+            const hold = { ...st.hold, food: addFood(st.hold.food, what.key, n) }
+            if (holdWeightLb(hold) > capacity) return 'The hold is full.'
+            setCharacter((c) => move(c, hold, { food: lessFrom }))
+          } else setCharacter((c) => move(c, { ...st.hold, food: lessFrom }, { food: addFood(c.food, what.key, n) }))
+          return `Moved ${n} food ${toShip ? 'aboard' : 'ashore'}.`
+        }
+        if (what.kind === 'money') {
+          const cp = Math.max(0, Math.min(what.cp, toShip ? character.moneyCp : st.hold.moneyCp))
+          if (!cp) return 'Nothing to move.'
+          if (toShip) setCharacter((c) => move(c, { ...st.hold, moneyCp: st.hold.moneyCp + cp }, { moneyCp: c.moneyCp - cp }))
+          else setCharacter((c) => move(c, { ...st.hold, moneyCp: st.hold.moneyCp - cp }, { moneyCp: c.moneyCp + cp }))
+          return `Moved ${formatMoney(cp)} ${toShip ? 'aboard' : 'ashore'}.`
+        }
+        const list = what.kind === 'gear' ? 'gear' : 'potions'
+        const heroList = what.kind === 'gear' ? character.ownedGear : character.potions
+        if (toShip) {
+          const thing = heroList.find((x) => x.id === what.id)
+          if (!thing || thing.id === gearId) return 'Nothing to move.'
+          const hold = { ...st.hold, [list]: [...st.hold[list], thing] }
+          if (holdWeightLb(hold) > capacity) return 'The hold is full.'
+          setCharacter((c) =>
+            what.kind === 'gear'
+              ? move(c, hold, { ownedGear: c.ownedGear.filter((x) => x.id !== what.id) })
+              : move(c, hold, { potions: c.potions.filter((x) => x.id !== what.id) }),
+          )
+        } else {
+          const thing = st.hold[list].find((x) => x.id === what.id)
+          if (!thing) return 'Nothing to move.'
+          const hold = { ...st.hold, [list]: st.hold[list].filter((x) => x.id !== what.id) }
+          setCharacter((c) =>
+            what.kind === 'gear'
+              ? move(c, hold, { ownedGear: [...c.ownedGear, thing] })
+              : move(c, hold, { potions: [...c.potions, thing] }),
+          )
+        }
+        return `Moved ${toShip ? 'aboard' : 'ashore'}.`
+      },
+      spellMasterProblem: (key) => {
+        const spell = findSpell(key)
+        if (!spell) return 'Unknown spell'
+        // The scroll rule without the cost (a spell master teaches for free).
+        return learnScrollProblem(spell, { cls: heroClass, level, spellbook: character.spellbook, moneyCp: Number.MAX_SAFE_INTEGER })
+      },
+      learnSpell: (key) =>
+        setCharacter((c) => (c.spellbook.includes(key) ? c : { ...c, spellbook: [...c.spellbook, key] })),
+      addXp: (xp) => setCharacter((c) => ({ ...c, xp: c.xp + xp })),
+      noteTreasure: (code, source) =>
+        setCharacter((c) => ({
+          ...c,
+          treasure: [c.treasure.trimEnd(), `${code} (${source})`].filter(Boolean).join('\n'),
+        })),
+      addPotion: (key) => setCharacter((c) => ({ ...c, potions: [...c.potions, { id: crypto.randomUUID(), key }] })),
+      loseRandomMount: () => {
+        const mounts = character.ownedGear.filter((g) => findGear(g.key)?.type === 'mount')
+        if (!mounts.length) return 'You have no mount to lose.'
+        const lost = mounts[Math.floor(Math.random() * mounts.length)]
+        setCharacter((c) => ({ ...c, ownedGear: c.ownedGear.filter((g) => g.id !== lost.id) }))
+        return `Lost: ${findGear(lost.key)?.name ?? 'a mount'}.`
+      },
+      loseRandomItem: () => {
+        // Non-magic items: gear (not mounts or ships), weapons without an enchantment, all armor rows.
+        type Pick = { label: string; remove: (c: Character) => Character }
+        const picks: Pick[] = [
+          ...character.ownedGear
+            .filter((g) => !['mount', 'ship'].includes(findGear(g.key)?.type ?? ''))
+            .map((g) => ({
+              label: findGear(g.key)?.name ?? g.key,
+              remove: (c: Character) => ({ ...c, ownedGear: c.ownedGear.filter((x) => x.id !== g.id) }),
+            })),
+          ...character.weapons
+            .map((w, i) => ({ w, i }))
+            .filter(({ w }) => w.name.trim() && !(w.itemKey && (findWeapon(w.itemKey)?.enchantment ?? 0) > 0))
+            .map(({ w, i }) => ({
+              label: w.name,
+              remove: (c: Character) => ({ ...c, weapons: c.weapons.map((x, n) => (n === i ? emptyWeapon() : x)) }),
+            })),
+          ...character.armors.map((a) => ({
+            label: a.name,
+            remove: (c: Character) => ({ ...c, armors: c.armors.filter((x) => x.id !== a.id) }),
+          })),
+        ]
+        if (!picks.length) return 'You carry nothing that could be lost.'
+        const p = picks[Math.floor(Math.random() * picks.length)]
+        setCharacter(p.remove)
+        return `Lost: ${p.label}.`
+      },
+      addFood: (key, count) => setCharacter((c) => ({ ...c, food: addFood(c.food, key, count) })),
+      eatFood: (days) => {
+        const { eaten } = eatFood(character.food, days)
+        setCharacter((c) => ({ ...c, food: eatFood(c.food, days).owned }))
+        return eaten
+      },
+      hp: () => {
+        const t = character.currentHp.trim()
+        return { current: /^-?\d+$/.test(t) ? Number(t) : null, max: maxHp === '' ? null : Number(maxHp) }
+      },
+      damage: (points) => {
+        const t = character.currentHp.trim()
+        if (!/^-?\d+$/.test(t)) return `${points} damage (current HP unknown).`
+        const next = Math.max(0, Number(t) - Math.max(0, points))
+        setCharacter((c) => ({ ...c, currentHp: String(next) }))
+        return `${points} damage: HP ${next}.`
       },
       rest: () => {
         setCharacter((c) => ({
@@ -668,9 +904,14 @@ export default function CharacterSheet() {
       <StatusEffects />
       <AdventureBar
         heroLevel={level}
-        onComplete={() => {
+        onComplete={(treasure) => {
           setXpDraft(null)
-          setCharacter((c) => ({ ...c, xp: xpAfterAdventure(c.xp) }))
+          setCharacter((c) => ({
+            ...c,
+            xp: xpAfterAdventure(c.xp),
+            // No treasure tables yet: the code is noted in the Treasure box for the player to resolve.
+            treasure: treasure ? [c.treasure.trimEnd(), `${treasure} (urban adventure)`].filter(Boolean).join('\n') : c.treasure,
+          }))
         }}
       />
 
@@ -697,20 +938,43 @@ export default function CharacterSheet() {
             <tbody>
               {ABILITIES.map((ability) => {
                 const score = character.scores[ability]
+                const raised = character.statIncreases[ability]
+                const raiseProblem = raiseScoreProblem(score, remainingStats)
                 return (
                   <tr key={ability}>
                     <th scope="row">
                       <label htmlFor={`cs-score-${ability}`}>{ABILITY_LABELS[ability]}:</label>
                     </th>
                     <td>
-                      <input
-                        id={`cs-score-${ability}`}
-                        type="number"
-                        min={3}
-                        max={18}
-                        value={score ?? ''}
-                        onChange={(e) => setScore(ability, e.target.value)}
-                      />
+                      <div className="cs-score">
+                        <output
+                          id={`cs-score-${ability}`}
+                          className="cs-computed"
+                          title={raised > 0 ? `Includes +${raised} from stat points` : undefined}
+                        >
+                          {score ?? ''}
+                        </output>
+                        <div className="cs-stepper">
+                          <button
+                            type="button"
+                            aria-label={`Raise ${ABILITY_LABELS[ability]} (1 stat point)`}
+                            title={raiseProblem ?? 'Spend 1 stat point'}
+                            disabled={raiseProblem !== null}
+                            onClick={() => raiseScore(ability)}
+                          >
+                            ▲
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`Undo a stat point raise of ${ABILITY_LABELS[ability]}`}
+                            title={raised > 0 ? 'Undo a raise (refunds 1 stat point)' : 'Only stat point raises can be undone'}
+                            disabled={raised < 1}
+                            onClick={() => undoRaise(ability)}
+                          >
+                            ▼
+                          </button>
+                        </div>
+                      </div>
                     </td>
                     <td>
                       <output htmlFor={`cs-score-${ability}`} className="cs-mod">
@@ -763,14 +1027,6 @@ export default function CharacterSheet() {
             <label className="cs-box-title" htmlFor="cs-gear">
               Gear
             </label>
-            <button
-              type="button"
-              className="cs-shop-button"
-              aria-haspopup="dialog"
-              onClick={() => setShopOpen(true)}
-            >
-              Shop
-            </button>
           </div>
           <div className="cs-line">
             <label htmlFor="cs-capacity">Capacity:</label>
@@ -815,6 +1071,19 @@ export default function CharacterSheet() {
           </div>
           <HirelingList hired={character.specialists} onDismiss={dismissSpecialist} />
           <ServiceList services={character.services} onStop={stopService} />
+          <p className="cs-food">
+            Food: {foodDays(character.food)} day{foodDays(character.food) === 1 ? '' : 's'} ({foodWeightLb(character.food)} lb)
+            {character.food.length > 0 && (
+              <button
+                type="button"
+                className="cs-add"
+                title="Throw away one day of food"
+                onClick={() => setCharacter((c) => ({ ...c, food: eatFood(c.food, 1).owned }))}
+              >
+                Drop 1
+              </button>
+            )}
+          </p>
           <OwnedGearList owned={character.ownedGear} onDrop={dropGear} />
           <PotionList
             potions={character.potions}
@@ -931,6 +1200,39 @@ export default function CharacterSheet() {
               >
                 {remainingTraitPoints} / {traitPoints}
               </output>
+            </div>
+            <div className="cs-line cs-stat-points">
+              <label htmlFor="cs-statPoints">Stat Points:</label>
+              <output
+                id="cs-statPoints"
+                className={`cs-computed${remainingStats < 0 ? ' cs-overspent' : ''}`}
+                title="Remaining / total. Spend them with ▲ next to an ability score."
+              >
+                {remainingStats} / {statPoints}
+              </output>
+              <button
+                type="button"
+                className="cs-add"
+                disabled={remainingTraitPoints < 1}
+                title={
+                  remainingTraitPoints < 1
+                    ? 'No trait points left'
+                    : `Trade 1 trait point for ${STAT_POINTS_PER_TRAIT_POINT} stat points`
+                }
+                onClick={() => tradeTraitPoint(1)}
+              >
+                +{STAT_POINTS_PER_TRAIT_POINT} stat points
+              </button>
+              <button
+                type="button"
+                className="cs-remove"
+                aria-label="Trade stat points back for a trait point"
+                disabled={!canUntradeTraitPoint(character.statPointTraits, character.statIncreases)}
+                title={`Give back ${STAT_POINTS_PER_TRAIT_POINT} unspent stat points for 1 trait point`}
+                onClick={() => tradeTraitPoint(-1)}
+              >
+                ×
+              </button>
             </div>
             <TraitList
               taken={character.takenTraits}
@@ -1099,9 +1401,17 @@ export default function CharacterSheet() {
         modSystem={modSystem}
         onCreate={createCharacter}
       />
+      {shopStock &&
+        createPortal(
       <ShopMenu
-        open={shopOpen}
-        onClose={() => setShopOpen(false)}
+        open
+        onClose={() => setShopStock(null)}
+        stock={shopStock}
+        sellableSpells={world?.sellableSpells ?? []}
+        onBuyScroll={buyScroll}
+        sellables={sellables}
+        onSell={sellItem}
+        chaMod={getAbilityModifier(character.scores.cha, modSystem) ?? 0}
         moneyCp={character.moneyCp}
         onBuyWeapon={buyWeapon}
         onBuyArmor={buyArmor}
@@ -1110,8 +1420,11 @@ export default function CharacterSheet() {
         onBuyService={buyService}
         onBuyGear={buyGear}
         onBuyPotion={buyPotion}
+        onBuyFood={buyFood}
         heroClass={heroClass}
-      />
+      />,
+          document.body,
+        )}
     </form>
   )
 }

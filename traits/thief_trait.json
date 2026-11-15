@@ -142,5 +142,53 @@
             "one_time_bonus": []
         },
         "class": "thief"
+    },
+    {
+        "key": "smuggler",
+        "name": "smuggler",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["stealth_roll", "deception_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "fence",
+        "name": "fence",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["insight_roll", "persuasion_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
+    },
+    {
+        "key": "cat_burglar",
+        "name": "cat burglar",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["athletics_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "thief"
     }
 ]

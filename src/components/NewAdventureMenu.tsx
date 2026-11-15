@@ -27,6 +27,8 @@ type Props = {
   state: AdventureState
   /** `firstCity` is set when a first urban adventure names the city (and its base heat). */
   onStart: (adventure: Adventure, firstCity?: CityInput) => void
+  /** Extra reasons from the world map why a type can't start now (e.g. urban: not in the current city). */
+  mapProblem?: (type: AdventureType) => string | null
 }
 
 /**
@@ -35,7 +37,7 @@ type Props = {
  * Urban adventures happen in the hero's city: the first one asks for its name and base heat; the option is
  * disabled while the heat forces the hero to leave.
  */
-export default function NewAdventureMenu({ open, onClose, heroLevel, state, onStart }: Props) {
+export default function NewAdventureMenu({ open, onClose, heroLevel, state, onStart, mapProblem }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [type, setType] = useState<AdventureType | null>(null)
   const [choice, setChoice] = useState<ThreatChoice>('level')
@@ -57,7 +59,7 @@ export default function NewAdventureMenu({ open, onClose, heroLevel, state, onSt
 
   const here = currentCity(state)
   const needsCityName = type === 'urban' && !here
-  const canStart = !!type && !startProblem(state, type) && (!needsCityName || !!city.name.trim())
+  const canStart = !!type && !startProblem(state, type) && !mapProblem?.(type) && (!needsCityName || !!city.name.trim())
   const start = () => {
     if (!type || !options || !canStart) return
     const adventure = createAdventure(type, options, choice, heroLevel)
@@ -88,7 +90,7 @@ export default function NewAdventureMenu({ open, onClose, heroLevel, state, onSt
         <fieldset className="creator-classes">
           <legend>Type of adventure</legend>
           {ADVENTURE_TYPES.map((t) => {
-            const problem = startProblem(state, t)
+            const problem = startProblem(state, t) ?? mapProblem?.(t) ?? null
             return (
               <label
                 key={t}

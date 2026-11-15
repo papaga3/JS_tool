@@ -5,6 +5,8 @@ import type { HiredSpecialist } from '../rules/specialists'
 import type { ActiveService } from '../rules/services'
 import type { OwnedGear } from '../rules/gear'
 import type { OwnedPotion } from '../rules/potions'
+import type { OwnedFood } from '../rules/food'
+import type { StatIncreases } from '../rules/statPoints'
 
 export const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const
 export type Ability = (typeof ABILITIES)[number]
@@ -44,6 +46,13 @@ export type Character = {
   maxTraitLevel: number
   /** Keys of traits whose one-time money has been paid (paid once per character, even if re-taken). */
   paidTraitMoney: string[]
+  /** Trait points traded for stat points (each gives STAT_POINTS_PER_TRAIT_POINT; src/rules/statPoints.ts). */
+  statPointTraits: number
+  /**
+   * Stat points spent on each ability. Already included in `scores` (which everything reads); kept so
+   * spent points are counted and a raise can be undone.
+   */
+  statIncreases: StatIncreases
   treasure: string
   /** Total money in copper pieces (cp). */
   moneyCp: number
@@ -68,6 +77,8 @@ export type Character = {
   spellbook: string[]
   /** Spell scrolls carried (rewards). A Magic User can learn one, destroying it. Weight counts. */
   scrolls: OwnedScroll[]
+  /** Food carried for world-map travel (items/food/*.json): how many of each. Weight counts. */
+  food: OwnedFood[]
 }
 
 export const emptyWeapon = (): Weapon => ({ name: '', atk: '', dmg: '', weight: '' })
@@ -119,6 +130,8 @@ export function createEmptyCharacter(): Character {
     takenTraits: [],
     maxTraitLevel: MAX_TRAIT_LEVEL,
     paidTraitMoney: [],
+    statPointTraits: 0,
+    statIncreases: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
     treasure: '',
     moneyCp: 0,
     currentHp: '',
@@ -132,5 +145,6 @@ export function createEmptyCharacter(): Character {
     spellPrep: { slots: [], preparing: true },
     spellbook: [],
     scrolls: [],
+    food: [],
   }
 }

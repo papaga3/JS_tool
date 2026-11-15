@@ -18,6 +18,8 @@ import { classSpellLevel, findSpell, type ResolvedSpell } from '../rules/spells'
 import { LEARN_SPELL_COST_CP } from '../rules/scrolls'
 import { formatMoney } from '../rules/money'
 import { useItemInfo } from './itemInfo/ItemInfoContext'
+import { useWorld } from '../game/WorldContext'
+import { passDays } from '../rules/travel'
 
 type Props = {
   cls: ClassDefinition | undefined
@@ -38,6 +40,7 @@ type Props = {
  */
 export default function SpellPanel({ cls, level, slotsPerDay, prep, spellbook, onChange, onCast }: Props) {
   const bindItemInfo = useItemInfo()
+  const { updateWorld } = useWorld()
   const [log, setLog] = useState<string | null>(null)
   // The chosen way to cast each slot ("<level>-<index>" → index into castChoices).
   const [choiceIdx, setChoiceIdx] = useState<Record<string, number>>({})
@@ -88,6 +91,8 @@ export default function SpellPanel({ cls, level, slotsPerDay, prep, spellbook, o
                 className="cs-add"
                 onClick={() => {
                   onChange(startNewDay(prep))
+                  // New day moves the global clock forward a day (user, 2026-11-15).
+                  updateWorld((w) => passDays(w, 1))
                   setLog('A new day: all slots are ready; prepare your spells.')
                 }}
               >

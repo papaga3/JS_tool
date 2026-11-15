@@ -19,10 +19,11 @@ Open Game Content (OGL 1.0a)**: the licence, designation and notices ship in `pu
 | `key` | yes | Unique id (snake_case). Monsters' `terrains` use it. |
 | `name` | yes | Shown to the player. |
 | `code` | no | Wizardawn's terrain code (two capital letters, e.g. `"PF"`), or `null`. The monster converter maps the codes in Wizardawn's file to keys through this field: **a code it meets must exist here**. |
-| `climate` | yes | `"any"`, `"temperate"`, `"cold"` or `"tropical"`. |
+| `climate` | yes | `"any"`, `"temperate"`, `"cold"`, `"tropical"` or `"dry"`. Descriptive; the world map uses `world.weights`. |
 | `setting` | yes | `"urban"`, `"underground"`, `"wilderness"` or `"water"`. |
 | `description` | yes | One line, in your own words. |
 | `battle_map` | yes | How the battle map generator lays it out (below). |
+| `world` | no | How the terrain appears on the **world map** (below). Terrains without it (city, dungeon) never appear there. |
 
 ### `battle_map`
 
@@ -33,6 +34,21 @@ Open Game Content (OGL 1.0a)**: the licence, designation and notices ship in `pu
 | `pond_chance` | no | 0–1: chance of one pond (outdoor), pool (dungeon) or two-square canal across the street (street). Default 0. |
 | `water_patches` | no | Small water patches (up to 3×3) per 100 squares, e.g. swamps. Default 0. |
 | `water_heavy` | no | `true`: the map is always **more than 70% water** (lakes, sea), as when a swim-only monster fights. Default `false`. |
+
+### `world`
+
+| Field | Required | What |
+|---|---|---|
+| `family` | yes | `plains`, `forest`, `hills`, `mountains`, `swamp`, `desert` or `water`. Terrain spreading into another climate zone becomes that zone's member of the same family (forest → snowy forest, jungle or scrub); water stays water. |
+| `weights` | no | Chance weight in each zone's climate table: `{ "temperate": 22, "tropical": 18 }`. Zones are `tropical`, `temperate`, `cold`, `dry`. A zone missing here never rolls this terrain. Each zone's weights add up to 100 (90 land, 10 water). |
+| `speed` | no | Travel speed modifier in percent (negative slows): forest −17, mountains −33. Default 0. |
+| `forage` | yes | Forage difficulty (on water: fishing difficulty): `Simple`, `Average`, `Hard` or `Extreme`. |
+| `event_group` | yes | Terrain event table: `arid`, `forest`, `plains`, `hills`, `water` or `swamp`. |
+| `color` | yes | Hex fill colour, `"#rrggbb"`. |
+| `sprite` | no | `{ "sheet": "pixel32_world_hex/f32-xt.png", "x", "y", "w", "h" }`: a rectangle of an image under `public/assets/` drawn on the hex. |
+| `monsters_as` | no | Monsters of this terrain key also live here (our own terrains without Wizardawn spawn data, e.g. dry plains → `desert`). |
+
+The dry-zone terrains (`dry_plains`, `scrub`, `dry_hills`, `dry_mountains`) are our own (not Open Game Content).
 
 ## Example
 

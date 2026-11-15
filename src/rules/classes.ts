@@ -1,9 +1,12 @@
 import scarletHeroesClassData from '../../classes/ScarletHeroesClass.json'
 import type { Ability } from '../character/character'
 import { isRollStat, STAT_ABILITY } from './rolls'
+import { isTokenPath } from './tokens'
 
 export type ClassDefinition = {
   class_name: string
+  /** The hero's token on the battle map: a PNG path under public/assets/. Optional: DEFAULT_HERO_TOKEN otherwise. */
+  token?: string
   initial_HP: number
   HP_gain: number
   attack_bonus: number
@@ -42,6 +45,8 @@ for (const c of CLASSES) {
     throw new Error(`Class "${c.class_name}": spells_known must be one of ${SPELLS_KNOWN.join(', ')}`)
   const bad = c.key_abilities.filter((a) => !isRollStat(a))
   if (bad.length) throw new Error(`Class "${c.class_name}": unknown key_abilities ${bad.join(', ')}`)
+  if (c.token !== undefined && !isTokenPath(c.token))
+    throw new Error(`Class "${c.class_name}": token must be a PNG path under public/assets/`)
 }
 
 /** A class's key abilities as ability keys (`str`…), most important first. */
@@ -98,8 +103,16 @@ export function computeAttackBonus(cls: ClassDefinition, level: number): number 
   return Math.floor(cls.attack_bonus + cls.attack_bonus_gain * levelsGained(level) + 1e-9)
 }
 
-export function computeTraitPoints(cls: ClassDefinition | undefined): number {
-  return BASE_TRAIT_POINTS + (cls?.special.includes('extra_trait_point') ? EXTRA_TRAIT_POINTS : 0)
+/** Trait points gained at each level past the first. */
+export const TRAIT_POINTS_PER_LEVEL = 1
+
+/** Trait points = 3 (+3 with extra_trait_point) + 1 per level past the first. */
+export function computeTraitPoints(cls: ClassDefinition | undefined, level = 1): number {
+  return (
+    BASE_TRAIT_POINTS +
+    (cls?.special.includes('extra_trait_point') ? EXTRA_TRAIT_POINTS : 0) +
+    TRAIT_POINTS_PER_LEVEL * levelsGained(level)
+  )
 }
 
 /** "extra_trait_point" -> "Extra Trait Point" */

@@ -1,4 +1,27 @@
 /* Battle map */
+.bm-wrap {
+  max-width: 100%;
+}
+/* Zoomed in, the map scrolls inside this frame (the zoom slider stays in view). */
+.bm-viewport {
+  max-width: 100%;
+  max-height: 75vh;
+  overflow: auto;
+}
+.bm-zoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  font-size: 0.85rem;
+}
+.bm-zoom input {
+  width: 160px;
+}
+.bm-zoom-value {
+  min-width: 3.5em;
+  font-variant-numeric: tabular-nums;
+}
 .bm {
   position: relative;
   display: grid;
@@ -71,18 +94,9 @@
   opacity: 0.3;
   pointer-events: none;
 }
-.bm-hero {
-  width: 86%;
-  height: 86%;
-  border-radius: 50%;
-  background: #2d5f9a;
-  color: #fff;
-  font-size: 0.6rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #f4ecd8;
+.bm-token-hero {
+  box-shadow: inset 0 0 0 2px rgba(45, 95, 154, 0.85);
+  border-radius: 3px;
 }
 
 .bm-tools {
@@ -100,4 +114,45 @@
   border: 1px solid #5a4a38;
   vertical-align: middle;
   margin-right: 3px;
+}
+
+/* Right-click menu on a token (a popover: above the fight dialog). */
+.bm-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px 0;
+  min-width: 120px;
+  color: #2b2118;
+  background: #fffaf0;
+  border: 1px solid #2b2118;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(30, 22, 14, 0.3);
+  font: 14px/1.35 Georgia, 'Times New Roman', serif;
+}
+.bm-menu-title {
+  padding: 2px 12px 4px;
+  font-weight: bold;
+  font-variant: small-caps;
+  border-bottom: 1px solid rgba(43, 33, 24, 0.25);
+  margin-bottom: 2px;
+}
+.bm-menu button {
+  display: block;
+  width: 100%;
+  padding: 3px 12px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bm-menu button:hover:not(:disabled),
+.bm-menu button:focus-visible {
+  background: #ecdfc2;
+}
+.bm-menu button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

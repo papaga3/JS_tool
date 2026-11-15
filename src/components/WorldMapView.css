@@ -1,0 +1,108 @@
+.world-map-view {
+  display: flex;
+  min-height: 0;
+}
+.world-map-canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: #1f2a33;
+}
+.world-map-canvas canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+.world-map-canvas canvas:active {
+  cursor: grabbing;
+}
+.world-map-tools {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+}
+.world-map-side {
+  width: 260px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-left: 2px solid #2b2118;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.world-hex-details h3 {
+  margin: 0 0 2px;
+  font-variant: small-caps;
+}
+.world-hex-details p {
+  margin: 4px 0;
+}
+.world-coords {
+  font-size: 0.85rem;
+  color: #5a4a38;
+}
+.world-hint {
+  font-style: italic;
+  color: #5a4a38;
+  margin: 0;
+}
+.world-dm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.world-dm-toggle {
+  align-self: flex-start;
+  font-size: 0.85rem;
+}
+
+.journey-panel h3 {
+  margin: 0 0 2px;
+  font-variant: small-caps;
+}
+.journey-panel p {
+  margin: 4px 0;
+}
+.journey-panel button {
+  margin: 2px 4px 2px 0;
+}
+.journey-warning {
+  color: #8a2a1a;
+  font-weight: bold;
+}
+.journey-log {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid #d2c6ac;
+  font-size: 0.85rem;
+}
+.journey-log li + li {
+  margin-top: 3px;
+}
+
+.wild-incident,
+.feature-here {
+  border: 2px solid #2b2118;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin: 6px 0;
+  background: #fbf6ea;
+}
+.wild-incident h4,
+.feature-here h4 {
+  margin: 0 0 4px;
+  font-variant: small-caps;
+}
+.feature-master {
+  margin-top: 6px;
+}
+.feature-master select {
+  max-width: 100%;
+}

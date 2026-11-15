@@ -9,9 +9,10 @@ export type GameSessionContextValue = {
   /**
    * Starts a new game (a new character was created): forgets the adventure, cities, NPCs and player-applied
    * status effects, and remounts the views keyed on `gameId`. The character itself is set by the sheet.
-   * UI preferences (window layout, the ability modifier table) are kept.
+   * UI preferences (window layout, the ability modifier table) are kept. A new world map is made with the
+   * start town (`townName`, default Kau) at its centre; that town is the one known city.
    */
-  newGame: () => void
+  newGame: (options?: { townName?: string }) => void
 }
 
 export const GameSessionContext = createContext<GameSessionContextValue | null>(null)

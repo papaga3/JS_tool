@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CLASSES, findClass, SPELL_LEVEL_COUNT, spellSlots } from './classes'
+import { isTokenPath } from './tokens'
+import { CLASSES, computeTraitPoints, findClass, SPELL_LEVEL_COUNT, spellSlots } from './classes'
 
 describe('spell slots (BFRPG class tables)', () => {
   it('every class has a 20-level table of 6 spell levels, or none', () => {
@@ -24,5 +25,30 @@ describe('spell slots (BFRPG class tables)', () => {
     expect(spellSlots(findClass('Fighter'), 10)).toEqual([0, 0, 0, 0, 0, 0])
     expect(spellSlots(undefined, 5)).toEqual([0, 0, 0, 0, 0, 0])
     expect(spellSlots(findClass('Magic User'), 25)).toEqual(spellSlots(findClass('Magic User'), 20))
+  })
+})
+
+describe('class tokens (battle map)', () => {
+  it('every class has a token file under public/assets/', () => {
+    const files = new Set(Object.keys(import.meta.glob('../../public/assets/dcss_tiles/monster/**/*.png')))
+    for (const c of CLASSES) {
+      expect(isTokenPath(c.token), c.class_name).toBe(true)
+      expect(files.has(`../../public/assets/${c.token}`), c.token).toBe(true)
+    }
+  })
+})
+
+describe('trait points', () => {
+  it('are 3 at level 1, +1 per level gained', () => {
+    expect(computeTraitPoints(undefined)).toBe(3)
+    expect(computeTraitPoints(undefined, 1)).toBe(3)
+    expect(computeTraitPoints(undefined, 2)).toBe(4)
+    expect(computeTraitPoints(undefined, 5)).toBe(7)
+  })
+
+  it('add the extra 3 for a class with extra_trait_point', () => {
+    const cls = CLASSES.find((c) => c.special.includes('extra_trait_point'))
+    expect(cls).toBeDefined()
+    expect(computeTraitPoints(cls, 3)).toBe(8)
   })
 })

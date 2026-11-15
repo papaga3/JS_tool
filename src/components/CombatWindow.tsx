@@ -46,12 +46,13 @@ import {
 import { allTerrains, findTerrain } from '../rules/terrains'
 import {
   MAP_SIZE_SQUARES,
+  distanceForFeet,
   generateMap,
   placeCombatants,
   rollStartingDistance,
   type MapSize,
 } from '../rules/battleMapGen'
-import BattleMapView, { type MapToken } from './BattleMapView'
+import BattleMapView, { ZOOM_DEFAULT, type MapToken } from './BattleMapView'
 import { clearFight, loadFight, saveFight } from '../storage/fightSave'
 import { saveStore } from '../storage/store'
 import { findClass } from '../rules/classes'
@@ -61,6 +62,7 @@ import { useItemInfo } from './itemInfo/ItemInfoContext'
 import MonsterToken from './MonsterToken'
 import {
   allMonsters,
+  findMonster,
   hitDiceCount,
   queryMonsters,
   resolveMonster,
@@ -89,6 +91,12 @@ type Props = {
   onResume?: () => void
   /** The battle map's terrain type to start with (the player can change it). */
   terrain?: string
+  /** Enemies already rolled (wilderness encounters). Read when the window is mounted. */
+  presetGroups?: { label: string; monsters: MonsterInstance[]; log: string[] }[]
+  /** A set starting distance in feet (wilderness: after the approach phase) instead of 2d6 × 10'. */
+  startFeet?: number
+  /** Who has surprise to begin with (an ambush: the enemies). */
+  presetSurprise?: CombatSide | 'none'
 }
 
 type Group = {
@@ -147,12 +155,17 @@ export default function CombatWindow({
   fightKey,
   onResume,
   terrain: initialTerrain = 'dungeon',
+  presetGroups,
+  startFeet,
+  presetSurprise = 'none',
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const heroActions = useHeroActions()
   const bindItemInfo = useItemInfo()
-  const [groups, setGroups] = useState<Group[]>([])
-  const [surprise, setSurprise] = useState<CombatSide | 'none'>('none')
+  const [groups, setGroups] = useState<Group[]>(() =>
+    (presetGroups ?? []).map((g) => ({ id: crypto.randomUUID(), label: g.label, monsters: g.monsters, log: g.log })),
+  )
+  const [surprise, setSurprise] = useState<CombatSide | 'none'>(presetSurprise)
   const [search, setSearch] = useState('')
   const [minHd, setMinHd] = useState('')
   const [maxHd, setMaxHd] = useState('')
@@ -161,6 +174,8 @@ export default function CombatWindow({
   const [combat, setCombat] = useState<CombatState | null>(null)
   const [attackId, setAttackId] = useState('')
   const [targetId, setTargetId] = useState('')
+  /** Battle map zoom (%), shared by the setup and fight maps. */
+  const [mapZoom, setMapZoom] = useState(ZOOM_DEFAULT)
   const monsterCount = useMemo(() => allMonsters().length, [])
   /** Monster search: only those living in this terrain ('' = any). */
   const [livesIn, setLivesIn] = useState('')
@@ -214,7 +229,7 @@ export default function CombatWindow({
 
   /** Generates a map: rolls the distance (the size follows), lays out the terrain, places everyone. */
   const generate = (terrain: string, list: readonly Group[]): SetupMap => {
-    const distance = rollStartingDistance()
+    const distance = startFeet !== undefined ? distanceForFeet(startFeet) : rollStartingDistance()
     const all = list.flatMap((g) => g.monsters)
     const swimmer = all.find((m) => m.movement.mode === 'swim')
     const recipe = (findTerrain(terrain) ?? allTerrains()[0]).battleMap
@@ -436,6 +451,7 @@ export default function CombatWindow({
           name: 'You',
           pos: setupMap.hero,
           size: 'normal',
+          token: heroActions.current()?.combatProfile().token,
           selected: picked === 'hero',
         },
         ...groups
@@ -460,6 +476,7 @@ export default function CombatWindow({
           name: combat.hero.name,
           pos: combat.field.hero,
           size: 'normal',
+          token: combat.hero.token,
         },
         ...combat.enemies
           .filter((e) => e.pos && e.status !== 'fled')
@@ -469,7 +486,8 @@ export default function CombatWindow({
             name: e.name,
             pos: e.pos!,
             size: e.size,
-            token: e.token,
+            // Fights saved before tokens existed have none: take the monster's own.
+            token: e.token || findMonster(e.key)?.token,
             dead: e.status === 'dead',
             selected: e.id === targetId,
           })),
@@ -706,6 +724,12 @@ export default function CombatWindow({
               <BattleMapView
                 map={setupMap.map}
                 tokens={setupTokens}
+                zoom={mapZoom}
+                onZoomChange={setMapZoom}
+                inspect={(id) => {
+                  const m = groups.flatMap((g) => g.monsters).find((x) => x.id === id)
+                  return m ? monsterInfo(m) : null
+                }}
                 onCell={editCell}
                 onToken={(id) => {
                   setTool('move')
@@ -744,6 +768,12 @@ export default function CombatWindow({
               <BattleMapView
                 map={combat.field.map}
                 tokens={fightTokens}
+                zoom={mapZoom}
+                onZoomChange={setMapZoom}
+                inspect={(id) => {
+                  const e = combat.enemies.find((x) => x.id === id)
+                  return e ? monsterInfo(e) : null
+                }}
                 highlights={combat.outcome ? undefined : highlights}
                 onCell={(pos, drag) => {
                   if (!drag && moveOptions.has(cellIndex(combat.field!.map, pos.x, pos.y)))

@@ -9,6 +9,9 @@ import {
   finishAdventure,
   recordDefyDeath as recordDefyDeathRule,
   resolveUrbanScene,
+  startingAdventureState,
+  registerCity as registerCityRule,
+  moveToCity as moveToCityRule,
   updateScenes,
   updatePlot as updatePlotRule,
   type Adventure,
@@ -51,8 +54,17 @@ export default function AdventureProvider({ children }: { children: ReactNode })
     const r = Math.random()
     setState((s) => finishAdventure(s, options, () => r))
   }, [])
+  const moveToCity = useCallback((cityId: string) => setState((s) => moveToCityRule(s, cityId)), [])
+  const registerCity = useCallback(
+    (city: { id: string; name: string; baseHeat: number }) => setState((s) => registerCityRule(s, city)),
+    [],
+  )
   const setHeat = useCallback((heat: number) => setState((s) => changeHeat(s, heat)), [])
-  const resetAdventures = useCallback(() => setState(EMPTY_ADVENTURE_STATE), [])
+  const resetAdventures = useCallback(
+    (startTown?: { id: string; name: string }) =>
+      setState(startTown ? startingAdventureState(startTown) : EMPTY_ADVENTURE_STATE),
+    [],
+  )
   // `change` must be pure (no dice): StrictMode may run the updater twice.
   const updatePlot = useCallback((change: (plot: Plot) => Plot) => setState((s) => updatePlotRule(s, change)), [])
 
@@ -117,6 +129,8 @@ export default function AdventureProvider({ children }: { children: ReactNode })
       state,
       startAdventure,
       endAdventure,
+      registerCity,
+      moveToCity,
       setHeat,
       updatePlot,
       startScene,
@@ -132,7 +146,7 @@ export default function AdventureProvider({ children }: { children: ReactNode })
       recordDefyDeath,
       resetAdventures,
     }),
-    [state, startAdventure, endAdventure, setHeat, updatePlot, startScene, cancelScene, chooseChallenge, setChallengeActor, checkFailedIntoFight, advanceChallenge, chooseApproach, startNestedConflict, resolveScene, restBetweenScenes, recordDefyDeath, resetAdventures],
+    [state, startAdventure, endAdventure, registerCity, moveToCity, setHeat, updatePlot, startScene, cancelScene, chooseChallenge, setChallengeActor, checkFailedIntoFight, advanceChallenge, chooseApproach, startNestedConflict, resolveScene, restBetweenScenes, recordDefyDeath, resetAdventures],
   )
   return <AdventureContext.Provider value={value}>{children}</AdventureContext.Provider>
 }

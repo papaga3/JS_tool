@@ -90,6 +90,8 @@ export type HeroCombatant = {
   /** Magic User: the Fray Die can hit any enemy, whatever its HD. */
   omniFray: boolean
   attacks: HeroAttackOption[]
+  /** Battle map token (the class's `token`); missing in older saves → DEFAULT_HERO_TOKEN. */
+  token?: string
 }
 
 export type EnemyStatus = 'active' | 'dead' | 'fled'

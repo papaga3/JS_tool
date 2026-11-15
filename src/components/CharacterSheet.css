@@ -115,8 +115,15 @@
 .cs-abilities td {
   padding: 3px 0;
 }
-.cs-abilities td input {
-  width: 64px;
+.cs-score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cs-score .cs-computed {
+  flex: none;
+  display: inline-block;
+  width: 40px;
   text-align: center;
 }
 .cs-mod {
@@ -345,6 +352,9 @@
 /* Traits box */
 .cs-traits .cs-line label {
   width: auto;
+}
+.cs-stat-points {
+  align-items: center;
 }
 .cs-specials {
   margin: 0 0 4px;

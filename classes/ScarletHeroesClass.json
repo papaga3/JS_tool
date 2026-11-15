@@ -1,6 +1,7 @@
 [
     {
         "class_name": "Cleric",
+        "token": "dcss_tiles/monster/unique/edmund_new.png",
         "initial_HP": 6,
         "HP_gain": 3,
         "attack_bonus": 1,
@@ -38,6 +39,7 @@
     },
     {
         "class_name": "Fighter",
+        "token": "dcss_tiles/monster/unique/terence_new.png",
         "initial_HP": 8,
         "HP_gain": 4,
         "attack_bonus": 1,
@@ -54,6 +56,7 @@
     },
     {
         "class_name": "Magic User",
+        "token": "dcss_tiles/monster/unique/kirke_new.png",
         "initial_HP": 4,
         "HP_gain": 2,
         "attack_bonus": 0,
@@ -91,6 +94,7 @@
     },
     {
         "class_name": "Thief",
+        "token": "dcss_tiles/monster/unique/sonja_new.png",
         "initial_HP": 4,
         "HP_gain": 2,
         "attack_bonus": 1,

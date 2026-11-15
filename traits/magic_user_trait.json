@@ -86,5 +86,53 @@
             ]
         },
         "class": "magic_user"
+    },
+    {
+        "key": "alchemist",
+        "name": "alchemist",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["arcana_roll", "nature_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "magic_user"
+    },
+    {
+        "key": "court_wizard",
+        "name": "court wizard",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["insight_roll", "persuasion_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "magic_user"
+    },
+    {
+        "key": "archivist",
+        "name": "archivist",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["investigation_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "magic_user"
     }
 ]

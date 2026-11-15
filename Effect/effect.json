@@ -88,5 +88,7 @@
     {"key": "quest_removal", "name": "end quest", "description": "Ends a quest and all its effects.", "instant": true, "effect": {"removes": ["quested"]}},
     {"key": "geas_removal", "name": "end geas", "description": "Ends a geas and all its effects.", "instant": true, "effect": {"removes": ["geased"]}},
     {"key": "mind_restoration", "name": "restore mind", "description": "Ends feeblemind.", "instant": true, "effect": {"removes": ["feebleminded"]}},
-    {"key": "petrification_cure", "name": "stone to flesh", "description": "Turns a petrified creature back to flesh, as it was.", "instant": true, "effect": {"removes": ["petrified"]}}
+    {"key": "petrification_cure", "name": "stone to flesh", "description": "Turns a petrified creature back to flesh, as it was.", "instant": true, "effect": {"removes": ["petrified"]}},
+    {"key": "sick", "name": "sick", "description": "Ill for some days (wilderness event): -50% travel speed and -2 to attacks, checks and saves (not damage rolls).", "effect": {"attack": -2, "checks": -2, "travel_speed": -50}},
+    {"key": "snow_blind", "name": "snow blind", "description": "Can hardly see for a day: no foraging, hunting or fishing; -2 to melee and -4 to ranged attacks.", "effect": {"melee_attack": -2, "ranged_attack": -4, "no_foraging": true}}
 ]

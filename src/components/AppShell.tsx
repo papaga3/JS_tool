@@ -4,6 +4,8 @@ import CreditsWindow from './CreditsWindow'
 import DiceRoller from './DiceRoller'
 import FloatingWindow from './FloatingWindow'
 import LocationView from './LocationView'
+import WorldMapView from './WorldMapView'
+import JourneyPanel from './JourneyPanel'
 import { useAdventure } from '../game/AdventureContext'
 import { useGameSession } from '../game/GameSessionContext'
 import { currentLocation } from '../rules/location'
@@ -80,7 +82,7 @@ export default function AppShell() {
 
       <main className="app-view" role="tabpanel" id={`view-${layout.view}`} aria-labelledby={`tab-${layout.view}`}>
         {layout.view === 'world' ? (
-          <div className="map-canvas world-map" aria-label="World map" />
+          <WorldMapView key={gameId} side={(selected) => <JourneyPanel selected={selected} />} />
         ) : (
           <LocationView key={gameId} location={location} />
         )}

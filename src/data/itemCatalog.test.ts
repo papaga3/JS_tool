@@ -19,6 +19,7 @@ const emptyRaw = (): RawItemData => ({
   monsters: [],
   monsterSpawns: [],
   terrains: [],
+  food: [],
 })
 
 const melee = { key: 'blade', name: 'Blade', cost: 100, damage: '1d6', atk: 0, weight: 2,

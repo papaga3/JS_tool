@@ -1,17 +1,26 @@
 import { useState } from 'react'
 import { useAdventure } from '../game/AdventureContext'
 import { useHeroActions } from '../game/HeroActionsContext'
-import { ADVENTURE_TYPE_INFO, ADVENTURE_XP_REWARD, adventureScenes, currentCity, type Destination } from '../rules/adventure'
+import {
+  ADVENTURE_TYPE_INFO,
+  ADVENTURE_XP_REWARD,
+  adventureScenes,
+  currentCity,
+  urbanTreasureReward,
+  type Destination,
+} from '../rules/adventure'
 import NewAdventureMenu from './NewAdventureMenu'
 import { PLOT_INFO } from '../rules/plots'
 import HeatMeter from './HeatMeter'
-import CompleteWildernessMenu from './CompleteWildernessMenu'
+import { useWorld } from '../game/WorldContext'
+import { worldHex } from '../rules/world'
+import { resetThresholds } from '../rules/hexChecks'
 import DefyDeathButton from './DefyDeathButton'
 
 type Props = {
   heroLevel: number
-  /** Called when the player completes the adventure (the sheet adds the XP). */
-  onComplete: () => void
+  /** Called when the player completes the adventure (the sheet adds the XP and records the treasure code, if any). */
+  onComplete: (treasure: string | null) => void
 }
 
 /**
@@ -26,18 +35,27 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
   const city = currentCity(state)
   const others = cities.filter((c) => c.id !== city?.id)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [wildCompleteOpen, setWildCompleteOpen] = useState(false)
   const [defyLog, setDefyLog] = useState<string | null>(null)
   /** The rest the hero takes before setting out (user: every adventure starts rested). */
   const [restLog, setRestLog] = useState<string | null>(null)
   const heroActions = useHeroActions()
 
   const finish = (destination?: Destination) => {
-    onComplete()
-    endAdventure({ completed: true, destination })
+    // A won urban adventure pays a G(hero level) treasure (user, 2026-11-15).
+    const treasure = adventure?.type === 'urban' ? urbanTreasureReward(heroLevel) : null
+    onComplete(treasure)
+    endAdventure({ completed: true, destination, treasure })
   }
-  // A wilderness adventure first asks where the journey ended.
-  const complete = () => (adventure?.type === 'wilderness' ? setWildCompleteOpen(true) : finish())
+  // A wilderness adventure ends where the hero stands on the world map: in a city (village and up), that
+  // city is the destination; anywhere else the hero stays out of town (current city unchanged).
+  const { world, updateWorld } = useWorld()
+  const complete = () => {
+    if (adventure?.type !== 'wilderness') return finish()
+    const here = world ? worldHex(world, world.hero)?.f : undefined
+    if (here?.cityId && here.cityId !== city?.id) return finish({ kind: 'known', cityId: here.cityId })
+    if (!here?.cityId && !window.confirm('You are not in a town. Complete the journey here, in the wilds?')) return
+    finish({ kind: 'stay' })
+  }
   // Urban adventures end through the Victory Point race (scenes.ts): Complete only once it is won.
   const outcome = adventure?.type === 'urban' ? adventureScenes(adventure).outcome : null
   const urbanUndecided = adventure?.type === 'urban' && outcome === null
@@ -81,7 +99,8 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
                   title={urbanUndecided ? 'Win the final Action scene first (see the city tab)' : undefined}
                   onClick={complete}
                 >
-                  Complete (+{ADVENTURE_XP_REWARD} XP)
+                  Complete (+{ADVENTURE_XP_REWARD} XP
+                  {adventure.type === 'urban' ? `, ${urbanTreasureReward(heroLevel)} treasure` : ''})
                 </button>
                 <button type="button" className="cs-adventure-btn" onClick={abandon}>
                   Abandon
@@ -151,27 +170,26 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
       {adventure && restLog && <p className="cs-adventure-log">{restLog}</p>}
       {adventure && defyLog && <p className="cs-adventure-log">{defyLog}</p>}
 
-      <CompleteWildernessMenu
-        open={wildCompleteOpen}
-        onClose={() => setWildCompleteOpen(false)}
-        cities={cities}
-        current={city}
-        mustLeave={mustLeave}
-        onComplete={(destination) => {
-          setWildCompleteOpen(false)
-          finish(destination)
-        }}
-      />
       <NewAdventureMenu
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         heroLevel={heroLevel}
         state={state}
+        mapProblem={(t) => {
+          if (t !== 'urban' || !world) return null
+          const here = worldHex(world, world.hero)?.f
+          if (here?.cityId === city?.id) return null
+          return here?.cityId
+            ? `You stand in ${here.name}, but your journey hasn't ended there: complete a wilderness adventure in it first.`
+            : `Urban adventures happen in a city: travel back to ${city?.name ?? 'your city'} on the world map.`
+        }}
         onStart={(a, firstCity) => {
           // Every adventure starts rested (user, 2026-11-15): HP to max, spells readied, as a new day.
           const rested = heroActions.current()?.rest() ?? null
           setRestLog(rested && `Setting out rested. ${rested}`)
           startAdventure(a, firstCity)
+          // A new wilderness adventure: the event and feature thresholds start again at 1 (user).
+          if (a.type === 'wilderness') updateWorld(resetThresholds)
           setMenuOpen(false)
         }}
       />

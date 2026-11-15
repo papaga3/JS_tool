@@ -9,6 +9,7 @@ import {
   finishAdventure,
   newAdventureOptions,
   startProblem,
+  urbanTreasureReward,
   xpAfterAdventure,
   type AdventureState,
 } from './adventure'
@@ -23,6 +24,25 @@ const d4Faces = (...faces: number[]): Rng => {
 describe('adventures', () => {
   it('has the three types', () => {
     expect(ADVENTURE_TYPES).toEqual(['urban', 'dungeon', 'wilderness'])
+  })
+
+  it('pays a G(hero level) treasure for a won urban adventure, within G1–G10', () => {
+    expect(urbanTreasureReward(1)).toBe('G1')
+    expect(urbanTreasureReward(7)).toBe('G7')
+    expect(urbanTreasureReward(10)).toBe('G10')
+    expect(urbanTreasureReward(14)).toBe('G10')
+    expect(urbanTreasureReward(0)).toBe('G1')
+  })
+
+  it('logs the treasure only when the adventure is completed', () => {
+    const s = beginAdventure(
+      EMPTY_ADVENTURE_STATE,
+      createAdventure('urban', newAdventureOptions(3, d4Faces(1, 1)), 'level', 3),
+      { name: 'Vel' },
+    )
+    const r = () => 0.99 // heat check passes
+    expect(finishAdventure(s, { completed: true, treasure: 'G3' }, r).lastLog).toContain('Treasure gained: G3.')
+    expect(finishAdventure(s, { completed: false, treasure: 'G3' }, r).lastLog ?? '').not.toContain('Treasure')
   })
 
   it('uses the picked threat option', () => {

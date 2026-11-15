@@ -18,7 +18,8 @@ namespaces**: use unions / `as const`), ESLint, **yarn** (`yarn dev | build | li
    special skills, retainers/allies.
 1. Shop: done. Pending: retainer generator (`generateRetainers()` is a stub; the user will supply the algorithm).
 2. Icons: done.
-3. Spells: open: learning from other spellcasters (comes with the NPC system).
+3. Spells: open: learning from other spellcasters (designed as the settlement "spell master", DESIGN_NOTES
+   "Wilderness adventures"; not built).
 4. Character creation: races, starting gear not done.
 
 ## Hard rules (always apply)
@@ -28,7 +29,8 @@ namespaces**: use unions / `as const`), ESLint, **yarn** (`yarn dev | build | li
   share-alike derived data). **Wizardawn spawn data / terrain codes are OGL 1.0a**: kept in their own files
   (`monsters/spawn/`, `terrain/` codes); any new Open Game Content must be added to `public/licenses/OGL-1.0a.txt`. `game asset/` is copyrighted: never commit, copy to `public/`, or import.
   `public/assets/` packs are `temp` until the user marks them `approved` (`public/assets/packs.json`,
-  `yarn check-assets`). UNE private tables in `ref/une/` get bundled by local builds: a public build must exclude them.
+  `yarn check-assets`). UNE private tables in `ref/une/` and the SH wilderness events in `ref/sh/` get bundled by local builds: a public
+  build must exclude them.
 - **Don't invent book numbers.** Anything marked **[ASK USER]** (oracle, wilderness/dungeon tables, treasure
   tables G/C/H/M, multiclass Fray Die): ask the user (they own SH, Mythic, UNE, VtM V5) and record the answer.
 - **Read `docs/reference/bfrpg/` before implementing any BFRPG rule** (don't rely on memory).
@@ -47,7 +49,7 @@ namespaces**: use unions / `as const`), ESLint, **yarn** (`yarn dev | build | li
   saves; bump the version and convert in the reader when a field is renamed or changes meaning.
 - **Game data goes through `ItemSource`** (`src/data/itemSource.ts`); access via accessors (`allWeapons()`,
   `findSpell()`, `allMonsters()`…), Map lookups, **never at module top level** (catalog loads at startup).
-- Every data folder (`items/*`, `traits/`, `spells/`, `monsters/`, `monsters/spawn/`, `terrain/`, `urban/*`, `npc/*`, `Effect/`) loads **every
+- Every data folder (`items/*`, `traits/`, `spells/`, `monsters/`, `monsters/spawn/`, `terrain/`, `urban/*`, `npc/*`, `wilderness/*`, `Effect/`) loads **every
   `*.json`** in it, needs a `key` per entry (duplicates throw), and has a **README documenting fields: update it**.
 - **Any new saved game state must be reset in `newGame()`** (`src/game/GameSessionProvider.tsx`).
 - Icons are optional; if you add one, add its row to that folder's `CREDITS.md` (a test checks).
@@ -61,7 +63,7 @@ namespaces**: use unions / `as const`), ESLint, **yarn** (`yarn dev | build | li
 | Area | Rules (`src/rules/`) | UI / state |
 |---|---|---|
 | App shell, map tabs, floating windows | `location.ts`, `windowRect.ts` | `AppShell.tsx`, `FloatingWindow.tsx`, `layoutSave.ts` |
-| Character sheet, classes, XP | `classes.ts`, `experience.ts`, `abilityModifiers.ts` | `CharacterSheet.tsx`, `sheetSave.ts` |
+| Character sheet, classes, XP, stat points | `classes.ts`, `experience.ts`, `abilityModifiers.ts`, `statPoints.ts` | `CharacterSheet.tsx`, `sheetSave.ts` |
 | Character creation (4d6 drop lowest, ≥ one 16) | `characterCreation.ts` | `CharacterCreator.tsx` |
 | Status effects (stack; array of instances) | `effects.ts`, `applyEffects.ts` | `src/game/player.ts`, `PlayerProvider`, `Effect/effect.json` |
 | Shop, items, encumbrance, money | `weapons.ts`, `armor.ts`, `gear.ts`, `potions.ts`, `services.ts`, `specialists.ts`, `shopQuery.ts`, `encumbrance.ts`, `money.ts`, `damage.ts` | `ShopMenu.tsx`, `itemInfo/` |
@@ -73,7 +75,9 @@ namespaces**: use unions / `as const`), ESLint, **yarn** (`yarn dev | build | li
 | Urban plots (8), scenes, challenges | `plots.ts`, `scenes.ts`, `challenges.ts`, `urbanFight.ts` | `PlotPanel`, `ScenePanel.tsx`, `ChallengeBox.tsx`, `ActorDrawMenu.tsx` |
 | Monsters, treasure, combat | `monsters.ts`, `combat.ts` | `CombatWindow.tsx`, `MonsterToken` |
 | Battle map (5' squares, terrain, AI moves) | `battleMap.ts`, `battleMapGen.ts` | `BattleMapView.tsx`, `fightSave.ts` |
-| Terrain types (battle map, later world map / dungeon), where monsters live | `terrains.ts` | `terrain/terrains.json`, `scripts/wizardawn_terrains.py` |
+| Terrain types (battle map, world map, later dungeon), where monsters live | `terrains.ts` | `terrain/terrains.json`, `scripts/wizardawn_terrains.py` |
+| World map, climate, terrain generation | `hex.ts`, `climate.ts`, `world.ts` | `WorldMapView.tsx`, `WorldProvider`, `worldSave.ts` |
+| Wilderness travel, food, hex checks, events, encounters, features, ships | `travel.ts`, `food.ts`, `livingOffLand.ts`, `hexChecks.ts`, `events.ts`, `wildEncounter.ts`, `features.ts`, `featureActions.ts`, `shopStock.ts`, `ships.ts`, `shipState.ts` | `JourneyPanel.tsx`, `WildEvent.tsx`, `WildEncounter.tsx`, `FeatureHere.tsx`, `ShipPanel.tsx`, `wilderness/`, `items/food/` |
 | Defy Death | `defyDeath.ts` | `DefyDeathButton.tsx` |
 | Icons, credits | `icons.ts`, `credits.ts` | `ItemIcon.tsx`, `CreditsWindow.tsx` |
 

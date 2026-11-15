@@ -62,6 +62,15 @@ export function rollStartingDistance(rng: Rng = defaultRng): DistanceRoll {
   }
 }
 
+/** A set starting distance (wilderness encounters: after the approach phase, ≤ 120'), rounded to 10'. */
+export function distanceForFeet(feet: number): DistanceRoll {
+  const total = Math.min(12, Math.max(1, Math.round(feet / 10)))
+  const size = mapSizeForRoll(total)
+  const n = MAP_SIZE_SQUARES[size]
+  const f = total * 10
+  return { dice: [0, 0], total, feet: f, squares: f / SQUARE_FEET, size, log: `Starting distance ${f}': ${size} map (${n}×${n}).` }
+}
+
 const randInt = (rng: Rng, n: number) => Math.floor(rng() * n)
 
 /** Fills a rectangle (clipped to the map). */

@@ -23,6 +23,17 @@ export type BindItemInfo = (info: ItemInfo) => ItemInfoBindings
 
 export const ItemInfoContext = createContext<BindItemInfo | null>(null)
 
+/** `pinItemInfo(info, x, y)` opens the info window pinned at a screen point (like a right-click on an item). */
+export type PinItemInfo = (info: ItemInfo, x: number, y: number) => void
+
+export const PinItemInfoContext = createContext<PinItemInfo | null>(null)
+
+export function usePinItemInfo(): PinItemInfo {
+  const pin = useContext(PinItemInfoContext)
+  if (!pin) throw new Error('usePinItemInfo must be used inside <ItemInfoProvider>')
+  return pin
+}
+
 export function useItemInfo(): BindItemInfo {
   const bind = useContext(ItemInfoContext)
   if (!bind) throw new Error('useItemInfo must be used inside <ItemInfoProvider>')

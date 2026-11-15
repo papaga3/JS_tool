@@ -33,6 +33,8 @@ export type RawItemData = {
   monsterSpawns: RawEntry[]
   /** Terrain types (terrain/*.json): battle maps now, the world map and dungeons later. */
   terrains: RawEntry[]
+  /** Food for world-map travel (items/food/*.json). */
+  food: RawEntry[]
 }
 
 export interface ItemSource {
@@ -73,6 +75,7 @@ export function createJsonItemSource(): ItemSource {
         monsters,
         monsterSpawns,
         terrains,
+        food,
       ] =
         await Promise.all([
           loadFolder(
@@ -131,6 +134,10 @@ export function createJsonItemSource(): ItemSource {
             import.meta.glob('../../terrain/*.json', { import: 'default' }),
             'terrains',
           ),
+          loadFolder(
+            import.meta.glob('../../items/food/*.json', { import: 'default' }),
+            'food',
+          ),
         ])
       return {
         meleeWeaponTypes,
@@ -147,6 +154,7 @@ export function createJsonItemSource(): ItemSource {
         monsters,
         monsterSpawns,
         terrains,
+        food,
       }
     },
   }

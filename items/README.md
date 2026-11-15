@@ -27,7 +27,8 @@ Game data the shop and sheet read. **JSON can't hold comments**, so each folder 
 | `services/` | Services (Services tab). |
 | `potion/` | Every BF potion (treasure); only `shop: true` ones are sold. Effects come from `Effect/effect.json`. |
 | *(none)* | **Scrolls** have no folder: every Magic-User spell in `spells/` automatically has a matching scroll (see `spells/README.md`). |
-| `gear_and_commodity/` | Gear and commodities (Gear tab). Each item has a `type` with its own rules: `container`, `mount`, `navigation`. |
+| `food/` | Food for world-map travel (Food tab). 1 day in the wilderness uses 1 day of food. |
+| `gear_and_commodity/` | Gear and commodities (Gear tab). Each item has a `type` with its own rules: `container`, `mount`, `navigation`, `ship`. |
 | `currency.json` | Coin values (single file, see below). |
 
 Traits live in `../traits/` and spells in `../spells/` (same loading rules).

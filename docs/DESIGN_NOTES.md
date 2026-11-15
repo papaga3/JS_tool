@@ -26,7 +26,8 @@ and keeps the hero's state. The player makes choices and interprets the results.
    and a folder README.
 2. ~~Icons for every category~~ **Done** (items, spells, monsters; see Item icons). Credits tab: done.
 3. **Spells (in progress):** data, rules and UI are done for Clerics and Magic Users (see Spells below).
-   Open: **learning from other spellcasters** (user: comes with the NPC system).
+   Open: **learning from other spellcasters**: designed as the settlement "spell master" (Wilderness
+   adventures), not built.
 4. **Character creation (in progress):** the Create Character menu is done (see below). Races, starting
    spells and starting gear aren't part of it yet.
 
@@ -80,7 +81,8 @@ Class data: `classes/ScarletHeroesClass.json` is **user-authored** (keyed by `cl
 - attack bonus = floor(attack_bonus + attack_bonus_gain × **(level − 1)**)
 - Gains start at level 2 (the book example of an L1 Cleric with Con 13 gives HP 7, AB +1).
 - Max HP, Attack Bonus and Fray Die are calculated and stay blank when no class is selected.
-- Trait points = 3, plus 3 if `special` includes `extra_trait_point` (Thief).
+- Trait points = 3, plus 3 if `special` includes `extra_trait_point` (Thief), **plus 1 per level past 1**
+  (user, 2026-11-15; `computeTraitPoints(cls, level)`). See "Stat points" under Traits.
 - **Spell slots** (`spell_slots`, from BFRPG's Magic-User table; **the Cleric uses the same table** (user
   decision, 2026-11-13), so a Cleric casts from level 1, unlike BF):
   row i = character level i+1 (20 rows), column j = spell level j+1 (6 spell levels). `[]` for non-casters.
@@ -350,7 +352,8 @@ Spells (`spells/*.json`, loaded through `ItemSource`; logic in `src/rules/spells
     {slots: {key, used}[][], preparing}` (old free-text `spells` dropped). `slotsByLevel` sizes it to today's slots.
   - **Preparations change only on a new day:** the **New day** button readies every cast spell (uncast ones
     stay prepared, as in BF) and opens preparing; "Done preparing" or the first cast locks it. A new
-    character starts preparing. There is no game clock: the player presses New day.
+    character starts preparing. There is no game clock: the player presses New day. **(2026-11-15: the
+    wilderness design adds a global day clock; New day will advance it by one day.)**
   - **Cast** runs `castSpell` (as Drink does): HP, statuses (source `'spell'`, caster level), cures, and a log
     line; the slot is marked used. A failed cast (e.g. no current HP for healing) uses nothing.
   - **Reversible spells are prepared once; normal or reversed is picked when casting** (`castChoices`, which
@@ -360,10 +363,13 @@ Spells (`spells/*.json`, loaded through `ItemSource`; logic in `src/rules/spells
     choice so a new spell gets its scroll automatically). Scrolls are **rewards from quests/dungeons, not sold**;
     until treasure exists, "+ Found a scroll" adds one. A Magic User carrying a scroll may **pay 100 gp**
     (`flags.json` `learn_spell_cost`, cp) to copy it into `character.spellbook`; **the scroll is destroyed**.
+    **⚠ Superseded in part (2026-11-15):** towns and metropolises now sell the scrolls of "sellable" spells, and
+    a spell master teaches Magic Users for free (see "Settlements" under Wilderness adventures).
     `learnScrollProblem` blocks: not a spellbook class, not on its list, already known, too little money, and
     (BFRPG Part 8) a spell level it can't cast yet. Scroll weight 0.1 lb counts (Claude's choice). Casting from
     a scroll, *read magic* and BF's scroll failure chances are **not implemented**.
-    **Learning from another spellcaster: later, with the NPC system** (user).
+    **Learning from another spellcaster: later, with the NPC system** (user). **Designed 2026-11-15 as "Search
+    for a spell master"** in towns and metropolises (see Settlements).
   - **Casting "on another" only describes the effect for the player to resolve; nothing is rolled** (user
     confirmed, 2026-11-13). **Revisit when the combat system is built** (targets, damage, saves).
 
@@ -464,6 +470,13 @@ the BFRPG credit).
   to the default if the file is missing) **replaces the small icon in the combat window**. **Monster sheet:** hovering
   or right-clicking a monster's name there opens `monsterInfo(m)` (stat block, specials, shortened description, the
   token at 64 px; `ItemInfo.token`). The tiles come from the DCSS pack, still **`temp`** (see Licensing).
+- **Hero tokens (user, 2026-11-15): each class has a token** for the battle map: optional `token` in
+  `classes/ScarletHeroesClass.json` (validated with `isTokenPath`, helpers in `src/rules/tokens.ts`); without a
+  class or token, `DEFAULT_HERO_TOKEN` (`dcss_tiles/monster/human_new.png`). Claude's picks (DCSS, `temp`):
+  Fighter `unique/terence_new`, Cleric `unique/edmund_new` (flail), Magic User `unique/kirke_new` (staff; the
+  urban Sorcerer already uses `wizard.png`), Thief `unique/sonja_new`. Carried as `HeroCombatant.token`
+  (missing in older saved fights → default). The map draws every token as a PNG (hero: blue frame; enemies: red);
+  enemies in fights saved without a token take their monster's from the catalog.
 - **Credits tab (user, 2026-11-14):** a **Credits** button pinned to the **bottom right** (`.credits-tab`, fixed)
   opens `CreditsWindow.tsx` (modal dialog): BFRPG (CC BY-SA 4.0, incl. the converted bestiary), Scarlet Heroes / UNE
   (mechanics only, not affiliated; wording is Claude's), and every icon by category with its author and link.
@@ -574,6 +587,12 @@ non-numeric stat). See `traits/README.md`.
   `thief_trait.json` (user-specified
   rolls; "+1 per level" unless a number is given).
   A background trait generally gives 2 roll bonus points per level (guideline, not enforced).
+  - **3 more per class (user, 2026-11-15; names and rolls Claude's, skill rolls, each +2 on one roll or +1 on
+    two, no roll set repeating one already in that class):** Cleric: pilgrim (survival, religion), exorcist
+    (arcana, intimidation), confessor (+2 insight). Fighter: gladiator (performance, intimidation), sailor
+    (athletics, acrobatics), cavalry rider (+2 animal handling). Magic User: alchemist (arcana, nature), court
+    wizard (insight, persuasion), archivist (+2 investigation). Thief: smuggler (stealth, deception), fence
+    (insight, persuasion), cat burglar (+2 athletics).
 - **Roll bonuses stack across traits** (Claude's default; unlike specialists, where only the best counts).
   `traitRollModifiers(taken, rollKey, className)` gives one modifier per trait for the roll log;
   `totalTraitRollBonus` sums. The sheet's Attack Bonus shows melee/thrown/ranged variants
@@ -583,6 +602,19 @@ non-numeric stat). See `traits/README.md`.
   (`heroClass`) to the shop, info windows and the weapons tray. Other class stats still use the raw class.
 - Per-level bonuses are multiplied by the trait's level. One-time bonuses apply once at level ≥ 1.
 - Buying a trait or raising its level costs 1 trait point.
+- **Stat points (user, 2026-11-15):** a trait point can be traded for **2 stat points** ("+2 stat points"
+  next to Stat Points in the Traits box; × trades back while both are unspent). Ability scores are no
+  longer typed on the sheet: they come from character creation, and **only a stat point raises one**
+  (▲ beside the score, 1 point = +1). Claude's defaults: a raise can't go above 18 (the modifier tables end
+  there); ▼ undoes a stat-point raise only (refunds the point). The character stores `statPointTraits`
+  (trait points traded) and `statIncreases` (points per ability, already included in `scores`, so
+  everything else keeps reading `scores`). Logic: `src/rules/statPoints.ts`.
+- **One +2/level generic trait per save and ability check (user, 2026-11-15):** only traits giving +2 per
+  level to that one roll count (Strong body / Strong mind's +1s don't). Already covered: Fleet footed (DEX
+  save), Toxic resistance (CON save). Added (names Claude's): Immovable (STR save), Clear headed (INT
+  save), Iron will (WIS save), Self-assured (CHA save), Brawny / Nimble / Hardy / Quick study / Sensible /
+  Charming (STR / DEX / CON / INT / WIS / CHA check). "Check" was read as the six `*_check` rolls, not the
+  skill rolls.
 - The trait level cap is **per character** (`maxTraitLevel`). It defaults to `MAX_TRAIT_LEVEL` = 3, because
   some abilities raise it. It is currently adjusted by hand on the sheet and can't drop below 3 or below a
   trait's current level. Later, abilities should raise it automatically.
@@ -850,6 +882,10 @@ Read **each damage die individually**:
   - **Claude's defaults, confirm with the user:** "Complete (+1 XP)" and "Abandon" (no XP, asks first) are
     manual buttons until each type has its own end conditions; creating a new character forgets the
     running adventure and all cities (no XP). Nothing type-specific is played yet.
+  - **A successful urban adventure also gives a G(x) treasure, x = hero level, G1–G10** (user, 2026-11-15;
+    `urbanTreasureReward`, clamped to G1–G10; level = the hero's level when Complete is pressed, before the
+    +1 XP: Claude's reading, confirmed by the user). Until the G tables exist, the code goes into the end log ("Treasure gained: G3.")
+    and a line is appended to the sheet's Treasure notes for the player to resolve.
   - State transitions are pure in `adventure.ts`: `AdventureState = {current, cities, currentCityId,
     mustLeave, lastLog}`, `currentCity`, `findCity`, `startProblem`, `beginAdventure`, `changeHeat`,
     `finishAdventure(state, {completed, destination?})` (the provider pre-draws the random number so a
@@ -879,6 +915,477 @@ Read **each damage die individually**:
   - **Confirmed by the user:** the check is rolled **only after urban adventures** ("what happens in the
     wilderness stays in the wilderness"); abandoned urban adventures roll too (confirmed). **Only a
     completed wilderness adventure** can reach another city; an abandoned one can't.
+
+### Wilderness adventures and the world map (user design, 2026-11-15; **being built**)
+**Build status (2026-11-15):**
+- **Built — phase 1:** terrain `world` data (`terrain/terrains.json`, dry terrains, families, weights,
+  speed, forage, event group, colour, pixel32 sprite), hex maths (`hex.ts`), climate zones (`climate.ts`),
+  world generation and state (`world.ts`), save slot `world` (`worldSave.ts`), `WorldProvider` /
+  `useWorld`, the canvas map (`WorldMapView.tsx`, DM reveal tool), the map size in `flags.json`.
+- **Built — phase 2:** clock and seasons, routes (A*), food per day, hunger, waiting (`travel.ts`); food items
+  (`items/food/`, `food.ts`, Food shop tab, `character.food`); forage / hunt / fish (`livingOffLand.ts`);
+  ship gear type and BFRPG vessels (`ship.json`, `ships.ts`); `JourneyPanel.tsx`; Kau as the start city
+  and the start-town field in the creator; New day moves the clock.
+- **Built — phase 3 (hex checks, events, encounters, features):** `hexChecks.ts` (encounter / event /
+  feature thresholds / traveller), `events.ts` + `src/data/wildernessEvents.ts` (private `ref/sh/` tables
+  or the original placeholder `src/data/wilderness/events_placeholder.json`), `wildEncounter.ts` (HD ≤ T + 3,
+  1d2 distance, approach phase, 1d8 treasure), `features.ts` + `wilderness/` data (sub-types, fitting flavor,
+  settlement names and moods, inn quality), `featureActions.ts` (ruin / natural d20 tables), the sick and snow
+  blind effects (`Effect/effect.json`, new mechanics `checks`, `ranged_attack`, `travel_speed`,
+  `no_foraging`, statuses with `untilDay`). UI: `JourneyPanel.tsx`, `WildEvent.tsx`, `WildEncounter.tsx`,
+  `FeatureHere.tsx`; `CombatWindow` takes preset groups, a start distance and surprise.
+- **Built — phase 4 (places):** shops by place (`shopStock.ts`; the sheet's Shop button is gone: the shop
+  opens from the hex, rendered through a portal), Scrolls and Sell tabs, sellable spells
+  (`scrolls.ts` `pickSellableSpells`, stored on the world), the spell master, road inns, trade posts,
+  dungeons (end the wilderness adventure +1 XP, start a dungeon adventure at T = hero level for now), cities
+  for villages and up (`registerCity`), urban adventures only in the current city's hex, wilderness
+  completion = where the hero stands (`CompleteWildernessMenu` removed), thresholds reset per adventure.
+- **Built — phase 5 (ships):** `shipState.ts` (hull − hardness, half speed / sinking, field and full repair,
+  hold), ship state on the owned ship's gear entry, passage caravel hull on the world, `ShipPanel.tsx`
+  (repairs, hold transfers aboard or docked), sinking (athletics; nearest land, or wake up in the start town /
+  end the campaign).
+- **Claude's placeholders to confirm:** scroll cost in shops (`flags.json` `scroll_cost_per_level`, 100 gp per
+  level); explore "lookout" reveals 25 hexes; inn rest in hamlets and villages at the cheap price; feature map
+  markers for ruin / natural / structure / dungeon are a letter on a disc (pixel32 has no fitting sprite);
+  "End the campaign" sets HP 0 and asks for a new character; field repair uses 8 work hours a day.
+- **Start town: Kau.** The game always starts in **Kau**, a **metropolis** (**base heat 0**), marked on the world
+  map with a suitable icon. **The player can rename it when starting a new game** (a name field in the
+  new-game flow, default "Kau"). Since the starting city always exists, the first urban adventure no longer
+  asks for a city name and base heat (Claude's reading; `CityFields.tsx` stays for "In a new city").
+- **Hero on the map:** shown by **their token** (`heroTokenUrl`, `src/rules/tokens.ts`).
+- **Feature icons:** (superseded by "Sprite priority" below: `pixel32_world_hex` first) every map feature (town, site, lair, …) uses an icon from **game-icons.net** (as the item
+  icons do); each icon gets its row in its folder's `CREDITS.md`.
+- **Food (new item type, sold in the shop):** weight **3 lb**, cost **2 sp (= 20 cp)**. **1 day on the world
+  map uses 1 food.** **No food is needed in a town** (user): days spent in a city use none. Out of food: **1d6 hunger damage per day** the hero stays in the wilderness.
+- **Living off the land** (in a wilderness hex, the hero's choice):
+  - **Forage:** a **nature roll** (`nature_roll`) vs a **difficulty set by the terrain** → success: **+1 food**.
+  - **Hunt:** an **investigation roll** (`investigation_roll`) **and** a **weapon check** with the weapon
+    that has the highest bonus; both must succeed → **+3 food**.
+- **Hunger damage goes through the SH damage table** (user: all damage does unless stated otherwise).
+- **Forage difficulty by terrain** (user accepted Claude's proposal; scale Simple → Heroic, **capped at
+  Extreme**): temperate plains (PP) and forest (PF) **Average**; hills (PH), swamp (PS) and jungle (TF, TH, TS)
+  **Hard**; desert (PD), mountains (PM, TM) and every snowy terrain (CF, CH, CM, CP) **Extreme**.
+- **Water hexes (freshwater FW, sea SW) can only be crossed when the hero has a ship** (user): either
+  - **owns a ship item**: the 10 vessels of BFRPG's *Water Transportation* table (`docs/reference/bfrpg/02_…`,
+    Vehicles: canoe, caravel, carrack, small/large galley, longship, raft/barge, riverboat, rowboat,
+    sailboat), added as **gear** (`items/gear_and_commodity/`, CC BY-SA data; costs converted gp → cp), or
+  - has an **active `ship_passage` service** (already a continuous, per-day service in `items/services/`).
+  - **No crew needed** (user): the table's crew column is ignored.
+  - **Small boats are freshwater only** (user): canoe, raft/barge, rowboat, riverboat. The others (sailboat,
+    caravel, carrack, galleys, longship) can sail any water.
+  - **Ships weigh 0** (user): no encumbrance, like mounts.
+- **Fishing** (user): on a water hex the hero can fish: the **higher of a nature roll or an animal handling
+  roll** vs **Average on freshwater (FW), Hard at sea (SW)** → success: **+2 food**. Fishing **shares the
+  once-a-day limit** with foraging and hunting: one food attempt per day of any kind (user). Store the difficulty name on each terrain in `terrain/terrains.json`.
+- **Hunt uses the same difficulty as foraging** in that terrain, for both of its rolls (user answered "same
+  as hunting", read as "the same difficulty for both"; user confirmed).
+- **The hunt's weapon check is an attack** (user: "you attack an animal"): 1d20 + attack bonus with the
+  owned weapon that has the highest bonus, like a combat attack, against a **fixed AC 11** (user).
+- **Foraging/hunting is free, once per day** (no time or food cost; a failure can be tried again the next
+  day). **One attempt per day in total: forage or hunt, not both** (user).
+- **Food has its own shop tab** (user: ease of access): a new `items/food/` data folder with its README, through
+  `ItemSource`, following the shop pattern in the TODO.
+- **Travel (user, 2026-11-15):** base pace **1 hex = 1 day**. Every speed is a **percentage**:
+  **speed % = travel speed (mount + navigation bonus, `travelSpeed`) + terrain modifier** (negative), and
+  **hexes per day = 1 + speed % / 100**. User's example: riding horse (+100) in mountains (−33) → 67 % →
+  **1.67 hexes per day**. Terrain only slows travel down.
+  - **Moving:** the player **clicks a destination hex**; the app finds the path with the **fewest days**
+    (A* or similar, cost per hex = 1 / hexes-per-day), shows how many days it takes, then **moves the hero
+    along that path**.
+  - **Passing through:** ~~1d6, on a 6 a feature~~ **replaced** by the feature threshold (see "Entering a hex").
+  - **Food check:** if the hero's food won't last the journey, **warn** them. If they go anyway, they move
+    along the path **until the food runs out and stop at that hex**, then choose: **stay there to find food**
+    (forage / hunt / fish) **or continue and face hunger** (1d6 per day, SH damage table).
+  - **Terrain modifiers** (user accepted Claude's proposal): plains 0; forest, hills, desert **−17**;
+    mountains, jungle, swamp and every snowy terrain **−33** (store on each terrain in `terrain/terrains.json`).
+  - **Minimum pace: 0.25 hexes per day** (user).
+  - **Food over partial days** (user chose Claude's proposal): a **running day clock** in the wilderness;
+    **1 food each time it passes a whole day** (a 2.4-day trip then a 0.8-day trip uses 3 food, not 4).
+  - **Ship passage gives +100 %** speed on water (user).
+  - **Owned ships' speed from BFRPG miles/day, 18 miles = 1 day on foot** (user confirmed): speed % =
+    (miles/day ÷ 18 − 1) × 100 (sailboat 36 → +100 %, rowboat 24 → +33 %). Claude's defaults (unchallenged):
+    the terrain of the hex **being entered** sets its cost; terrain modifiers don't apply on water.
+- **World map generation (user, 2026-11-15):**
+  - Hexes use **cube coordinates (i, j, k)** (i + j + k = 0). The hero spawns at **(0, 0, 0), in the middle
+    of the world map**, which is where Kau is.
+  - **Default size 350 × 350 hexes**, changeable by the DM (Claude: a setting in `flags.json`, e.g.
+    `world_map_size`). Hexes outside the map are never generated.
+  - **Terrain is generated within 15 hexes of the hero** (hex distance ≤ 15), **radiating outward** from the
+    hero (ring by ring). On spawn the 15-hex radius around (0, 0, 0) is generated; **every move keeps the
+    15-hex radius around the hero generated**. Already generated hexes never change.
+  - **The hero can only pick a known (generated) hex as a destination**, so paths only cross known hexes.
+  - **DM function:** `generateTerrain(center (i, j, k), radius r)` generates every hex within r of the
+    center, same rules, so the DM can reveal parts of the map far from the hero.
+  - **The map is a rectangle of 350 rows × 350 columns** (user), centered on the origin.
+  - **Terrain generation rule (user, 2026-11-15):** a hex tends to share its neighbours' terrain.
+    - **From a source hex, roll 1d8:**
+      - **1–6:** up to that many adjacent hexes get the source's terrain (a 4 → at most 4 adjacent hexes).
+      - **7–8:** the new terrain has a **20 % chance** of being the terrain of the **largest contiguous terrain
+        region near this hex**. Otherwise it is rolled on the zone's climate table.
+    - **Climate biases:**
+      - Tropical: **20 % jungle** (a slight bias).
+      - Temperate: a slight bias towards **plains**.
+      - Cold: the 4 snowy terrains (snowy forest, hills, mountains, plains).
+      - Dry: a bias towards **desert**, plus **dry plains** (same as plains), **hills**, **scrub** (works as
+        light forest) and **mountains**.
+    - **Climate tables** (Claude's proposal, **accepted by the user**; 90 % land, 10 % water; store the weights
+      per terrain in `terrains.json`, e.g. `weights: {tropical: 18}`). `plains` is shared by tropical (savanna)
+      and temperate.
+
+      | d100 | Tropical | Temperate | Cold | Dry |
+      |---|---|---|---|---|
+      | land | jungle 20, plains 18, jungle hills 18, jungle swamp 18, jungle mountains 16 | plains 22, forest 20, hills 18, mountains 16, swamp 14 | snowy plains 25, snowy forest 25, snowy hills 20, snowy mountains 20 | desert 26, dry plains 18, scrub 18, dry hills 16, dry mountains 12 |
+      | water | freshwater 5, sea 5 | freshwater 5, sea 5 | freshwater 5, sea 5 | freshwater 5, sea 5 |
+    - Details (Claude's reading, user confirmed):
+      - Generation goes ring by ring outward from the hero. Every already generated hex next to the new ring
+        is a source, in random order.
+      - A source's 1–6 result picks that many of its **not yet generated** adjacent hexes at random.
+      - A 7–8 result, and any hex no source claimed, gets a fresh terrain.
+      - "Near" means within 3 hexes, counting only generated hexes; ties are broken at random.
+    - **Dry-zone terrains (user approved Claude's proposal):** new terrains, each set up like its counterpart:
+
+      | Terrain | Speed | Forage | Battle map like | Monsters |
+      |---|---|---|---|---|
+      | desert (moved to dry) | −17 | Extreme | as now | as now |
+      | dry plains | 0 | Hard | plains, sandy colours | desert's |
+      | scrub | −17 | Hard | sparse forest | desert's |
+      | dry hills | −17 | Hard | hills | desert's |
+      | dry mountains | −33 | Extreme | mountains | desert's |
+- **Zone borders: terrain converts to the new zone's equivalent** (user chose option B, 2026-11-15). Each
+  terrain gets a `family` in `terrains.json`; spreading (and the 7–8 "largest nearby region" result) into a hex
+  of another zone uses that zone's member of the family; no member → roll fresh on the zone's table. Water
+  is the same everywhere.
+
+  | Family | Tropical | Temperate | Cold | Dry |
+  |---|---|---|---|---|
+  | plains | plains | plains | snowy plains | dry plains |
+  | forest | jungle | forest | snowy forest | scrub |
+  | hills | jungle hills | hills | snowy hills | dry hills |
+  | mountains | jungle mountains | mountains | snowy mountains | dry mountains |
+  | swamp | jungle swamp | swamp | — | — |
+  | desert | — | — | — | desert |
+- **Hex display (user, 2026-11-15):** each hex shows icons **stacked bottom to top: terrain icon → feature
+  icon → token** (the hero's token on top). Every terrain gets an icon (`icon` in `terrains.json`, credited in
+  that folder's `CREDITS.md`).
+  - **Terrain icons come from the `pixel32_world_hex` pack** (user; `public/assets/`, CC0, still `temp` until
+    the user approves it). The pack is two sprite sheets (`f32.png`, `f32-xt.png`): implementation needs a
+    sprite map (terrain → sheet + rectangle). It has boreal / temperate / rain forest, snow, tundra, hills,
+    grassland, plains, desert, marsh, wetland, mountains (green, snowy, sandy), water, settlement / town /
+    city. Gaps (jungle hills / mountains, scrub) get the nearest sprite until the user decides.
+  - **Sprite priority (user, 2026-11-15): use `pixel32_world_hex` sprites first** for every map icon (terrain,
+    Kau and other cities via its settlement / town / city sprites, features where a sprite fits); fall back to
+    game-icons.net only when the pack has nothing suitable (this replaces "each feature uses a game-icons.net
+    icon" as the default). Terrain gaps use the nearest sprite: jungle hills → green hills, jungle mountains
+    → green mountains, scrub → grassland; the hex colour tells them apart.
+  - **Each hex is also filled with a colour by terrain** (user): `color` in `terrains.json`.
+  - **One feature per hex at most** (user).
+- **Kau's hex is always a plains terrain: that is the only requirement** (user). It is the plains terrain of whatever climate it is in (user): plains (temperate or tropical),
+  snowy plains (cold) or dry plains (dry). It spreads as that terrain.
+- **Terrain list changes this needs:** move `desert` from temperate to **dry**; add **dry plains**, **dry hills**,
+  **scrub** and **dry mountains** (see the dry-zone table).
+- **Entering a hex (user, 2026-11-15):** **every hex the hero enters** (passed through or destination) rolls
+  all three checks:
+  - **Random encounter:** roll **1d6; on a 1 a random encounter occurs.** Monsters come from the **Wizardawn
+    data**: those whose `terrains` include the hex's terrain, with **HD ≤ T + 3** (user, 2026-11-15: the T + 3
+    cap applies to **every wilderness encounter**; was HD ≤ T) (Claude: weighted by
+    `frequency`). **How many: roll the monster's `number_appearing`.**
+  - **Event threshold** (starts at **1**): roll **1d8**; **≤ threshold → an event happens and the threshold
+    resets to 1**; above → nothing, threshold +1.
+  - **Feature threshold** (starts at **1**, same mechanic, **replaces the old "1d6, 6 = feature" for hexes
+    passed through**): roll **1d8**; **≤ threshold → a new feature in this hex** and the threshold
+    resets to 1, as for events (user confirmed); above → no feature, threshold +1. A hex holds at most one feature.
+  - **An encounter or event stops the journey in that hex** (user); the hero deals with it and can then
+    continue. **A new feature shows a popup asking whether to stop there or keep going** (user).
+  - **The hero can stop at any time**, at any hex of the path, without reaching the destination (user).
+  - **Traveller (user):** a **5 %** chance of meeting a traveller on the road (rolled per hex entered, with the
+    other checks; user confirmed). A **charisma check, 9 + ⌊T/2⌋**; success → the traveller reveals a nearby
+    settlement: **a settlement feature appears on an empty hex (no feature) within 6 hexes** of the current
+    hex: a known land hex; nothing if none is free (user confirmed).
+  - **Wilderness encounter distance (user):** roll **1d2**: 1 → **2d6 × 50'**, 2 → **2d6 × 10'** (replaces the
+    battle map's 2d6 × 10' for wilderness fights).
+    - **Approach phase (user chose Claude's option A)** for distances over 120' (the largest preset): the fight
+      starts without a map at the rolled distance. Each round the hero may **close in**, **hold and use ranged
+      attacks** (if in range), or **try to slip away** (a stealth check, 9 + ⌊T/2⌋; success ends the encounter).
+      Monsters close in at their movement speed. **At 120' or less the battle map opens** with both sides at
+      that distance (preset chosen as usual).
+  - **Wilderness monster treasure (user):** after the monsters are defeated roll **1d8: on a 1 the hero gets
+    their listed hoard**, otherwise no treasure. **Not for the ruin / structure "encounter + H2/H5" results**: their
+    hoard is guaranteed (user confirmed).
+  - **Both thresholds reset to 1 at the start of each wilderness adventure** (user).
+  - **Events (user, 2026-11-15; source: SH's wilderness events page, photos in gitignored `ref/pics/`):**
+    - **Two types, equal chance: weather events and terrain events.**
+    - **Weather events depend on the season.** 3 seasons, **20 in-game days each**, cycling **wet → dry →
+      cold**. Each season has a **d12** table.
+    - **Terrain events** use a **d12** table per terrain group: deserts/arid, forest/jungle, plains,
+      hills/mountains, seas/lakes, swamp.
+    - Effect kinds in the tables (mechanics only):
+      - damage (T dice, through the SH damage table) and hull damage;
+      - losing food, water, a mount or pack beast, or a non-magic item;
+      - can't move (today / N days), next move random or back, N random moves;
+      - a forage check (sometimes with a penalty) or suffer thirst/cold;
+      - a save or be helpless/stuck/sick for N days;
+      - an Encounter, sometimes ambushing or friendly;
+      - crew morale, cargo loss, a tunnel to a dungeon, no effect.
+    - SH lets the hero use magic or skills to evade or negate a setback where it applies. The usual
+      difficulty is based on **half the threat, rounded down** (see open questions).
+    - **⚠ Licensing:** the table wording is SH's. Never commit it. Plan: a private transcription in gitignored
+      `ref/` plus a committed placeholder with original entries (the UNE pattern). Each entry gets a structured
+      effect code.
+    - **Event difficulty = 9 + ⌊T/2⌋** (user). **Evading (user accepted Claude's proposal):** the player
+      picks a check and rolls it against that difficulty, and success cancels the event (one try per event).
+    - **Water isn't tracked** (user chose option c):
+      - "out of water / forage or suffer thirst" → a forage roll (with the entry's penalty, e.g. −2) or
+        **1d6 thirst damage**;
+      - "lose half your water" → **1d4 damage**;
+      - all damage goes through the SH damage table.
+    - **Lose a mount or pack beast:** remove one owned mount (random). **No effect if the hero has none**
+      (user).
+    - **Lose or break a non-magic item:** a **random** owned non-magic item, and it **breaks now** (removed)
+      (user).
+    - **Saves ("save or helpless / stuck / sick"):** **the DM decides** which save (user); **the difficulty defaults to 9 + ⌊T/2⌋** (user).
+      **Helpless and stuck mean the hero can't move** for the rolled days. **Sick for N days** (user): **−50 %
+      move speed** and **−2 to every roll (attacks, checks, saves) except damage rolls**: a status effect from
+      `Effect/`. The −50 % is **added to speed % like every other speed modifier** (user): riding horse 100 − 50 =
+      50 % → 1.5 hexes/day; the 0.25 hexes/day minimum still applies.
+    - **Can't move for N days** (user): the days pass in place, using food. The normal once-a-day
+      forage/hunt/fish rule applies.
+    - **Random move** (user): the hero moves to a **random neighbouring hex** (which runs the hex checks
+      again, Claude). The journey then continues: to the next hex of the path if it is adjacent, otherwise along
+      the shortest path to that next path hex. Claude's reading: a **"back" move** returns to the previous hex,
+      and the journey resumes the same way.
+    - **Blind (snow blind, 1 day)** (user): no foraging, hunting or fishing, and a temporary **−2 to melee and
+      −4 to ranged attacks** (a status effect from `Effect/`).
+    - **Ships (user):** ships take **hull damage**. BFRPG vehicle Hardness/HP (`05_…`, Attacking a Vehicle). **Ship passage counts as a caravel** (uses its stats). Hull rule: see "Hull damage" below.
+      - **When the ship sinks:** the hero makes an **athletics save** (DC: the event difficulty, Claude).
+        **Failure → the adventure ends**, and the player chooses to **respawn in Kau** or **end the campaign**.
+        **Success → the hero reaches the nearest land hex**.
+    - **Encounters from events use the normal random encounter** (user): terrain, HD ≤ T + 3, number appearing.
+    - **The tunnel to a dungeon places a dungeon feature on the hex** (user).
+    - **The season clock is global** (user): it runs in every adventure (urban and dungeon too). **Seasons apply
+      everywhere** (the tropics can get snow: magic). Claude's default: a new game starts on day 1 of the wet
+      season.
+    - **Terrain → event group** (user approved Claude's mapping):
+      - deserts/arid: desert, dry plains, scrub;
+      - forest/jungle: forest, jungle, snowy forest;
+      - plains: plains, snowy plains;
+      - hills/mountains: every hills and mountains terrain;
+      - seas/lakes: freshwater, sea;
+      - swamp: swamp, jungle swamp.
+    - **Transcription** (user approved): private, at `ref/sh/wilderness_events.json` (gitignored). Each entry has
+      the book's text plus a structured `effects` list. A committed placeholder with original entries is still
+      to be written.
+    - **Encounter variants (user, 2026-11-15):**
+      - **Ambush:** the monsters act first (an exception to "the hero always acts first").
+      - **Friendly:** no fight. The hero makes a **charisma check** (9 + ⌊T/2⌋); success → **+Td4 food**.
+      - **"Encounter if you move":** a **stealth check** (9 + ⌊T/2⌋); failure → fight, success → nothing.
+    - **"Rest N days or lose a mount":** the player chooses. No effect if the hero has no mount (user).
+    - **Becalmed and cracked mast are "can't move" days** (user).
+    - **"Check or hull damage" (rocks):** **athletics by default; the DM can pick another check** (user).
+    - **"Lost for 1d4 days" = 1d4 random moves** (user).
+    - **Crew events have no effect** (user). **Cargo event: −5 % of the ship's max cargo** (user).
+    - **Ships (data, user):** each ship item gets BFRPG's **cargo** (tons), **Hardness** and **HP**, and its
+      **own token on the world map**: it replaces the hero's token while the hero is aboard (pixel32 sprite first).
+    - **Hull damage (user):** **raw dice, not the SH table, minus the ship's Hardness** (10 damage vs Hardness 8
+      → 2 hull damage). **BFRPG sinking rule:** damage ≥ HP → half speed; 2 × HP → the ship sinks.
+    - **Ship inventory (user):** each owned ship has **its own inventory**, with capacity = its BFRPG cargo
+      (1 ton = 2,000 lb, Claude). **While aboard, the hero can move items between the ship's inventory and their
+      own** (a mobile stash). Ship weight stays 0 for the hero.
+    - **Ship passage is a new caravel each time** (user): undamaged at the start of every passage.
+    - **Repairs:** BFRPG (`05_…`, Repairing a Vehicle): 1d4 hull HP per crew member per hour of work; field
+      repairs reach at most 90 % of max HP; a full repair needs a drydock and a shipwright, cost left to the GM.
+      - **Crew for repairs (user): a ship counts as having 20 % of its listed crew** (caravel 10 → 2). Claude:
+        rounded up, minimum 1 (canoe, rowboat, sailboat, raft → 1; carrack 4; small galley 18; large galley 32;
+        longship 14; riverboat 2).
+      - **Field repair** (Claude, from BFRPG): spends days in place (food is used as usual). Per day: crew × 8
+        hours × 1d4 hull HP, up to **90 %** of max HP.
+      - **Full repair (user): 1,500 cp per hull HP, 20 HP per day** (each 20 HP takes a day). It restores the ship
+        to full. **The ship can't be used meanwhile**, but **the hero can still move items to and from it while in
+        that city**. **Only in a coastal city** (user; Claude: a city hex next to a water hex).
+    - **Ship passage has no stash** (user): the hero carries only their own inventory.
+    - **Placeholder events:** Claude writes original entries for the committed placeholder (user), at
+      implementation time; same structure and effect codes as the private file.
+- **Features (user, 2026-11-15):** **5 types: ruin, natural, structure, settlement, dungeon** (dungeon is its own
+  feature in SH; the hills event "tunnel to a dungeon" places one).
+  - **Clicking a hex that has a feature pops up a menu** with the interactions the player can have with it:
+    **investigate, go into dungeon, explore, shop** (which of these each feature offers: open).
+  - **The Shop button moves off the character sheet** (`CharacterSheet.tsx`, `cs-shop-button`). **What the hero
+    can buy depends on the hex they are in**: the shop is reached through the hex/feature menu. (Claude: the
+    sheet's buy handlers move behind `HeroActions`, as `pay` already does.)
+  - **Type roll: the 5 types have equal weight, 20 % each** (user).
+  - **Ruins (user, 2026-11-15):** have sub-types (**city, fortress, hideout, temple**, etc.). **A ruin can be
+    investigated.** Investigating gives one of:
+    1. **Traps:** a **dexterity save** (9 + ⌊T/2⌋, Claude); failure → **Td6 damage**.
+    2. **Flavor text**, no effect (e.g. corpses of the inhabitants, empty for ages, filthy animal leavings).
+       **The most likely result.** Text: original entries (Claude/user).
+    3. **Encounter + H2 treasure.**
+    4. **Encounter + H5 treasure.** For 3 and 4: **pick a monster that can carry that treasure**. **The
+       hard-coded H2 / H5 replaces the monster's own treasure.**
+    5. **2 Encounters.**
+    6. **C1 treasure** (the **second most likely** result).
+    7. **C4 treasure.**
+    - The C and H tables are still **[ASK USER]** (see Treasure categories).
+    - **Weights (user accepted Claude's d20 table):** 1–7 flavor (35 %), 8–11 C1 (20 %), 12–14 traps (15 %),
+      15–16 encounter + H2 (10 %), 17–18 two encounters (10 %), 19 encounter + H5 (5 %), 20 C4 (5 %).
+    - **Encounter + hoard:** the monster's HD cap is **T + 3**, as for every wilderness encounter (user). If no eligible monster can carry H2 / H5 (existing hoard rule: H(HD−3)…H(HD), HD
+      1–5 at most H3), **the hoard drops to the best treasure an eligible monster can carry** (user).
+    - **Two encounters = two fights in a row** (user).
+    - **Sub-types have equal weight** (user). Listed so far: city, fortress, hideout, temple ("etc.").
+    - **Two kinds of flavor text (user, 2026-11-15):**
+      - **Exterior flavor:** every ruin gets it when found: what it looks like from outside (the feature-details
+        columns below).
+      - **Content flavor:** the "flavor only" result of investigating (d20 1–7), and of exploring a natural
+        feature: what is inside. The user's examples: corpses, a small animal, no sign of use, junk items, empty
+        for ages, filthy animal leavings. Claude's original lines (data, extendable):
+        - Corpses of the last inhabitants, long since dried to leather.
+        - A fox bolts from a nest of rags and dry leaves.
+        - Dust lies undisturbed on every surface; no one has been here in years.
+        - Broken pots, bent nails and a cracked mirror: nothing worth carrying.
+        - Old campfire ashes and a snapped spear: someone sheltered here, then left in a hurry.
+        - Bones of a pack mule, picked clean, still in a rotted harness.
+        - Scratched tally marks cover one wall, hundreds of them.
+        - A cold hearth holds the remains of burned books.
+        - Rainwater pools in a cracked basin; frogs scatter at your step.
+        - Rats' droppings and gnawed leather everywhere.
+        - A rusted cooking pot, a three-legged stool and a moth-eaten blanket.
+        - Bats stir in the rafters, then settle again.
+    - **A ruin can be investigated once only** (user); it doesn't guarantee treasure or an encounter (the
+      roll decides). Afterwards the ruin stays on the map, marked investigated.
+    - **Ruin sub-types (equal weight; city, fortress, hideout, temple from the user, the rest Claude's):** city,
+      fortress, hideout, temple, tomb, mine, manor, monastery, watchtower, village, observatory, arena.
+      Mostly flavor (user).
+- **Once per feature, uses up the whole day** (user): applies to **investigating a ruin, exploring a natural
+  feature, and some structures** (which ones: with the structure design).
+- **Natural features (in design, 2026-11-15):** interaction **Explore**. **Sub-types (user approved, equal
+  weight):** hot spring, waterfall, ancient tree, cave, sinkhole, giant's bones, crystal outcrop, tar pit,
+  geyser, giant mushroom grove, lake island, lone peak, **natural mineral deposit** (user). **Exterior flavor
+  columns: appearance, sound or smell, traces** (user approved). **Explore table (d20, user approved)**
+  table: 1–6 content flavor, 7–9 +Td4 food, 10–11 rest (HP to max), 12–13 lookout (reveal terrain within a
+  larger radius), 14–15 hazard (save 9 + ⌊T/2⌋ or Td6 damage), 16–18 lair encounter, 19 a random potion,
+  20 C1 treasure. **Mineral deposit: result 19 gives 1d3 costly gems instead of a potion** (user; gem values
+  come with the treasure system).
+  - **Hazard** (Claude's rule, **approved by the user**): a danger of the place itself, fitting the
+    sub-type (tar pit, geyser blast, collapse, slippery falls, spores, razor crystals, fumes, falling rocks); a
+    save (default per sub-type, DM may change) vs 9 + ⌊T/2⌋, or Td6 damage (SH table).
+- **Treasure is a separate piece of work** (user, 2026-11-15): it is complicated and **will be handed to
+  another agent**. Wilderness design only **references** treasure (codes C1, C4, H2, H5, "1d3 costly gems");
+  it doesn't define treasure tables or values.
+- **Structures (user, 2026-11-15):** sub-types (equal weight, Claude): bridge, shrine, watchtower,
+  waystation, standing stones, lighthouse, mill, fort (Claude's list, approved) **+ estate, monument,
+  cemetery, plantation, active mine** (user). Exterior flavor: the feature-details columns.
+  **Special structures:**
+  - **Road inn:** the hero can **rest** there for **2 sp (cheap inn)** or **1 gp (fancy inn)**. Cheap or fancy is
+    random, **weighted by distance to the nearest city**: P(cheap) = 30 % + 5 % per hex from the nearest city,
+    max 95 % (Claude's formula, user approved). **An inn rest is a full rest (HP to max, spells readied) and
+    includes food (no food used that day).** **The inn sells food, and only food** (user).
+  - **Trade post:** the hero can **buy and sell**; its stock works **like a small settlement's**. **Selling
+    price = 0.6 × (1 + 0.1 × CHA mod) of the item's cost, minimum 0.4** (user's rule; the 0.1 per point is
+    Claude's fix, user approved: CHA −2 → 0.48, 0 → 0.6, +2 → 0.72).
+  - **Exploring (once, whole day; user approved):** **fort, watchtower, estate, cemetery, lighthouse, mill,
+    monument, active mine** use the **ruin d20 table**, but with **"active" content flavor**: these places are
+    lived in and working, not ruined (user). **Encounters stay**: they are monsters attacking the structure
+    (user). **Shrine, standing stones, bridge, waystation, plantation:**
+    flavor only for now (a small special effect each can come later).
+  - **Active content flavor** (Claude's original lines, data):
+    - A guard dozes on a stool, a half-eaten loaf in his lap.
+    - Fresh straw on the floor and a fire crackling in the hearth.
+    - Workers haul baskets past you without a second glance.
+    - A steward checks a ledger and frowns at the numbers.
+    - Laundry hangs between two windows; somewhere a baby cries.
+    - The smell of bread and wood smoke drifts from the kitchens.
+    - A dog barks once, then wags its tail at you.
+    - Fresh flowers lie on a well-tended grave.
+    - Picks ring on stone deep below; a lantern bobs up the shaft.
+    - The mill wheel turns steadily; flour dusts every surface.
+    - A keeper polishes the great lamp's brass mirror.
+    - Recent repairs: new timbers, fresh mortar, a door still smelling of pine.
+- **Settlements (user, 2026-11-15):**
+  - **Sizes:** hamlet **45 %**, village **35 %**, town **15 %**, metropolis **5 %**. **Kau is a metropolis.**
+  - **Shops:**
+    - hamlet: food only, inn rest (cheap);
+    - village: small-settlement stock (food, common gear, weapons/armor up to a cost limit, riding/draft
+      horses; no potions, spells or services: Claude's list, user approved), inn rest, selling at the
+      trade-post rate (the trade post uses this stock);
+    - town: the full shop, but **spell scrolls only up to level 3**;
+    - metropolis: the full shop with **the full spell list**.
+  - **Selling potions and magic items: only in a town or metropolis** (user). Villages and trade posts buy
+    other items only. **The same selling rate everywhere** (user): 0.6 × (1 + 0.1 × CHA mod), min 0.4.
+  - **Search for a spell master** (town and metropolis): a **charisma check, DC 12 + spell level**; success →
+    the hero learns the spell. **Town: spells up to level 3 only; metropolis: any level.** **Once per season**
+    (cooldown). **The cooldown is per hero: one attempt per season** (a failed check uses it). **Free** (no
+    `learn_spell_cost`). **Magic Users only.** **The scroll rule applies: no spell of a level the hero can't
+    cast yet.** **Any Magic-User spell can be learned this way** (sellable or not).
+  - **Sellable spells (user, 2026-11-15; replaces "scrolls are never sold"):** **when a new character is
+    created, 20 % of the spells of each level are marked sellable** (Claude: rounded up, at least 1 per level;
+    saved, reset in `newGame()`). **Only sellable spells' scrolls appear in shops** (town: up to level 3;
+    metropolis: all levels). Scrolls are still found as treasure.
+  - **Villages, towns and metropolises can host urban adventures** (they join the city list).
+  - **Ship passage and full ship repairs: coastal towns and metropolises only.**
+  - **Flavor columns:** who lives there, what they live by, mood toward strangers, a notable sight (Claude's,
+    user approved). **Mood sets the base heat** (user): **welcoming → default (0), wary → 2, hostile → 3**.
+- **Dungeon features (user):** **entering a dungeon ends the current wilderness adventure and starts a
+  dungeon adventure** at that hex. The wilderness adventure ends **completed (+1 XP)** (user). **Dungeon
+  threat has its own mechanics: decided when the dungeon adventure is designed** (user). (Claude: "Go into
+  dungeon" is its only interaction.)
+- **Flavor text must fit the feature** (user, 2026-11-15): each flavor line (exterior and content) can carry
+  **tags** (sub-types such as `temple`, `mine`, `cave`, or feature types); a feature only draws lines whose
+  tags match it or that are untagged (generic). E.g. no "picks ring deep below" at a lighthouse.
+- **Feature details (flavor; structure from SH's feature-details page, photo in gitignored `ref/pics/`,
+  entries are Claude's original lists, user-approved approach):** when a feature is created, roll one entry per
+  column and show them in its description. Four **d12** columns (builder, reason to build, great past event,
+  current state) and four **d10** columns (walls, towers, wall adornments, other features). Stored as data so
+  the user can edit them. **Never copy the book's entries.**
+
+  | # | Builder (d12) | Reason to build (d12) | Great past event (d12) | Current state (d12) |
+  |---|---|---|---|---|
+  | 1 | A forgotten empire | Watch over a mountain pass | Drowned by a great flood | Half sunk in a marsh |
+  | 2 | Giants | A hero's tomb | Cursed by a dying sorcerer | Choked by thornvines |
+  | 3 | Hill clans | Mine and smelter | Besieged and starved | Collapsed into rubble |
+  | 4 | A dragon cult | Reading the stars | Abandoned when the ore ran out | A beast's lair |
+  | 5 | Sea raiders | Collecting tolls | Struck by a falling star | Home to squatters |
+  | 6 | Gnomes | A monastery | Swallowed by a sinkhole | Echoing and haunted |
+  | 7 | An orc warlord | Games and bloodsport | Betrayed from within | Picked clean by looters |
+  | 8 | Wandering monks | A granary | Emptied by famine | Strangely intact |
+  | 9 | A merchant guild | A wizard's laboratory | Burned by a dragon | Lower levels flooded |
+  | 10 | A necromancer's servants | A shrine to a river spirit | A summoning gone wrong | Buried in drifting sand |
+  | 11 | A fey court | A border garrison | The trade road moved away | Rimed with frost all year |
+  | 12 | Unknown hands | A royal hunting lodge | A sudden killing frost | Slowly sinking into the earth |
+
+  | # | Walls (d10) | Towers (d10) | Wall adornments (d10) | Other features (d10) |
+  |---|---|---|---|---|
+  | 1 | Black basalt blocks | Squat and broad | Faded heraldic shields | A collapsed well |
+  | 2 | Wattle and daub | Leaning badly | Carved animal heads | An underground cistern |
+  | 3 | Bone-studded mortar | A hollow spire | A mosaic of the night sky | An overgrown courtyard garden |
+  | 4 | Weathered sandstone | A stepped ziggurat | Rows of tiny alcoves | Stairs that lead nowhere |
+  | 5 | Green-glazed tiles | Onion-domed | Scorched sigils | A bell with no clapper |
+  | 6 | Packed turf | Split by lightning | Painted hunting scenes | A sealed iron door |
+  | 7 | Timber with iron bands | Ringed with battlements | Columns carved like ivy | A dry moat |
+  | 8 | Rubble and lime | Spiral-ridged | Chains set into the stone | Kennels and stables |
+  | 9 | A carved cliff face | Twin towers joined by a bridge | Inscriptions chiselled away | A hidden escape tunnel |
+  | 10 | Crystal-veined granite | Only a stump remains | Copper inlays gone green | A rooftop gone wild |
+  - **Used by ruins and structures** (user). **Dungeons get their own flavor set** (may reuse some of these);
+    **natural features and settlements get their own lists** (user; to design).
+  - **Interactions work only on the hero's own hex**; clicking a far feature hex shows "Travel here" with the
+    interactions greyed out (user confirmed).
+- **Climate zones (user, 2026-11-15):** the map is divided into **4 climate zones: tropical ~30 %,
+  temperate ~30 %, cold ~20 %, dry ~20 %** of the hexes. **A hex's terrain is drawn from its zone's climate**
+  (water terrains can appear in any zone). The user left the dividing algorithm to Claude:
+  - **Claude's algorithm** (pure, seeded, no terrain needed): two smooth noise fields over the whole
+    rectangle, both computed from a **world seed** stored in the save:
+    - **temperature** = latitude (north cold → south hot) + low-frequency noise, so zone borders wiggle
+      instead of being straight bands;
+    - **moisture** = independent low-frequency noise, so dry areas form a few large regions.
+  - **Percentile cuts give the exact shares:** rank every hex in the 350 × 350 map (122,500, cheap to do once
+    at world creation): the **coldest 20 % → cold**; of the rest, the **driest hexes up to 20 % of the map →
+    dry**; of the rest, the **warmest 30 % of the map → tropical**; the remaining **30 % → temperate**. The
+    cut values are stored with the seed, so a hex's zone can be computed at any time, before its terrain
+    exists (the 15-hex radius and the DM's `generateTerrain` use it).
+  - **No reroll for Kau** (user): Kau (0, 0, 0) lands in whatever zone the seed gives it.
+  - If the DM changes the map size, zones are computed for that size.
+  - **Orientation confirmed** (user): cold north, tropical south.
+
+- **Design complete (2026-11-15); implementation waits** until another agent finishes reworking trait points
+  (user). **Still open:** the dungeon flavor set (with the dungeon
+  design); treasure (separate agent); placeholder events (at implementation).
 
 ### Urban adventure plots (user rules, 2026-11-13; **built 2026-11-14**, scenes not yet)
 - **Flow: draw plot → draw scenes → resolve scenes → update result.** Plots and scenes are **separate objects**.
@@ -1203,6 +1710,12 @@ Fights take place on a square grid inside the combat window (made larger). Rules
   have line of sight; an enemy that **fails morale runs to the map edge** and leaves the fight.
 - **Saving (user):** the fight and its map are **saved** (own slot through `SaveStore`) and **cleared as soon
   as the fight is concluded** (won or lost). No extra cleanup when an adventure ends. `newGame()` resets it.
+- **Token menu & zoom (user, 2026-11-15):** **right-click a token → context menu → Inspect** shows the monster's
+  stat sheet (the shared info window, pinned; `monsterInfo`, which now also lists Movement and Size for a spawned
+  enemy). The hero's Inspect is greyed out for now. A **zoom slider, 70%–300%** (step 10, `reset` back to 100%),
+  scales the squares' pixel size and the tokens with them; the grid keeps its squares. Zoomed-in maps scroll
+  inside a frame (max 75% of the window height). The zoom is shared by the setup and fight maps and isn't saved
+  (Claude's choices).
 - **Look:** plain coloured squares with the existing monster tokens first; the DCSS tile pack (`temp`)
   may come later.
 - **Claude's defaults while building (not user decisions; change freely):**

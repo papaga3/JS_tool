@@ -53,6 +53,21 @@ Compasses, maps and the like.
 
 Weight is 0 unless `weight` is set.
 
+### `ship`
+
+Vessels from BFRPG's *Water Transportation* table (CC BY-SA 4.0; `ship.json`, costs converted gp → cp).
+**Needed to cross water hexes on the world map** (user, 2026-11-15). No crew is needed. Ships weigh 0 for the
+hero and have **their own inventory** (cargo) the hero can use while aboard.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `miles_per_day` | yes | BFRPG miles per day. World-map speed % = (miles ÷ 18 − 1) × 100 (sailboat 36 → +100%). Galleys use their sailing figure. |
+| `sea_going` | yes | `false` for small boats (canoe, raft, rowboat, riverboat): **freshwater only**. |
+| `cargo_tons` | yes | Cargo; the ship's inventory holds 2,000 lb per ton. |
+| `hardness` | yes | Hull damage is reduced by this (raw dice − hardness). |
+| `hull_hp` | yes | Damage ≥ HP: half speed; 2 × HP: the ship sinks (BFRPG). |
+| `crew` | yes | Listed crew. Not needed to sail; repairs count 20% of it (rounded up, at least 1). |
+
 ## Travel speed (works like AC)
 
 **Travel speed = speed + bonus speed**

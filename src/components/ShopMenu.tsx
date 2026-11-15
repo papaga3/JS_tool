@@ -29,6 +29,10 @@ import {
   weaponInfo,
 } from '../rules/itemInfo'
 import { shopPotions, type ResolvedPotion } from '../rules/potions'
+import { allFood, type FoodItem } from '../rules/food'
+import { scrollCostCp, sellPrice, sellRate, stockBuys, stockHasGear, stockHasService, type SellableItem, type ShopStock } from '../rules/shopStock'
+import { scrollLevel, scrollName, scrollSpells } from '../rules/scrolls'
+import type { ResolvedSpell } from '../rules/spells'
 import { GEAR_TYPES, GEAR_TYPE_OPTIONS, allGear, type ResolvedGear } from '../rules/gear'
 import {
   allSpecialists,
@@ -51,12 +55,15 @@ import { useItemInfo } from './itemInfo/ItemInfoContext'
 import './ShopMenu.css'
 
 const TABS = [
+  { key: 'food', label: 'Food' },
   { key: 'weapons', label: 'Weapons' },
   { key: 'armors', label: 'Armors' },
   { key: 'potions', label: 'Potions' },
+  { key: 'scrolls', label: 'Scrolls' },
   { key: 'hirelings', label: 'Hirelings' },
   { key: 'services', label: 'Services' },
   { key: 'gear', label: 'Gear and Other Commodities' },
+  { key: 'sell', label: 'Sell' },
 ] as const
 type TabKey = (typeof TABS)[number]['key']
 
@@ -108,6 +115,19 @@ type Props = {
   onBuyService: (service: ServiceDefinition, tier: ServiceTier) => void
   onBuyGear: (gear: ResolvedGear) => void
   onBuyPotion: (potion: ResolvedPotion & { cost: number }) => void
+  /** Buys `count` of a food item (pays count × cost). */
+  onBuyFood: (food: FoodItem, count: number) => void
+  /** What this place sells and buys (the hex the hero is in). */
+  stock: ShopStock
+  /** Spell keys whose scrolls shops may sell (the world's sellable spells). */
+  sellableSpells: readonly string[]
+  onBuyScroll: (spell: ResolvedSpell, cost: number) => void
+  /** The hero's items that could be sold (`cost` = the item's shop cost in cp). */
+  sellables: readonly SellableItem[]
+  /** Sells an item for `price` cp. */
+  onSell: (item: SellableItem, price: number) => void
+  /** The hero's charisma modifier (selling price). */
+  chaMod: number
   /** The hero's class; items it can't equip can't be bought. Undefined = no restrictions. */
   heroClass: ClassDefinition | undefined
 }
@@ -123,11 +143,20 @@ export default function ShopMenu({
   onBuyService,
   onBuyGear,
   onBuyPotion,
+  onBuyFood,
+  stock,
+  sellableSpells,
+  onBuyScroll,
+  sellables,
+  onSell,
+  chaMod,
   heroClass,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const bindItemInfo = useItemInfo()
-  const [tab, setTab] = useState<TabKey>('weapons')
+  const visibleTabs = TABS.filter((t) => (stock.tabs as readonly string[]).includes(t.key))
+  const [chosenTab, setTab] = useState<TabKey>('food')
+  const tab: TabKey = visibleTabs.some((t) => t.key === chosenTab) ? chosenTab : (visibleTabs[0]?.key ?? 'food')
   const [status, setStatus] = useState('')
   // Each tab keeps its own search / type filter / sort.
   const [queries, setQueries] = useState<Partial<Record<TabKey, ItemQuery>>>({})
@@ -326,7 +355,7 @@ export default function ShopMenu({
   }
 
   const renderWeapons = () => {
-    const shopWeapons = allWeapons()
+    const shopWeapons = allWeapons().filter((w) => stock.maxItemCp === null || w.cost <= stock.maxItemCp)
     const weapons = queryItems(shopWeapons, query)
     return (
       <>
@@ -379,7 +408,7 @@ export default function ShopMenu({
   }
 
   const renderArmors = () => {
-    const shopArmors = allArmors()
+    const shopArmors = allArmors().filter((a) => stock.maxItemCp === null || a.cost <= stock.maxItemCp)
     const armors = queryItems(shopArmors, query)
     return (
       <>
@@ -502,7 +531,7 @@ export default function ShopMenu({
   }
 
   const renderServices = () => {
-    const rows = queryItems(serviceRows, query)
+    const rows = queryItems(serviceRows.filter((r) => stockHasService(stock, r.service)), query)
     return (
       <>
         <p className="shop-section-text">
@@ -596,8 +625,119 @@ export default function ShopMenu({
     )
   }
 
+  // Spell scrolls: only the world's sellable spells, up to the place's level (town 3, metropolis all).
+  const renderScrolls = () => {
+    const list = scrollSpells()
+      .filter((sp) => sellableSpells.includes(sp.key) && scrollLevel(sp) <= stock.scrollMaxLevel)
+      .sort((a, b) => scrollLevel(a) - scrollLevel(b) || a.name.localeCompare(b.name))
+    if (!list.length) return <p className="shop-empty">No scrolls for sale here.</p>
+    return (
+      <table className="shop-table">
+        <thead>
+          <tr>
+            <th>Scroll</th>
+            <th>Level</th>
+            <th>Cost</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {list.map((sp) => {
+            const cost = scrollCostCp(scrollLevel(sp))
+            return (
+              <tr key={sp.key}>
+                <td className="shop-name">{scrollName(sp)}</td>
+                <td>{scrollLevel(sp)}</td>
+                <td className="shop-cost">{formatMoney(cost)}</td>
+                <td>{buyButton(scrollName(sp), cost, null, () => onBuyScroll(sp, cost))}</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    )
+  }
+
+  // Selling: 0.6 × (1 + 0.1 × CHA mod) of the cost, at least 0.4; potions and magic items in towns only.
+  const renderSell = () => {
+    if (!sellables.length) return <p className="shop-empty">You have nothing to sell.</p>
+    return (
+      <>
+        <p className="shop-section-text">
+          They pay {Math.round(sellRate(chaMod) * 100)}% of an item's cost
+          {stock.buys === 'mundane' ? '; no potions or magic items here (only towns buy those)' : ''}.
+        </p>
+        <table className="shop-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Kind</th>
+              <th>Price</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {sellables.map((it) => {
+              const price = sellPrice(it.cost, chaMod)
+              const ok = stockBuys(stock, it.magic)
+              return (
+                <tr key={it.id}>
+                  <td className="shop-name">{it.name}</td>
+                  <td>{it.kind}</td>
+                  <td className="shop-cost">{formatMoney(price)}</td>
+                  <td>
+                    <button
+                      type="button"
+                      className="shop-buy"
+                      disabled={!ok}
+                      title={ok ? undefined : 'Only a town or metropolis buys potions and magic items'}
+                      onClick={() => {
+                        onSell(it, price)
+                        setStatus(`Sold ${it.name} for ${formatMoney(price)}.`)
+                      }}
+                    >
+                      Sell
+                    </button>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </>
+    )
+  }
+
+  // Food for world-map travel (its own tab, user: ease of access). Buy one day or a week at a time.
+  const renderFood = () => (
+    <table className="shop-table">
+      <thead>
+        <tr>
+          <th>Food</th>
+          <th>Days</th>
+          <th>Weight</th>
+          <th>Cost</th>
+          <th />
+          <th />
+        </tr>
+      </thead>
+      <tbody>
+        {allFood().map((f) => (
+          <tr key={f.key}>
+            <td className="shop-name">{f.name}</td>
+            <td>{f.days}</td>
+            <td>{f.weight} lb</td>
+            <td className="shop-cost">{formatMoney(f.cost)}</td>
+            <td>{buyButton(f.name, f.cost, null, () => onBuyFood(f, 1))}</td>
+            <td>{buyButton(`7 × ${f.name}`, f.cost * 7, null, () => onBuyFood(f, 7), 'Buy 7')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+
   const renderGear = () => {
-    const gearList = allGear()
+    const gearList = allGear().filter((g) => stockHasGear(stock, g))
     const rows = queryItems(gearList, query)
     return (
       <>
@@ -655,7 +795,7 @@ export default function ShopMenu({
       }}
     >
       <header className="shop-header">
-        <h2 id="shop-title">Shop</h2>
+        <h2 id="shop-title">Shop: {stock.label}</h2>
         <span className="shop-purse">
           Your money: <strong>{formatMoney(moneyCp)}</strong>
         </span>
@@ -669,7 +809,7 @@ export default function ShopMenu({
       )}
 
       <div className="shop-tabs" role="tablist" aria-label="Shop categories">
-        {TABS.map((t) => (
+        {visibleTabs.map((t) => (
           <button
             key={t.key}
             type="button"
@@ -694,7 +834,9 @@ export default function ShopMenu({
         role="tabpanel"
         aria-labelledby={`shop-tab-${tab}`}
       >
-        {tab === 'weapons' ? (
+        {tab === 'food' ? (
+          renderFood()
+        ) : tab === 'weapons' ? (
           renderWeapons()
         ) : tab === 'armors' ? (
           renderArmors()
@@ -706,6 +848,10 @@ export default function ShopMenu({
           renderServices()
         ) : tab === 'gear' ? (
           renderGear()
+        ) : tab === 'scrolls' ? (
+          renderScrolls()
+        ) : tab === 'sell' ? (
+          renderSell()
         ) : (
           <p className="shop-empty">No goods available yet.</p>
         )}

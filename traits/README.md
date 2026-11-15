@@ -1,6 +1,7 @@
 # Traits: `traits/*.json`
 
-Bought with trait points on the sheet (1 point per level). Every `.json` file here is loaded (same rules as
+Bought with trait points on the sheet (3 at level 1, +3 for a Thief, +1 per level after). A trait point can
+instead be traded for 2 stat points, which raise ability scores (`src/rules/statPoints.ts`). Every `.json` file here is loaded (same rules as
 `items/`: arrays of entries with unique `key`s). Entries are checked at startup (`resolveTrait` in
 `src/rules/traits.ts`): a bad entry stops the app with an error naming the trait.
 

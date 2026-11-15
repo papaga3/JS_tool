@@ -6,7 +6,15 @@
     "climate": "any",
     "setting": "urban",
     "description": "Streets and alleys between buildings: carts, barrels and market stalls to hide behind.",
-    "battle_map": { "layout": "street", "features": { "partial_cover": 2.2, "heavy_cover": 0.8, "difficult": 1.4 }, "pond_chance": 0.25 }
+    "battle_map": {
+      "layout": "street",
+      "features": {
+        "partial_cover": 2.2,
+        "heavy_cover": 0.8,
+        "difficult": 1.4
+      },
+      "pond_chance": 0.25
+    }
   },
   {
     "key": "dungeon",
@@ -15,7 +23,16 @@
     "climate": "any",
     "setting": "underground",
     "description": "Halls and chambers below the earth: stone walls, pillars, rubble.",
-    "battle_map": { "layout": "dungeon", "features": { "wall": 1.4, "heavy_cover": 2, "partial_cover": 1.7, "difficult": 1.7 }, "pond_chance": 0.2 }
+    "battle_map": {
+      "layout": "dungeon",
+      "features": {
+        "wall": 1.4,
+        "heavy_cover": 2,
+        "partial_cover": 1.7,
+        "difficult": 1.7
+      },
+      "pond_chance": 0.2
+    }
   },
   {
     "key": "forest",
@@ -24,7 +41,33 @@
     "climate": "temperate",
     "setting": "wilderness",
     "description": "Woods of the temperate lands: trunks, thickets and fallen logs.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 7, "partial_cover": 5.5, "difficult": 3.3, "wall": 0.5 }, "pond_chance": 0.3 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 7,
+        "partial_cover": 5.5,
+        "difficult": 3.3,
+        "wall": 0.5
+      },
+      "pond_chance": 0.3
+    },
+    "world": {
+      "family": "forest",
+      "weights": {
+        "temperate": 20
+      },
+      "speed": -17,
+      "forage": "Average",
+      "event_group": "forest",
+      "color": "#4c7d2e",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 131,
+        "y": 293,
+        "w": 15,
+        "h": 15
+      }
+    }
   },
   {
     "key": "hills",
@@ -33,7 +76,33 @@
     "climate": "temperate",
     "setting": "wilderness",
     "description": "Rolling hills: rocky outcrops, scattered trees, steep slopes.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 2, "partial_cover": 3, "difficult": 4, "wall": 1.5 }, "pond_chance": 0.15 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 2,
+        "partial_cover": 3,
+        "difficult": 4,
+        "wall": 1.5
+      },
+      "pond_chance": 0.15
+    },
+    "world": {
+      "family": "hills",
+      "weights": {
+        "temperate": 18
+      },
+      "speed": -17,
+      "forage": "Hard",
+      "event_group": "hills",
+      "color": "#8a9a48",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 132,
+        "y": 309,
+        "w": 15,
+        "h": 15
+      }
+    }
   },
   {
     "key": "mountains",
@@ -42,7 +111,33 @@
     "climate": "temperate",
     "setting": "wilderness",
     "description": "High crags: cliffs and boulders, scree slopes.",
-    "battle_map": { "layout": "outdoor", "features": { "wall": 4, "heavy_cover": 2, "partial_cover": 2, "difficult": 6 }, "pond_chance": 0.1 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "wall": 4,
+        "heavy_cover": 2,
+        "partial_cover": 2,
+        "difficult": 6
+      },
+      "pond_chance": 0.1
+    },
+    "world": {
+      "family": "mountains",
+      "weights": {
+        "temperate": 16
+      },
+      "speed": -33,
+      "forage": "Extreme",
+      "event_group": "hills",
+      "color": "#8b8f78",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 172,
+        "y": 311,
+        "w": 15,
+        "h": 17
+      }
+    }
   },
   {
     "key": "plains",
@@ -51,7 +146,33 @@
     "climate": "temperate",
     "setting": "wilderness",
     "description": "Open grassland: little cover beyond tall grass and the odd tree.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 0.6, "partial_cover": 2, "difficult": 1 }, "pond_chance": 0.2 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 0.6,
+        "partial_cover": 2,
+        "difficult": 1
+      },
+      "pond_chance": 0.2
+    },
+    "world": {
+      "family": "plains",
+      "weights": {
+        "temperate": 22,
+        "tropical": 18
+      },
+      "speed": 0,
+      "forage": "Average",
+      "event_group": "plains",
+      "color": "#8fbf4a",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 55,
+        "y": 260,
+        "w": 15,
+        "h": 13
+      }
+    }
   },
   {
     "key": "swamp",
@@ -60,16 +181,68 @@
     "climate": "temperate",
     "setting": "wilderness",
     "description": "Marsh and bog: pools, reeds, sucking mud.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 2, "partial_cover": 4, "difficult": 8 }, "water_patches": 4, "pond_chance": 0.6 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 2,
+        "partial_cover": 4,
+        "difficult": 8
+      },
+      "water_patches": 4,
+      "pond_chance": 0.6
+    },
+    "world": {
+      "family": "swamp",
+      "weights": {
+        "temperate": 14
+      },
+      "speed": -33,
+      "forage": "Hard",
+      "event_group": "swamp",
+      "color": "#4f6b4a",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 67,
+        "y": 80,
+        "w": 11,
+        "h": 9
+      }
+    }
   },
   {
     "key": "desert",
     "name": "Desert",
     "code": "PD",
-    "climate": "temperate",
+    "climate": "dry",
     "setting": "wilderness",
     "description": "Sand and stone under a hard sun: dunes, rock spires.",
-    "battle_map": { "layout": "outdoor", "features": { "wall": 1, "heavy_cover": 0.5, "partial_cover": 1, "difficult": 5 }, "pond_chance": 0.05 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "wall": 1,
+        "heavy_cover": 0.5,
+        "partial_cover": 1,
+        "difficult": 5
+      },
+      "pond_chance": 0.05
+    },
+    "world": {
+      "family": "desert",
+      "weights": {
+        "dry": 26
+      },
+      "speed": -17,
+      "forage": "Extreme",
+      "event_group": "arid",
+      "color": "#e8cc82",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 152,
+        "y": 311,
+        "w": 15,
+        "h": 13
+      }
+    }
   },
   {
     "key": "freshwater",
@@ -78,7 +251,35 @@
     "climate": "any",
     "setting": "water",
     "description": "Lakes and rivers: a fight on the shore or the water.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 2, "partial_cover": 3, "difficult": 2 }, "water_heavy": true }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 2,
+        "partial_cover": 3,
+        "difficult": 2
+      },
+      "water_heavy": true
+    },
+    "world": {
+      "family": "water",
+      "weights": {
+        "temperate": 5,
+        "tropical": 5,
+        "cold": 5,
+        "dry": 5
+      },
+      "speed": 0,
+      "forage": "Average",
+      "event_group": "water",
+      "color": "#5aa9f0",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 35,
+        "y": 178,
+        "w": 11,
+        "h": 9
+      }
+    }
   },
   {
     "key": "sea",
@@ -87,7 +288,35 @@
     "climate": "any",
     "setting": "water",
     "description": "Open sea and coast: rocks and surf.",
-    "battle_map": { "layout": "outdoor", "features": { "wall": 1, "partial_cover": 1, "difficult": 2 }, "water_heavy": true }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "wall": 1,
+        "partial_cover": 1,
+        "difficult": 2
+      },
+      "water_heavy": true
+    },
+    "world": {
+      "family": "water",
+      "weights": {
+        "temperate": 5,
+        "tropical": 5,
+        "cold": 5,
+        "dry": 5
+      },
+      "speed": 0,
+      "forage": "Hard",
+      "event_group": "water",
+      "color": "#2f6fc4",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 5,
+        "y": 178,
+        "w": 11,
+        "h": 9
+      }
+    }
   },
   {
     "key": "snowy_forest",
@@ -96,7 +325,32 @@
     "climate": "cold",
     "setting": "wilderness",
     "description": "Pine woods under snow: drifts slow every step.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 6, "partial_cover": 3, "difficult": 7 }, "pond_chance": 0.1 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 6,
+        "partial_cover": 3,
+        "difficult": 7
+      },
+      "pond_chance": 0.1
+    },
+    "world": {
+      "family": "forest",
+      "weights": {
+        "cold": 25
+      },
+      "speed": -33,
+      "forage": "Extreme",
+      "event_group": "forest",
+      "color": "#3f6a4a",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 171,
+        "y": 293,
+        "w": 15,
+        "h": 15
+      }
+    }
   },
   {
     "key": "snowy_hills",
@@ -105,7 +359,33 @@
     "climate": "cold",
     "setting": "wilderness",
     "description": "Frozen hills: deep snow and icy rocks.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 1.5, "partial_cover": 2, "difficult": 8, "wall": 1.5 }, "pond_chance": 0.05 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 1.5,
+        "partial_cover": 2,
+        "difficult": 8,
+        "wall": 1.5
+      },
+      "pond_chance": 0.05
+    },
+    "world": {
+      "family": "hills",
+      "weights": {
+        "cold": 20
+      },
+      "speed": -33,
+      "forage": "Extreme",
+      "event_group": "hills",
+      "color": "#b9c2b6",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 113,
+        "y": 295,
+        "w": 15,
+        "h": 13
+      }
+    }
   },
   {
     "key": "snowy_mountains",
@@ -114,7 +394,33 @@
     "climate": "cold",
     "setting": "wilderness",
     "description": "Ice-bound peaks: cliffs, glaciers and snowfields.",
-    "battle_map": { "layout": "outdoor", "features": { "wall": 4, "heavy_cover": 1.5, "partial_cover": 1.5, "difficult": 9 }, "pond_chance": 0 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "wall": 4,
+        "heavy_cover": 1.5,
+        "partial_cover": 1.5,
+        "difficult": 9
+      },
+      "pond_chance": 0
+    },
+    "world": {
+      "family": "mountains",
+      "weights": {
+        "cold": 20
+      },
+      "speed": -33,
+      "forage": "Extreme",
+      "event_group": "hills",
+      "color": "#e4e6e8",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 173,
+        "y": 257,
+        "w": 15,
+        "h": 17
+      }
+    }
   },
   {
     "key": "snowy_plains",
@@ -123,7 +429,31 @@
     "climate": "cold",
     "setting": "wilderness",
     "description": "Tundra and snowfields: open, windswept, hard going.",
-    "battle_map": { "layout": "outdoor", "features": { "partial_cover": 1, "difficult": 7 }, "pond_chance": 0.1 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "partial_cover": 1,
+        "difficult": 7
+      },
+      "pond_chance": 0.1
+    },
+    "world": {
+      "family": "plains",
+      "weights": {
+        "cold": 25
+      },
+      "speed": -33,
+      "forage": "Extreme",
+      "event_group": "plains",
+      "color": "#eef1f3",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 153,
+        "y": 261,
+        "w": 15,
+        "h": 13
+      }
+    }
   },
   {
     "key": "jungle",
@@ -132,7 +462,32 @@
     "climate": "tropical",
     "setting": "wilderness",
     "description": "Tropical rainforest: dense trees and tangled undergrowth.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 9, "partial_cover": 7, "difficult": 7 }, "pond_chance": 0.35 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 9,
+        "partial_cover": 7,
+        "difficult": 7
+      },
+      "pond_chance": 0.35
+    },
+    "world": {
+      "family": "forest",
+      "weights": {
+        "tropical": 20
+      },
+      "speed": -33,
+      "forage": "Hard",
+      "event_group": "forest",
+      "color": "#2f8a3c",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 152,
+        "y": 294,
+        "w": 15,
+        "h": 14
+      }
+    }
   },
   {
     "key": "jungle_hills",
@@ -141,7 +496,33 @@
     "climate": "tropical",
     "setting": "wilderness",
     "description": "Steep, overgrown tropical hills.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 5, "partial_cover": 5, "difficult": 6, "wall": 1.5 }, "pond_chance": 0.2 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 5,
+        "partial_cover": 5,
+        "difficult": 6,
+        "wall": 1.5
+      },
+      "pond_chance": 0.2
+    },
+    "world": {
+      "family": "hills",
+      "weights": {
+        "tropical": 18
+      },
+      "speed": -33,
+      "forage": "Hard",
+      "event_group": "hills",
+      "color": "#4fa04a",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 132,
+        "y": 327,
+        "w": 15,
+        "h": 13
+      }
+    }
   },
   {
     "key": "jungle_mountains",
@@ -150,7 +531,33 @@
     "climate": "tropical",
     "setting": "wilderness",
     "description": "Tropical peaks: cliffs wrapped in vines and forest.",
-    "battle_map": { "layout": "outdoor", "features": { "wall": 3.5, "heavy_cover": 3, "partial_cover": 3, "difficult": 7 }, "pond_chance": 0.1 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "wall": 3.5,
+        "heavy_cover": 3,
+        "partial_cover": 3,
+        "difficult": 7
+      },
+      "pond_chance": 0.1
+    },
+    "world": {
+      "family": "mountains",
+      "weights": {
+        "tropical": 16
+      },
+      "speed": -33,
+      "forage": "Extreme",
+      "event_group": "hills",
+      "color": "#5d7f4c",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 172,
+        "y": 311,
+        "w": 15,
+        "h": 17
+      }
+    }
   },
   {
     "key": "jungle_swamp",
@@ -159,6 +566,174 @@
     "climate": "tropical",
     "setting": "wilderness",
     "description": "Steaming mangrove and tropical marsh.",
-    "battle_map": { "layout": "outdoor", "features": { "heavy_cover": 4, "partial_cover": 5, "difficult": 8 }, "water_patches": 5, "pond_chance": 0.6 }
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 4,
+        "partial_cover": 5,
+        "difficult": 8
+      },
+      "water_patches": 5,
+      "pond_chance": 0.6
+    },
+    "world": {
+      "family": "swamp",
+      "weights": {
+        "tropical": 18
+      },
+      "speed": -33,
+      "forage": "Hard",
+      "event_group": "swamp",
+      "color": "#3d6e52",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 67,
+        "y": 80,
+        "w": 11,
+        "h": 9
+      }
+    }
+  },
+  {
+    "key": "dry_plains",
+    "name": "Dry plains",
+    "code": null,
+    "climate": "dry",
+    "setting": "wilderness",
+    "description": "Sun-baked steppe: hard ground, dry grass and dust.",
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 0.3,
+        "partial_cover": 1.5,
+        "difficult": 1.5
+      },
+      "pond_chance": 0.05
+    },
+    "world": {
+      "family": "plains",
+      "weights": {
+        "dry": 18
+      },
+      "speed": 0,
+      "forage": "Hard",
+      "event_group": "arid",
+      "color": "#d9c46a",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 153,
+        "y": 276,
+        "w": 15,
+        "h": 13
+      },
+      "monsters_as": "desert"
+    }
+  },
+  {
+    "key": "scrub",
+    "name": "Scrub",
+    "code": null,
+    "climate": "dry",
+    "setting": "wilderness",
+    "description": "Thorny brush and stunted trees on dry ground.",
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 2,
+        "partial_cover": 4,
+        "difficult": 2
+      },
+      "pond_chance": 0.05
+    },
+    "world": {
+      "family": "forest",
+      "weights": {
+        "dry": 18
+      },
+      "speed": -17,
+      "forage": "Hard",
+      "event_group": "arid",
+      "color": "#a9a457",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 55,
+        "y": 260,
+        "w": 15,
+        "h": 13
+      },
+      "monsters_as": "desert"
+    }
+  },
+  {
+    "key": "dry_hills",
+    "name": "Dry hills",
+    "code": null,
+    "climate": "dry",
+    "setting": "wilderness",
+    "description": "Bare, eroded hills: gullies, loose stones and red earth.",
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "heavy_cover": 1,
+        "partial_cover": 2.5,
+        "difficult": 4,
+        "wall": 1.5
+      },
+      "pond_chance": 0.05
+    },
+    "world": {
+      "family": "hills",
+      "weights": {
+        "dry": 16
+      },
+      "speed": -17,
+      "forage": "Hard",
+      "event_group": "hills",
+      "color": "#b9945a",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 132,
+        "y": 309,
+        "w": 15,
+        "h": 15
+      },
+      "monsters_as": "desert"
+    }
+  },
+  {
+    "key": "dry_mountains",
+    "name": "Dry mountains",
+    "code": null,
+    "climate": "dry",
+    "setting": "wilderness",
+    "description": "Sun-scorched peaks: bare rock, cliffs and scree.",
+    "battle_map": {
+      "layout": "outdoor",
+      "features": {
+        "wall": 4,
+        "heavy_cover": 1,
+        "partial_cover": 2,
+        "difficult": 6
+      },
+      "pond_chance": 0.02
+    },
+    "world": {
+      "family": "mountains",
+      "weights": {
+        "dry": 12
+      },
+      "speed": -33,
+      "forage": "Extreme",
+      "event_group": "hills",
+      "color": "#c8a26a",
+      "sprite": {
+        "sheet": "pixel32_world_hex/f32-xt.png",
+        "x": 172,
+        "y": 331,
+        "w": 15,
+        "h": 17
+      },
+      "monsters_as": "desert"
+    }
   }
 ]

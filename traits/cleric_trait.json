@@ -142,5 +142,53 @@
             "one_time_bonus": [{"max_weapon_damage": "1d8"}]
         },
         "class": "cleric"
+    },
+    {
+        "key": "pilgrim",
+        "name": "pilgrim",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["survival_roll", "religion_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+    {
+        "key": "exorcist",
+        "name": "exorcist",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 1,
+                        "roll_type": ["arcana_roll", "intimidation_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
+    },
+    {
+        "key": "confessor",
+        "name": "confessor",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["insight_roll"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "cleric"
     }
 ]

@@ -6,6 +6,7 @@ import type { ResolvedPotion } from '../rules/potions'
 import type { ResolvedSpell } from '../rules/spells'
 import type { Monster } from '../rules/monsters'
 import type { TerrainType } from '../rules/terrains'
+import type { FoodItem } from '../rules/food'
 import type { TraitDefinition } from '../rules/traits'
 import type { ResolvedWeapon, WeaponType } from '../rules/weapons'
 
@@ -39,6 +40,8 @@ export type ItemCatalog = {
   monsterIndex: ReadonlyMap<string, Monster>
   terrains: readonly TerrainType[]
   terrainIndex: ReadonlyMap<string, TerrainType>
+  food: readonly FoodItem[]
+  foodIndex: ReadonlyMap<string, FoodItem>
 }
 
 let current: ItemCatalog | null = null

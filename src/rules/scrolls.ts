@@ -40,6 +40,36 @@ export const scrollSpells = (): ResolvedSpell[] =>
     .filter(hasScroll)
     .sort((a, b) => a.name.localeCompare(b.name))
 
+/** A scroll's spell level: its lowest level on a spellbook caster's list. */
+export function scrollLevel(spell: ResolvedSpell): number {
+  const lists = spellbookLists()
+  const levels = Object.entries(spell.levels)
+    .filter(([list]) => lists.has(list))
+    .map(([, lvl]) => lvl)
+  return levels.length ? Math.min(...levels) : 1
+}
+
+/**
+ * Sellable spells (user, 2026-11-15): at a new game, 20 % of the scroll spells of each level (rounded up, at
+ * least 1) are marked sellable; only their scrolls appear in shops. A spell master teaches any spell.
+ */
+export const SELLABLE_SPELL_SHARE = 0.2
+
+export function pickSellableSpells(rng: () => number): string[] {
+  const byLevel = new Map<number, string[]>()
+  for (const s of scrollSpells()) {
+    const lvl = scrollLevel(s)
+    byLevel.set(lvl, [...(byLevel.get(lvl) ?? []), s.key])
+  }
+  const out: string[] = []
+  for (const keys of byLevel.values()) {
+    const n = Math.max(1, Math.ceil(keys.length * SELLABLE_SPELL_SHARE))
+    const pool = [...keys]
+    for (let k = 0; k < n && pool.length; k++) out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0])
+  }
+  return out
+}
+
 /** The scroll's display name. */
 export const scrollName = (spell: ResolvedSpell) => `Scroll of ${spell.name}`
 

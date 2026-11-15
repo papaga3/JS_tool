@@ -104,5 +104,165 @@
             "one_time_bonus": []
         },
         "class": "generic"
+    },
+    {
+        "key": "immovable",
+        "name": "Immovable",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["strength_save"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "clear_headed",
+        "name": "Clear headed",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["intelligence_save"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "iron_will",
+        "name": "Iron will",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["wisdom_save"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "self_assured",
+        "name": "Self-assured",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["charisma_save"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "brawny",
+        "name": "Brawny",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["strength_check"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "nimble",
+        "name": "Nimble",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["dexterity_check"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "hardy",
+        "name": "Hardy",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["constitution_check"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "quick_study",
+        "name": "Quick study",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["intelligence_check"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "sensible",
+        "name": "Sensible",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["wisdom_check"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
+    },
+    {
+        "key": "charming",
+        "name": "Charming",
+        "bonus": {
+            "per_level_bonus": [
+                {
+                    "roll_bonus": {
+                        "bonus_value": 2,
+                        "roll_type": ["charisma_check"]
+                    }
+                }
+            ],
+            "one_time_bonus": []
+        },
+        "class": "generic"
     }
 ]

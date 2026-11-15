@@ -66,6 +66,9 @@ describe('monster sheet (info window)', () => {
     const e = spawnMonster(m, [], () => 0.5, 'w1')
     expect(monsterInfo({ ...e, hp: 1 }).lines).toContainEqual({ label: 'HP', value: '1/2' })
     expect(monsterInfo(e).lines.some((l) => l.label === 'Treasure')).toBe(true)
+    // On the battle map's Inspect: how it moves and how big it is.
+    expect(monsterInfo(e).lines).toContainEqual({ label: 'Movement', value: e.movementText })
+    expect(monsterInfo({ ...e, size: 'large' }).lines).toContainEqual({ label: 'Size', value: 'large (2×2)' })
   })
 
   it('shortens a long description', () => {

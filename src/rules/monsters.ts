@@ -3,6 +3,7 @@ import { rollDice, rollDie, defaultRng, type DiceRoll, type Rng } from './dice'
 import { enchantedDamage, weaponAttackBonus, type ResolvedWeapon } from './weapons'
 import { getItemCatalog } from '../data/catalogRegistry'
 import { parseMovement, type CreatureSize, type Movement } from './battleMap'
+import { isTokenPath, tokenUrl } from './tokens'
 
 /**
  * Scarlet Heroes monsters (user rules, 2026-11-14; see CLAUDE.md "Monsters"). A monster has:
@@ -248,15 +249,11 @@ export const monsterSize = (hitDice: string, override?: 'small' | 'large'): Crea
 /** The token shown for a monster or foe with none of its own: a plain silhouette (DCSS tiles, CC0; a "temp" pack). */
 export const DEFAULT_MONSTER_TOKEN = 'dcss_tiles/misc/unseen_monster.png'
 
-/** A token path is relative to public/assets/: folders of [a-z0-9_-], ending in .png. */
-export const isTokenPath = (v: unknown): v is string =>
-  typeof v === 'string' && /^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.png$/i.test(v)
+export { isTokenPath }
 
 /** The token's URL. `base` is the app's base URL (Vite's BASE_URL, "/" by default). */
-export function monsterTokenUrl(token: string | null | undefined, base: string = import.meta.env.BASE_URL): string {
-  const path = isTokenPath(token) ? token : DEFAULT_MONSTER_TOKEN
-  return `${base.endsWith('/') ? base : `${base}/`}assets/${path}`
-}
+export const monsterTokenUrl = (token: string | null | undefined, base: string = import.meta.env.BASE_URL): string =>
+  tokenUrl(token, DEFAULT_MONSTER_TOKEN, base)
 
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v)
 

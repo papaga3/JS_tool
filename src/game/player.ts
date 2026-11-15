@@ -16,7 +16,7 @@ export type EffectDefinition = {
 }
 
 /** Where an active effect came from. Rule-driven sources are added/removed by the rules. */
-export type EffectSource = 'encumbrance' | 'manual' | 'potion' | 'spell'
+export type EffectSource = 'encumbrance' | 'manual' | 'potion' | 'spell' | 'wilderness'
 
 /** Optional details of one applied effect instance. */
 export type EffectInstanceOptions = {
@@ -29,6 +29,8 @@ export type EffectInstanceOptions = {
   duration?: EffectDuration
   /** Level of the spell's caster, for effects that scale with it (bless +2 from level 7). */
   casterLevel?: number
+  /** World-map day (the global clock) at which the status ends on its own (wilderness events). */
+  untilDay?: number
 }
 
 /**
@@ -128,3 +130,13 @@ export function syncEncumbrance(player: Player, carriedLb: number, capacityLb: n
   if (!over && owned) return clearStatusEffect(player, ENCUMBERED, 'encumbrance')
   return player
 }
+
+/** Removes statuses whose `untilDay` has been reached on the world-map clock. Same object if none ended. */
+export function expireStatusEffects(player: Player, day: number): Player {
+  const kept = player.statusEffects.filter((e) => e.untilDay === undefined || e.untilDay > day)
+  return kept.length === player.statusEffects.length ? player : { ...player, statusEffects: kept }
+}
+
+/** True when an active status forbids foraging, hunting and fishing (snow blind). */
+export const foragingBlocked = (player: Player): boolean =>
+  player.statusEffects.some((e) => findEffect(e.key)?.effect?.no_foraging === true)

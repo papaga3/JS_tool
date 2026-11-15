@@ -14,8 +14,44 @@ export type MapLayout = (typeof MAP_LAYOUTS)[number]
 export const MAP_FEATURES = ['wall', 'heavy_cover', 'partial_cover', 'difficult'] as const
 export type MapFeature = (typeof MAP_FEATURES)[number]
 
-export const CLIMATES = ['any', 'temperate', 'cold', 'tropical'] as const
+export const CLIMATES = ['any', 'temperate', 'cold', 'tropical', 'dry'] as const
 export type Climate = (typeof CLIMATES)[number]
+
+/** The world map's climate zones (DESIGN_NOTES "Climate zones"). */
+export const ZONES = ['tropical', 'temperate', 'cold', 'dry'] as const
+export type Zone = (typeof ZONES)[number]
+
+/** Terrain families: spreading across a zone border turns a terrain into that zone's family member. */
+export const FAMILIES = ['plains', 'forest', 'hills', 'mountains', 'swamp', 'desert', 'water'] as const
+export type Family = (typeof FAMILIES)[number]
+
+/** Wilderness event table groups (terrain events). */
+export const EVENT_GROUPS = ['arid', 'forest', 'plains', 'hills', 'water', 'swamp'] as const
+export type EventGroup = (typeof EVENT_GROUPS)[number]
+
+/** Names of the difficulty scale usable for foraging (Simple → Extreme; DESIGN_NOTES "Forage difficulty"). */
+export const FORAGE_DIFFICULTIES = ['Simple', 'Average', 'Hard', 'Extreme'] as const
+export type ForageDifficulty = (typeof FORAGE_DIFFICULTIES)[number]
+
+/** A rectangle on an image in public/assets/ (a world-map sprite). */
+export type Sprite = { sheet: string; x: number; y: number; w: number; h: number }
+
+/** How a terrain behaves on the world map (wilderness and water terrains only). */
+export type WorldTerrain = {
+  family: Family
+  /** Chance weight in each zone's climate table (a zone missing here never rolls it). */
+  weights: Partial<Record<Zone, number>>
+  /** Travel speed modifier, percent (negative slows). */
+  speed: number
+  /** Forage (or, on water, fishing) difficulty. */
+  forage: ForageDifficulty
+  eventGroup: EventGroup
+  /** Hex fill colour (#rrggbb). */
+  color: string
+  sprite: Sprite | null
+  /** Monsters of this terrain key live here too (new terrains without Wizardawn spawn data). */
+  monstersAs: string | null
+}
 
 export const SETTINGS = ['urban', 'underground', 'wilderness', 'water'] as const
 export type Setting = (typeof SETTINGS)[number]
@@ -43,6 +79,8 @@ export type TerrainType = {
   setting: Setting
   description: string
   battleMap: BattleMapRecipe
+  /** Null for terrains that never appear on the world map (city, dungeon). */
+  world: WorldTerrain | null
 }
 
 /** A terrain entry as authored in terrain/*.json (see terrain/README.md). */
@@ -59,6 +97,53 @@ export type TerrainEntry = {
     pond_chance?: number
     water_patches?: number
     water_heavy?: boolean
+  }
+  world?: {
+    family: string
+    weights?: Record<string, number>
+    speed?: number
+    forage: string
+    event_group: string
+    color: string
+    sprite?: { sheet: string; x: number; y: number; w: number; h: number } | null
+    monsters_as?: string | null
+  }
+}
+
+function resolveWorld(e: TerrainEntry, fail: (msg: string) => never): WorldTerrain | null {
+  const w = e.world
+  if (w === undefined) return null
+  if (!w || typeof w !== 'object') fail('"world" must be an object')
+  if (!isOneOf(FAMILIES, w.family)) fail(`"world.family" must be one of ${FAMILIES.join(', ')}`)
+  if (!isOneOf(FORAGE_DIFFICULTIES, w.forage)) fail(`"world.forage" must be one of ${FORAGE_DIFFICULTIES.join(', ')}`)
+  if (!isOneOf(EVENT_GROUPS, w.event_group)) fail(`"world.event_group" must be one of ${EVENT_GROUPS.join(', ')}`)
+  if (typeof w.color !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(w.color)) fail('"world.color" must be "#rrggbb"')
+  const weights: Partial<Record<Zone, number>> = {}
+  for (const [k, v] of Object.entries(w.weights ?? {})) {
+    if (!isOneOf(ZONES, k)) fail(`unknown zone "${k}" in "world.weights" (${ZONES.join(', ')})`)
+    if (!isNumber(v) || v < 0) fail(`"world.weights.${k}" must be a number ≥ 0`)
+    weights[k as Zone] = v
+  }
+  const speed = w.speed ?? 0
+  if (!isNumber(speed)) fail('"world.speed" must be a number')
+  let sprite: Sprite | null = null
+  if (w.sprite) {
+    const { sheet, x, y, w: sw, h } = w.sprite
+    if (typeof sheet !== 'string' || ![x, y, sw, h].every((n) => isNumber(n) && n >= 0))
+      fail('"world.sprite" needs sheet, x, y, w, h')
+    sprite = { sheet, x, y, w: sw, h }
+  }
+  const monstersAs = w.monsters_as ?? null
+  if (monstersAs !== null && typeof monstersAs !== 'string') fail('"world.monsters_as" must be a terrain key')
+  return {
+    family: w.family as Family,
+    weights,
+    speed,
+    forage: w.forage as ForageDifficulty,
+    eventGroup: w.event_group as EventGroup,
+    color: w.color,
+    sprite,
+    monstersAs,
   }
 }
 
@@ -98,9 +183,16 @@ export function resolveTerrain(e: TerrainEntry): TerrainType {
     setting: e.setting as Setting,
     description: e.description.trim(),
     battleMap: { layout: b.layout as MapLayout, features, pondChance, waterPatches, waterHeavy: b.water_heavy ?? false },
+    world: resolveWorld(e, fail),
   }
 }
 
 /** Every terrain type (after startup loading). */
 export const allTerrains = (): readonly TerrainType[] => getItemCatalog().terrains
 export const findTerrain = (key: string): TerrainType | undefined => getItemCatalog().terrainIndex.get(key)
+
+/** Terrains that can appear on the world map. */
+export const worldTerrains = (): readonly TerrainType[] => allTerrains().filter((t) => t.world !== null)
+
+/** The terrain key whose monsters live in this terrain (itself, or `monsters_as`). */
+export const monsterTerrainKey = (t: TerrainType): string => t.world?.monstersAs ?? t.key

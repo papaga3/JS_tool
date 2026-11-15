@@ -1,0 +1,301 @@
+[
+  {
+    "key": "ruin_city",
+    "type": "ruin",
+    "name": "Ruined city",
+    "weight": 1
+  },
+  {
+    "key": "ruin_fortress",
+    "type": "ruin",
+    "name": "Ruined fortress",
+    "weight": 1
+  },
+  {
+    "key": "ruin_hideout",
+    "type": "ruin",
+    "name": "Ruined hideout",
+    "weight": 1
+  },
+  {
+    "key": "ruin_temple",
+    "type": "ruin",
+    "name": "Ruined temple",
+    "weight": 1
+  },
+  {
+    "key": "ruin_tomb",
+    "type": "ruin",
+    "name": "Ruined tomb",
+    "weight": 1
+  },
+  {
+    "key": "ruin_mine",
+    "type": "ruin",
+    "name": "Ruined mine",
+    "weight": 1
+  },
+  {
+    "key": "ruin_manor",
+    "type": "ruin",
+    "name": "Ruined manor",
+    "weight": 1
+  },
+  {
+    "key": "ruin_monastery",
+    "type": "ruin",
+    "name": "Ruined monastery",
+    "weight": 1
+  },
+  {
+    "key": "ruin_watchtower",
+    "type": "ruin",
+    "name": "Ruined watchtower",
+    "weight": 1
+  },
+  {
+    "key": "ruin_village",
+    "type": "ruin",
+    "name": "Ruined village",
+    "weight": 1
+  },
+  {
+    "key": "ruin_observatory",
+    "type": "ruin",
+    "name": "Ruined observatory",
+    "weight": 1
+  },
+  {
+    "key": "ruin_arena",
+    "type": "ruin",
+    "name": "Ruined arena",
+    "weight": 1
+  },
+  {
+    "key": "hot_spring",
+    "type": "natural",
+    "name": "Hot spring",
+    "weight": 1,
+    "hazard_save": "constitution_save"
+  },
+  {
+    "key": "waterfall",
+    "type": "natural",
+    "name": "Waterfall",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "ancient_tree",
+    "type": "natural",
+    "name": "Ancient tree",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "cave",
+    "type": "natural",
+    "name": "Cave",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "sinkhole",
+    "type": "natural",
+    "name": "Sinkhole",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "giant_s_bones",
+    "type": "natural",
+    "name": "Giant's bones",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "crystal_outcrop",
+    "type": "natural",
+    "name": "Crystal outcrop",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "tar_pit",
+    "type": "natural",
+    "name": "Tar pit",
+    "weight": 1,
+    "hazard_save": "strength_save"
+  },
+  {
+    "key": "geyser",
+    "type": "natural",
+    "name": "Geyser",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "giant_mushroom_grove",
+    "type": "natural",
+    "name": "Giant mushroom grove",
+    "weight": 1,
+    "hazard_save": "constitution_save"
+  },
+  {
+    "key": "lake_island",
+    "type": "natural",
+    "name": "Lake island",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "lone_peak",
+    "type": "natural",
+    "name": "Lone peak",
+    "weight": 1,
+    "hazard_save": "dexterity_save"
+  },
+  {
+    "key": "natural_mineral_deposit",
+    "type": "natural",
+    "name": "Natural mineral deposit",
+    "weight": 1,
+    "hazard_save": "dexterity_save",
+    "gems": true
+  },
+  {
+    "key": "structure_bridge",
+    "type": "structure",
+    "name": "Bridge",
+    "weight": 1,
+    "explore": false
+  },
+  {
+    "key": "structure_shrine",
+    "type": "structure",
+    "name": "Shrine",
+    "weight": 1,
+    "explore": false
+  },
+  {
+    "key": "structure_watchtower",
+    "type": "structure",
+    "name": "Watchtower",
+    "weight": 1,
+    "explore": true
+  },
+  {
+    "key": "structure_waystation",
+    "type": "structure",
+    "name": "Waystation",
+    "weight": 1,
+    "explore": false
+  },
+  {
+    "key": "structure_standing_stones",
+    "type": "structure",
+    "name": "Standing stones",
+    "weight": 1,
+    "explore": false
+  },
+  {
+    "key": "structure_lighthouse",
+    "type": "structure",
+    "name": "Lighthouse",
+    "weight": 1,
+    "explore": true
+  },
+  {
+    "key": "structure_mill",
+    "type": "structure",
+    "name": "Mill",
+    "weight": 1,
+    "explore": true
+  },
+  {
+    "key": "structure_fort",
+    "type": "structure",
+    "name": "Fort",
+    "weight": 1,
+    "explore": true
+  },
+  {
+    "key": "structure_estate",
+    "type": "structure",
+    "name": "Estate",
+    "weight": 1,
+    "explore": true
+  },
+  {
+    "key": "structure_monument",
+    "type": "structure",
+    "name": "Monument",
+    "weight": 1,
+    "explore": true
+  },
+  {
+    "key": "structure_cemetery",
+    "type": "structure",
+    "name": "Cemetery",
+    "weight": 1,
+    "explore": true
+  },
+  {
+    "key": "structure_plantation",
+    "type": "structure",
+    "name": "Plantation",
+    "weight": 1,
+    "explore": false
+  },
+  {
+    "key": "structure_active_mine",
+    "type": "structure",
+    "name": "Active mine",
+    "weight": 1,
+    "explore": true
+  },
+  {
+    "key": "road_inn",
+    "type": "structure",
+    "name": "Road inn",
+    "weight": 1,
+    "special": "road_inn"
+  },
+  {
+    "key": "trade_post",
+    "type": "structure",
+    "name": "Trade post",
+    "weight": 1,
+    "special": "trade_post"
+  },
+  {
+    "key": "hamlet",
+    "type": "settlement",
+    "name": "Hamlet",
+    "weight": 45
+  },
+  {
+    "key": "village",
+    "type": "settlement",
+    "name": "Village",
+    "weight": 35
+  },
+  {
+    "key": "town",
+    "type": "settlement",
+    "name": "Town",
+    "weight": 15
+  },
+  {
+    "key": "metropolis",
+    "type": "settlement",
+    "name": "Metropolis",
+    "weight": 5
+  },
+  {
+    "key": "dungeon_entrance",
+    "type": "dungeon",
+    "name": "Dungeon entrance",
+    "weight": 1
+  }
+]

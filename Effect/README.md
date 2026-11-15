@@ -28,6 +28,10 @@ Status line whatever the source.
 | `temp_hit_dice` | Temporary hit dice; damage comes off them first (the DM tracks them). Shown next to HP. | heroism |
 | `by_class_level` | `[{ "class", "max_level", "attack"?, "temp_hit_dice"? }]`: overrides for a class at or below a level. The first match wins. | heroism (Fighter levels 1–3 / 4–5 / 6–7) |
 | `by_caster_level` | `[{ "min_level", <stat fields> }]`: overrides from a caster level. The highest row reached wins. The caster level is stored on the status when a spell is cast (it defaults to the hero's level). | blessed, baned (±2 from caster level 7) |
+| `checks` | Added to every **check and save** (2d8 rolls that aren't attacks). | sick (−2) |
+| `ranged_attack` | Added to ranged (missile) attack rolls. | snow blind (−4) |
+| `travel_speed` | Added to world-map travel speed %. | sick (−50) |
+| `no_foraging` | `true`: no foraging, hunting or fishing while active. | snow blind |
 | `save` | `{ "dc", "who", "roll"? }`. `who: "drinker"`: the hero rolls automatically (**2d8** + ability mod + trait/specialist bonuses ≥ DC, `roll` = a save key from `src/rules/rolls.json` such as `"constitution_save"`); **a success resists the effect**. `who: "target"`: the affected creature saves; the DM rolls. | control potions (target, DC 13), poison (CON, DC 13), delusion (WIS, DC 13). 2d8 DCs: Simple 9, Average 11, Hard 13, Extreme 15, Heroic 17 (`DIFFICULTIES` in `src/rules/rolls.ts`) |
 
 **Stacking:** effect instances stack, but **the same stat doesn't**: the highest bonus counts (two potions
@@ -35,7 +39,8 @@ of giant strength still give +5), and only the worst penalty counts (blinded twi
 a penalty to the same stat combine (blessed and blinded: +1 − 4 = −3). Different stats combine.
 
 **Durations:** a status stores `duration: {amount, unit}` (potions: turns; spells: rounds, minutes, turns,
-hours, days or years). It isn't counted down yet (there's no game clock).
+hours, days or years). Only statuses with `untilDay` (wilderness events: sick, snow blind) end on their own,
+when the world-map clock reaches that day; the others aren't counted down yet.
 
 `encumbered` is rule-driven: it's applied automatically while carrying more than capacity, and can't be
 removed by hand.

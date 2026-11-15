@@ -4,6 +4,7 @@ import { findChallenge } from './challenges'
 import { rollDie } from './dice'
 import type { Rng } from './dice'
 import { clampThreat, rollThreatOptions, type ThreatOptions } from './threat'
+import { TREASURE_CATEGORIES } from './monsters'
 import { decayCityHeat, newCity, rollHeatCheck, sameCityName, setCityHeat, type City, type CityInput } from './city'
 
 /** The three Scarlet Heroes adventure types (user, 2026-11-13). */
@@ -80,6 +81,15 @@ export function createAdventure(
 export const xpAfterAdventure = (xp: number): number => xp + ADVENTURE_XP_REWARD
 
 /**
+ * The treasure for a successfully completed urban adventure (user, 2026-11-15): G(hero level), within
+ * G1–G10. Only the code for now: the G tables come with the treasure system.
+ */
+export function urbanTreasureReward(heroLevel: number): string {
+  const level = Math.min(TREASURE_CATEGORIES.G.max, Math.max(1, Math.floor(heroLevel) || 1))
+  return `G${level}`
+}
+
+/**
  * Everything about adventuring that is saved: the running adventure, every city the hero has been to
  * (persistent, for the future world map) and where the hero is.
  */
@@ -104,6 +114,30 @@ export const EMPTY_ADVENTURE_STATE: AdventureState = {
   mustLeave: false,
   lastLog: null,
   defyDeathCount: 0,
+}
+
+/**
+ * The state of a new game: the start town (Kau unless renamed; a metropolis on the world map) is the one known
+ * city and the hero is in it (user, 2026-11-15). Base heat 0.
+ */
+export function startingAdventureState(town: { id: string; name: string }): AdventureState {
+  const city = newCity({ name: town.name.trim() || 'Kau', heat: 0 }, town.id)
+  return { ...EMPTY_ADVENTURE_STATE, cities: [city], currentCityId: city.id }
+}
+
+/**
+ * Adds a city found on the world map (a village, town or metropolis; its mood sets the base heat). A city with
+ * this id already known is kept.
+ */
+export function registerCity(state: AdventureState, city: { id: string; name: string; baseHeat: number }): AdventureState {
+  if (state.cities.some((c) => c.id === city.id)) return state
+  return { ...state, cities: [...state.cities, newCity({ name: city.name, heat: city.baseHeat }, city.id)] }
+}
+
+/** The hero is now in this known city (respawning in the start town after a sinking). */
+export function moveToCity(state: AdventureState, cityId: string): AdventureState {
+  if (!state.cities.some((c) => c.id === cityId) || state.currentCityId === cityId) return state
+  return { ...state, currentCityId: cityId, mustLeave: false }
 }
 
 export const findCity = (state: AdventureState, id: string | null | undefined): City | null =>
@@ -174,6 +208,8 @@ export type EndOptions = {
   completed: boolean
   /** After a completed wilderness adventure: where the journey ended (default: stay). */
   destination?: Destination
+  /** Treasure the hero gained (a code such as "G3"; `urbanTreasureReward`), shown in the end log. */
+  treasure?: string | null
 }
 
 /**
@@ -189,6 +225,7 @@ export function finishAdventure(state: AdventureState, options: EndOptions, rng?
   const adventure = state.current
   if (!adventure) return state
   const logs: string[] = []
+  if (options.completed && options.treasure) logs.push(`Treasure gained: ${options.treasure}.`)
   let { mustLeave, currentCityId } = state
   const here = adventure.type === 'urban' ? findCity(state, adventure.cityId) : null
 

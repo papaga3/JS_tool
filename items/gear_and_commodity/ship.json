@@ -1,0 +1,122 @@
+[
+    {
+        "key": "canoe",
+        "name": "canoe",
+        "type": "ship",
+        "cost": 5000,
+        "miles_per_day": 30,
+        "sea_going": false,
+        "cargo_tons": 0.5,
+        "hardness": 4,
+        "hull_hp": 4,
+        "crew": 1
+    },
+    {
+        "key": "caravel",
+        "name": "caravel",
+        "type": "ship",
+        "cost": 1000000,
+        "miles_per_day": 42,
+        "sea_going": true,
+        "cargo_tons": 75,
+        "hardness": 8,
+        "hull_hp": 75,
+        "crew": 10
+    },
+    {
+        "key": "carrack",
+        "name": "carrack",
+        "type": "ship",
+        "cost": 2000000,
+        "miles_per_day": 48,
+        "sea_going": true,
+        "cargo_tons": 135,
+        "hardness": 10,
+        "hull_hp": 120,
+        "crew": 20
+    },
+    {
+        "key": "galley_small",
+        "name": "small galley",
+        "type": "ship",
+        "cost": 1500000,
+        "miles_per_day": 36,
+        "sea_going": true,
+        "cargo_tons": 210,
+        "hardness": 8,
+        "hull_hp": 75,
+        "crew": 90
+    },
+    {
+        "key": "galley_large",
+        "name": "large galley",
+        "type": "ship",
+        "cost": 3000000,
+        "miles_per_day": 42,
+        "sea_going": true,
+        "cargo_tons": 375,
+        "hardness": 10,
+        "hull_hp": 120,
+        "crew": 160
+    },
+    {
+        "key": "longship",
+        "name": "longship",
+        "type": "ship",
+        "cost": 2500000,
+        "miles_per_day": 42,
+        "sea_going": true,
+        "cargo_tons": 10,
+        "hardness": 9,
+        "hull_hp": 110,
+        "crew": 70
+    },
+    {
+        "key": "raft",
+        "name": "raft / barge",
+        "type": "ship",
+        "cost": 10000,
+        "miles_per_day": 18,
+        "sea_going": false,
+        "cargo_tons": 1,
+        "hardness": 6,
+        "hull_hp": 12,
+        "crew": 2
+    },
+    {
+        "key": "riverboat",
+        "name": "riverboat",
+        "type": "ship",
+        "cost": 350000,
+        "miles_per_day": 30,
+        "sea_going": false,
+        "cargo_tons": 50,
+        "hardness": 8,
+        "hull_hp": 30,
+        "crew": 10
+    },
+    {
+        "key": "rowboat",
+        "name": "rowboat",
+        "type": "ship",
+        "cost": 6000,
+        "miles_per_day": 24,
+        "sea_going": false,
+        "cargo_tons": 1,
+        "hardness": 6,
+        "hull_hp": 8,
+        "crew": 1
+    },
+    {
+        "key": "sailboat",
+        "name": "sailboat",
+        "type": "ship",
+        "cost": 200000,
+        "miles_per_day": 36,
+        "sea_going": true,
+        "cargo_tons": 5,
+        "hardness": 7,
+        "hull_hp": 20,
+        "crew": 1
+    }
+]

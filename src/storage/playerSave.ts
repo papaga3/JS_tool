@@ -11,14 +11,14 @@ export const PLAYER_SLOT = 'player'
 export const PLAYER_SAVE_VERSION = 2
 
 /** Sources stored in saves; rule-driven ones are re-derived instead. */
-const SAVED_SOURCES: readonly EffectSource[] = ['manual', 'potion', 'spell']
+const SAVED_SOURCES: readonly EffectSource[] = ['manual', 'potion', 'spell', 'wilderness']
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
 function readEffect(v: unknown): ActiveStatusEffect | null {
   if (!isObject(v)) return null
-  const { id, key, source, origin, turns, casterLevel } = v
+  const { id, key, source, origin, turns, casterLevel, untilDay } = v
   if (typeof id !== 'string' || typeof key !== 'string') return null
   if (!SAVED_SOURCES.includes(source as EffectSource)) return null
   const def = findEffect(key)
@@ -32,6 +32,7 @@ function readEffect(v: unknown): ActiveStatusEffect | null {
     ...(typeof origin === 'string' ? { origin } : {}),
     ...readDuration(v.duration, turns),
     ...(typeof casterLevel === 'number' ? { casterLevel } : {}),
+    ...(typeof untilDay === 'number' ? { untilDay } : {}),
   }
 }
 

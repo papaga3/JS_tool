@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { ItemInfo } from '../../rules/itemInfo'
-import { ItemInfoContext, type BindItemInfo } from './ItemInfoContext'
+import { ItemInfoContext, PinItemInfoContext, type BindItemInfo, type PinItemInfo } from './ItemInfoContext'
 import './ItemInfo.css'
 
 type Shown = { info: ItemInfo; x: number; y: number; pinned: boolean }
@@ -79,6 +79,12 @@ export default function ItemInfoProvider({ children }: { children: ReactNode }) 
     [],
   )
 
+  const pin = useCallback<PinItemInfo>((info, x, y) => {
+    window.clearTimeout(timerRef.current)
+    pinnedRef.current = true
+    setShown({ info, x, y, pinned: true })
+  }, [])
+
   // Show/position the popover (re-showing puts it on top of any open modal dialog).
   useLayoutEffect(() => {
     const el = popupRef.current
@@ -128,7 +134,7 @@ export default function ItemInfoProvider({ children }: { children: ReactNode }) 
 
   return (
     <ItemInfoContext.Provider value={bind}>
-      {children}
+      <PinItemInfoContext.Provider value={pin}>{children}</PinItemInfoContext.Provider>
       <div
         ref={popupRef}
         popover="manual"

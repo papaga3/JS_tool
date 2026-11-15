@@ -1,4 +1,7 @@
 {
     "max_level": 10,
-    "learn_spell_cost": 10000
+    "learn_spell_cost": 10000,
+    "world_map_width": 350,
+    "world_map_height": 350,
+    "scroll_cost_per_level": 10000
 }

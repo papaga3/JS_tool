@@ -27,6 +27,12 @@ export type StatMechanics = {
   melee_damage?: number
   /** Temporary hit dice (damage comes off them first; the DM tracks them). */
   temp_hit_dice?: number
+  /** Added to every check and save (2d8 rolls that aren't attacks). */
+  checks?: number
+  /** Added to ranged (missile) attack rolls. */
+  ranged_attack?: number
+  /** Added to world-map travel speed % (sick: −50). */
+  travel_speed?: number
 }
 
 /** Class- and level-dependent override, e.g. heroism for low-level Fighters. First match wins. */
@@ -57,6 +63,8 @@ export type EffectMechanics = StatMechanics & {
   by_class_level?: ClassLevelBonus[]
   by_caster_level?: CasterLevelBonus[]
   save?: SaveMechanic
+  /** No foraging, hunting or fishing while active (snow blind). */
+  no_foraging?: boolean
 }
 
 /** How long a lasting effect lasts. Units follow BF: a round is 10 seconds, a turn 10 minutes. */
@@ -68,13 +76,31 @@ export type EffectDuration = { amount: number; unit: TimeUnit }
 export const formatDuration = (d: EffectDuration) => `${d.amount} ${d.unit}${d.amount === 1 ? '' : 's'}`
 
 /** The stats effects can raise. */
-export const EFFECT_STATS = ['bonusAc', 'attack', 'meleeAttack', 'meleeDamage', 'tempHitDice'] as const
+export const EFFECT_STATS = [
+  'bonusAc',
+  'attack',
+  'meleeAttack',
+  'meleeDamage',
+  'tempHitDice',
+  'checks',
+  'rangedAttack',
+  'travelSpeed',
+] as const
 export type EffectStat = (typeof EFFECT_STATS)[number]
 export type EffectStatValues = Record<EffectStat, number>
 
 export type HeroForEffects = { className: string; level: number }
 
-const ZERO: EffectStatValues = { bonusAc: 0, attack: 0, meleeAttack: 0, meleeDamage: 0, tempHitDice: 0 }
+const ZERO: EffectStatValues = {
+  bonusAc: 0,
+  attack: 0,
+  meleeAttack: 0,
+  meleeDamage: 0,
+  tempHitDice: 0,
+  checks: 0,
+  rangedAttack: 0,
+  travelSpeed: 0,
+}
 
 const statValues = (m: StatMechanics): Partial<EffectStatValues> => ({
   ...(m.bonus_AC !== undefined ? { bonusAc: m.bonus_AC } : {}),
@@ -82,6 +108,9 @@ const statValues = (m: StatMechanics): Partial<EffectStatValues> => ({
   ...(m.melee_attack !== undefined ? { meleeAttack: m.melee_attack } : {}),
   ...(m.melee_damage !== undefined ? { meleeDamage: m.melee_damage } : {}),
   ...(m.temp_hit_dice !== undefined ? { tempHitDice: m.temp_hit_dice } : {}),
+  ...(m.checks !== undefined ? { checks: m.checks } : {}),
+  ...(m.ranged_attack !== undefined ? { rangedAttack: m.ranged_attack } : {}),
+  ...(m.travel_speed !== undefined ? { travelSpeed: m.travel_speed } : {}),
 })
 
 /**

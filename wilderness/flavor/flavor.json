@@ -1,0 +1,1288 @@
+[
+  {
+    "key": "details_builder_a_forgotten_empire",
+    "set": "details",
+    "column": "builder",
+    "text": "A forgotten empire"
+  },
+  {
+    "key": "details_builder_giants",
+    "set": "details",
+    "column": "builder",
+    "text": "Giants"
+  },
+  {
+    "key": "details_builder_hill_clans",
+    "set": "details",
+    "column": "builder",
+    "text": "Hill clans"
+  },
+  {
+    "key": "details_builder_a_dragon_cult",
+    "set": "details",
+    "column": "builder",
+    "text": "A dragon cult"
+  },
+  {
+    "key": "details_builder_sea_raiders",
+    "set": "details",
+    "column": "builder",
+    "text": "Sea raiders"
+  },
+  {
+    "key": "details_builder_gnomes",
+    "set": "details",
+    "column": "builder",
+    "text": "Gnomes"
+  },
+  {
+    "key": "details_builder_an_orc_warlord",
+    "set": "details",
+    "column": "builder",
+    "text": "An orc warlord"
+  },
+  {
+    "key": "details_builder_wandering_monks",
+    "set": "details",
+    "column": "builder",
+    "text": "Wandering monks"
+  },
+  {
+    "key": "details_builder_a_merchant_guild",
+    "set": "details",
+    "column": "builder",
+    "text": "A merchant guild"
+  },
+  {
+    "key": "details_builder_a_necromancer_s_servants",
+    "set": "details",
+    "column": "builder",
+    "text": "A necromancer's servants"
+  },
+  {
+    "key": "details_builder_a_fey_court",
+    "set": "details",
+    "column": "builder",
+    "text": "A fey court"
+  },
+  {
+    "key": "details_builder_unknown_hands",
+    "set": "details",
+    "column": "builder",
+    "text": "Unknown hands"
+  },
+  {
+    "key": "details_reason_watch_over_a_mountain_pass",
+    "set": "details",
+    "column": "reason",
+    "text": "Watch over a mountain pass",
+    "tags": [
+      "ruin_fortress",
+      "ruin_watchtower",
+      "structure_watchtower",
+      "structure_fort"
+    ]
+  },
+  {
+    "key": "details_reason_a_hero_s_tomb",
+    "set": "details",
+    "column": "reason",
+    "text": "A hero's tomb",
+    "tags": [
+      "ruin_tomb",
+      "structure_cemetery",
+      "structure_monument"
+    ]
+  },
+  {
+    "key": "details_reason_mine_and_smelter",
+    "set": "details",
+    "column": "reason",
+    "text": "Mine and smelter",
+    "tags": [
+      "ruin_mine",
+      "structure_active_mine"
+    ]
+  },
+  {
+    "key": "details_reason_reading_the_stars",
+    "set": "details",
+    "column": "reason",
+    "text": "Reading the stars",
+    "tags": [
+      "ruin_observatory",
+      "structure_lighthouse",
+      "ruin_monastery"
+    ]
+  },
+  {
+    "key": "details_reason_collecting_tolls",
+    "set": "details",
+    "column": "reason",
+    "text": "Collecting tolls",
+    "tags": [
+      "structure_bridge",
+      "ruin_fortress",
+      "structure_fort",
+      "ruin_watchtower"
+    ]
+  },
+  {
+    "key": "details_reason_a_monastery",
+    "set": "details",
+    "column": "reason",
+    "text": "A monastery",
+    "tags": [
+      "ruin_monastery",
+      "ruin_temple",
+      "structure_shrine"
+    ]
+  },
+  {
+    "key": "details_reason_games_and_bloodsport",
+    "set": "details",
+    "column": "reason",
+    "text": "Games and bloodsport",
+    "tags": [
+      "ruin_arena"
+    ]
+  },
+  {
+    "key": "details_reason_a_granary",
+    "set": "details",
+    "column": "reason",
+    "text": "A granary",
+    "tags": [
+      "structure_mill",
+      "structure_plantation",
+      "ruin_village"
+    ]
+  },
+  {
+    "key": "details_reason_a_wizard_s_laboratory",
+    "set": "details",
+    "column": "reason",
+    "text": "A wizard's laboratory",
+    "tags": [
+      "ruin_manor",
+      "ruin_hideout",
+      "ruin_observatory"
+    ]
+  },
+  {
+    "key": "details_reason_a_shrine_to_a_river_spirit",
+    "set": "details",
+    "column": "reason",
+    "text": "A shrine to a river spirit",
+    "tags": [
+      "structure_shrine",
+      "ruin_temple",
+      "structure_standing_stones"
+    ]
+  },
+  {
+    "key": "details_reason_a_border_garrison",
+    "set": "details",
+    "column": "reason",
+    "text": "A border garrison",
+    "tags": [
+      "ruin_fortress",
+      "structure_fort",
+      "ruin_watchtower",
+      "structure_watchtower"
+    ]
+  },
+  {
+    "key": "details_reason_a_royal_hunting_lodge",
+    "set": "details",
+    "column": "reason",
+    "text": "A royal hunting lodge",
+    "tags": [
+      "ruin_manor",
+      "structure_estate"
+    ]
+  },
+  {
+    "key": "details_reason_a_thieves_refuge",
+    "set": "details",
+    "column": "reason",
+    "text": "A thieves' refuge",
+    "tags": [
+      "ruin_hideout"
+    ]
+  },
+  {
+    "key": "details_reason_a_market_for_the_region",
+    "set": "details",
+    "column": "reason",
+    "text": "A market for the region",
+    "tags": [
+      "ruin_city",
+      "ruin_village",
+      "structure_waystation"
+    ]
+  },
+  {
+    "key": "details_reason_shelter_for_travellers",
+    "set": "details",
+    "column": "reason",
+    "text": "Shelter for travellers",
+    "tags": [
+      "structure_waystation",
+      "structure_bridge",
+      "road_inn",
+      "trade_post"
+    ]
+  },
+  {
+    "key": "details_reason_a_noble_family_s_seat",
+    "set": "details",
+    "column": "reason",
+    "text": "A noble family's seat",
+    "tags": [
+      "structure_estate",
+      "ruin_manor",
+      "ruin_city"
+    ]
+  },
+  {
+    "key": "details_reason_guiding_ships_home",
+    "set": "details",
+    "column": "reason",
+    "text": "Guiding ships home",
+    "tags": [
+      "structure_lighthouse"
+    ]
+  },
+  {
+    "key": "details_reason_marking_an_old_battle",
+    "set": "details",
+    "column": "reason",
+    "text": "Marking an old battle",
+    "tags": [
+      "structure_monument",
+      "structure_standing_stones",
+      "structure_cemetery"
+    ]
+  },
+  {
+    "key": "details_past_event_drowned_by_a_great_flood",
+    "set": "details",
+    "column": "past_event",
+    "text": "Drowned by a great flood"
+  },
+  {
+    "key": "details_past_event_cursed_by_a_dying_sorcerer",
+    "set": "details",
+    "column": "past_event",
+    "text": "Cursed by a dying sorcerer"
+  },
+  {
+    "key": "details_past_event_besieged_and_starved",
+    "set": "details",
+    "column": "past_event",
+    "text": "Besieged and starved"
+  },
+  {
+    "key": "details_past_event_abandoned_when_the_ore_ran_out",
+    "set": "details",
+    "column": "past_event",
+    "text": "Abandoned when the ore ran out"
+  },
+  {
+    "key": "details_past_event_struck_by_a_falling_star",
+    "set": "details",
+    "column": "past_event",
+    "text": "Struck by a falling star"
+  },
+  {
+    "key": "details_past_event_swallowed_by_a_sinkhole",
+    "set": "details",
+    "column": "past_event",
+    "text": "Swallowed by a sinkhole"
+  },
+  {
+    "key": "details_past_event_betrayed_from_within",
+    "set": "details",
+    "column": "past_event",
+    "text": "Betrayed from within"
+  },
+  {
+    "key": "details_past_event_emptied_by_famine",
+    "set": "details",
+    "column": "past_event",
+    "text": "Emptied by famine"
+  },
+  {
+    "key": "details_past_event_burned_by_a_dragon",
+    "set": "details",
+    "column": "past_event",
+    "text": "Burned by a dragon"
+  },
+  {
+    "key": "details_past_event_a_summoning_gone_wrong",
+    "set": "details",
+    "column": "past_event",
+    "text": "A summoning gone wrong"
+  },
+  {
+    "key": "details_past_event_the_trade_road_moved_away",
+    "set": "details",
+    "column": "past_event",
+    "text": "The trade road moved away"
+  },
+  {
+    "key": "details_past_event_a_sudden_killing_frost",
+    "set": "details",
+    "column": "past_event",
+    "text": "A sudden killing frost"
+  },
+  {
+    "key": "details_current_state_half_sunk_in_a_marsh",
+    "set": "details",
+    "column": "current_state",
+    "text": "Half sunk in a marsh"
+  },
+  {
+    "key": "details_current_state_choked_by_thornvines",
+    "set": "details",
+    "column": "current_state",
+    "text": "Choked by thornvines"
+  },
+  {
+    "key": "details_current_state_collapsed_into_rubble",
+    "set": "details",
+    "column": "current_state",
+    "text": "Collapsed into rubble"
+  },
+  {
+    "key": "details_current_state_a_beast_s_lair",
+    "set": "details",
+    "column": "current_state",
+    "text": "A beast's lair"
+  },
+  {
+    "key": "details_current_state_home_to_squatters",
+    "set": "details",
+    "column": "current_state",
+    "text": "Home to squatters"
+  },
+  {
+    "key": "details_current_state_echoing_and_haunted",
+    "set": "details",
+    "column": "current_state",
+    "text": "Echoing and haunted"
+  },
+  {
+    "key": "details_current_state_picked_clean_by_looters",
+    "set": "details",
+    "column": "current_state",
+    "text": "Picked clean by looters"
+  },
+  {
+    "key": "details_current_state_strangely_intact",
+    "set": "details",
+    "column": "current_state",
+    "text": "Strangely intact"
+  },
+  {
+    "key": "details_current_state_lower_levels_flooded",
+    "set": "details",
+    "column": "current_state",
+    "text": "Lower levels flooded"
+  },
+  {
+    "key": "details_current_state_buried_in_drifting_sand",
+    "set": "details",
+    "column": "current_state",
+    "text": "Buried in drifting sand"
+  },
+  {
+    "key": "details_current_state_rimed_with_frost_all_year",
+    "set": "details",
+    "column": "current_state",
+    "text": "Rimed with frost all year"
+  },
+  {
+    "key": "details_current_state_slowly_sinking_into_the_earth",
+    "set": "details",
+    "column": "current_state",
+    "text": "Slowly sinking into the earth"
+  },
+  {
+    "key": "details_walls_black_basalt_blocks",
+    "set": "details",
+    "column": "walls",
+    "text": "Black basalt blocks"
+  },
+  {
+    "key": "details_walls_wattle_and_daub",
+    "set": "details",
+    "column": "walls",
+    "text": "Wattle and daub"
+  },
+  {
+    "key": "details_walls_bone_studded_mortar",
+    "set": "details",
+    "column": "walls",
+    "text": "Bone-studded mortar"
+  },
+  {
+    "key": "details_walls_weathered_sandstone",
+    "set": "details",
+    "column": "walls",
+    "text": "Weathered sandstone"
+  },
+  {
+    "key": "details_walls_green_glazed_tiles",
+    "set": "details",
+    "column": "walls",
+    "text": "Green-glazed tiles"
+  },
+  {
+    "key": "details_walls_packed_turf",
+    "set": "details",
+    "column": "walls",
+    "text": "Packed turf"
+  },
+  {
+    "key": "details_walls_timber_with_iron_bands",
+    "set": "details",
+    "column": "walls",
+    "text": "Timber with iron bands"
+  },
+  {
+    "key": "details_walls_rubble_and_lime",
+    "set": "details",
+    "column": "walls",
+    "text": "Rubble and lime"
+  },
+  {
+    "key": "details_walls_a_carved_cliff_face",
+    "set": "details",
+    "column": "walls",
+    "text": "A carved cliff face"
+  },
+  {
+    "key": "details_walls_crystal_veined_granite",
+    "set": "details",
+    "column": "walls",
+    "text": "Crystal-veined granite"
+  },
+  {
+    "key": "details_towers_squat_and_broad",
+    "set": "details",
+    "column": "towers",
+    "text": "Squat and broad"
+  },
+  {
+    "key": "details_towers_leaning_badly",
+    "set": "details",
+    "column": "towers",
+    "text": "Leaning badly"
+  },
+  {
+    "key": "details_towers_a_hollow_spire",
+    "set": "details",
+    "column": "towers",
+    "text": "A hollow spire"
+  },
+  {
+    "key": "details_towers_a_stepped_ziggurat",
+    "set": "details",
+    "column": "towers",
+    "text": "A stepped ziggurat"
+  },
+  {
+    "key": "details_towers_onion_domed",
+    "set": "details",
+    "column": "towers",
+    "text": "Onion-domed"
+  },
+  {
+    "key": "details_towers_split_by_lightning",
+    "set": "details",
+    "column": "towers",
+    "text": "Split by lightning"
+  },
+  {
+    "key": "details_towers_ringed_with_battlements",
+    "set": "details",
+    "column": "towers",
+    "text": "Ringed with battlements"
+  },
+  {
+    "key": "details_towers_spiral_ridged",
+    "set": "details",
+    "column": "towers",
+    "text": "Spiral-ridged"
+  },
+  {
+    "key": "details_towers_twin_towers_joined_by_a_bridge",
+    "set": "details",
+    "column": "towers",
+    "text": "Twin towers joined by a bridge"
+  },
+  {
+    "key": "details_towers_only_a_stump_remains",
+    "set": "details",
+    "column": "towers",
+    "text": "Only a stump remains"
+  },
+  {
+    "key": "details_adornments_faded_heraldic_shields",
+    "set": "details",
+    "column": "adornments",
+    "text": "Faded heraldic shields"
+  },
+  {
+    "key": "details_adornments_carved_animal_heads",
+    "set": "details",
+    "column": "adornments",
+    "text": "Carved animal heads"
+  },
+  {
+    "key": "details_adornments_a_mosaic_of_the_night_sky",
+    "set": "details",
+    "column": "adornments",
+    "text": "A mosaic of the night sky"
+  },
+  {
+    "key": "details_adornments_rows_of_tiny_alcoves",
+    "set": "details",
+    "column": "adornments",
+    "text": "Rows of tiny alcoves"
+  },
+  {
+    "key": "details_adornments_scorched_sigils",
+    "set": "details",
+    "column": "adornments",
+    "text": "Scorched sigils"
+  },
+  {
+    "key": "details_adornments_painted_hunting_scenes",
+    "set": "details",
+    "column": "adornments",
+    "text": "Painted hunting scenes"
+  },
+  {
+    "key": "details_adornments_columns_carved_like_ivy",
+    "set": "details",
+    "column": "adornments",
+    "text": "Columns carved like ivy"
+  },
+  {
+    "key": "details_adornments_chains_set_into_the_stone",
+    "set": "details",
+    "column": "adornments",
+    "text": "Chains set into the stone"
+  },
+  {
+    "key": "details_adornments_inscriptions_chiselled_away",
+    "set": "details",
+    "column": "adornments",
+    "text": "Inscriptions chiselled away"
+  },
+  {
+    "key": "details_adornments_copper_inlays_gone_green",
+    "set": "details",
+    "column": "adornments",
+    "text": "Copper inlays gone green"
+  },
+  {
+    "key": "details_other_a_collapsed_well",
+    "set": "details",
+    "column": "other",
+    "text": "A collapsed well"
+  },
+  {
+    "key": "details_other_an_underground_cistern",
+    "set": "details",
+    "column": "other",
+    "text": "An underground cistern"
+  },
+  {
+    "key": "details_other_an_overgrown_courtyard_garden",
+    "set": "details",
+    "column": "other",
+    "text": "An overgrown courtyard garden"
+  },
+  {
+    "key": "details_other_stairs_that_lead_nowhere",
+    "set": "details",
+    "column": "other",
+    "text": "Stairs that lead nowhere"
+  },
+  {
+    "key": "details_other_a_bell_with_no_clapper",
+    "set": "details",
+    "column": "other",
+    "text": "A bell with no clapper"
+  },
+  {
+    "key": "details_other_a_sealed_iron_door",
+    "set": "details",
+    "column": "other",
+    "text": "A sealed iron door"
+  },
+  {
+    "key": "details_other_a_dry_moat",
+    "set": "details",
+    "column": "other",
+    "text": "A dry moat"
+  },
+  {
+    "key": "details_other_kennels_and_stables",
+    "set": "details",
+    "column": "other",
+    "text": "Kennels and stables"
+  },
+  {
+    "key": "details_other_a_hidden_escape_tunnel",
+    "set": "details",
+    "column": "other",
+    "text": "A hidden escape tunnel"
+  },
+  {
+    "key": "details_other_a_rooftop_gone_wild",
+    "set": "details",
+    "column": "other",
+    "text": "A rooftop gone wild"
+  },
+  {
+    "key": "content_ruin_corpses_of_the_last_inhabitants_long_sin",
+    "set": "content",
+    "column": "ruin",
+    "text": "Corpses of the last inhabitants, long since dried to leather."
+  },
+  {
+    "key": "content_ruin_a_fox_bolts_from_a_nest_of_rags_and_dry_",
+    "set": "content",
+    "column": "ruin",
+    "text": "A fox bolts from a nest of rags and dry leaves."
+  },
+  {
+    "key": "content_ruin_dust_lies_undisturbed_on_every_surface_n",
+    "set": "content",
+    "column": "ruin",
+    "text": "Dust lies undisturbed on every surface; no one has been here in years."
+  },
+  {
+    "key": "content_ruin_broken_pots_bent_nails_and_a_cracked_mir",
+    "set": "content",
+    "column": "ruin",
+    "text": "Broken pots, bent nails and a cracked mirror: nothing worth carrying."
+  },
+  {
+    "key": "content_ruin_old_campfire_ashes_and_a_snapped_spear_s",
+    "set": "content",
+    "column": "ruin",
+    "text": "Old campfire ashes and a snapped spear: someone sheltered here, then left in a hurry."
+  },
+  {
+    "key": "content_ruin_bones_of_a_pack_mule_picked_clean_still_",
+    "set": "content",
+    "column": "ruin",
+    "text": "Bones of a pack mule, picked clean, still in a rotted harness."
+  },
+  {
+    "key": "content_ruin_scratched_tally_marks_cover_one_wall_hun",
+    "set": "content",
+    "column": "ruin",
+    "text": "Scratched tally marks cover one wall, hundreds of them.",
+    "tags": [
+      "ruin_hideout",
+      "ruin_fortress",
+      "ruin_watchtower"
+    ]
+  },
+  {
+    "key": "content_ruin_a_cold_hearth_holds_the_remains_of_burne",
+    "set": "content",
+    "column": "ruin",
+    "text": "A cold hearth holds the remains of burned books.",
+    "tags": [
+      "ruin_manor",
+      "ruin_monastery",
+      "ruin_observatory",
+      "ruin_temple"
+    ]
+  },
+  {
+    "key": "content_ruin_rainwater_pools_in_a_cracked_basin_frogs",
+    "set": "content",
+    "column": "ruin",
+    "text": "Rainwater pools in a cracked basin; frogs scatter at your step."
+  },
+  {
+    "key": "content_ruin_rats_droppings_and_gnawed_leather_everyw",
+    "set": "content",
+    "column": "ruin",
+    "text": "Rats' droppings and gnawed leather everywhere."
+  },
+  {
+    "key": "content_ruin_a_rusted_cooking_pot_a_three_legged_stoo",
+    "set": "content",
+    "column": "ruin",
+    "text": "A rusted cooking pot, a three-legged stool and a moth-eaten blanket.",
+    "tags": [
+      "ruin_village",
+      "ruin_hideout",
+      "ruin_manor",
+      "ruin_city"
+    ]
+  },
+  {
+    "key": "content_ruin_bats_stir_in_the_rafters_then_settle_aga",
+    "set": "content",
+    "column": "ruin",
+    "text": "Bats stir in the rafters, then settle again."
+  },
+  {
+    "key": "content_ruin_empty_burial_niches_their_lids_pried_off",
+    "set": "content",
+    "column": "ruin",
+    "text": "Empty burial niches, their lids pried off long ago.",
+    "tags": [
+      "ruin_tomb",
+      "ruin_temple",
+      "ruin_monastery"
+    ]
+  },
+  {
+    "key": "content_ruin_rotten_timbers_prop_a_shaft_that_drops_i",
+    "set": "content",
+    "column": "ruin",
+    "text": "Rotten timbers prop a shaft that drops into darkness.",
+    "tags": [
+      "ruin_mine"
+    ]
+  },
+  {
+    "key": "content_ruin_sand_fills_the_old_fighting_pit_a_rusted",
+    "set": "content",
+    "column": "ruin",
+    "text": "Sand fills the old fighting pit; a rusted helmet pokes out.",
+    "tags": [
+      "ruin_arena"
+    ]
+  },
+  {
+    "key": "content_ruin_a_smashed_brass_instrument_lies_under_th",
+    "set": "content",
+    "column": "ruin",
+    "text": "A smashed brass instrument lies under the open dome.",
+    "tags": [
+      "ruin_observatory"
+    ]
+  },
+  {
+    "key": "content_active_a_guard_dozes_on_a_stool_a_half_eaten_lo",
+    "set": "content",
+    "column": "active",
+    "text": "A guard dozes on a stool, a half-eaten loaf in his lap.",
+    "tags": [
+      "structure_fort",
+      "structure_watchtower",
+      "structure_estate"
+    ]
+  },
+  {
+    "key": "content_active_fresh_straw_on_the_floor_and_a_fire_crac",
+    "set": "content",
+    "column": "active",
+    "text": "Fresh straw on the floor and a fire crackling in the hearth."
+  },
+  {
+    "key": "content_active_workers_haul_baskets_past_you_without_a_",
+    "set": "content",
+    "column": "active",
+    "text": "Workers haul baskets past you without a second glance.",
+    "tags": [
+      "structure_active_mine",
+      "structure_mill",
+      "structure_estate",
+      "structure_plantation"
+    ]
+  },
+  {
+    "key": "content_active_a_steward_checks_a_ledger_and_frowns_at_",
+    "set": "content",
+    "column": "active",
+    "text": "A steward checks a ledger and frowns at the numbers.",
+    "tags": [
+      "structure_estate",
+      "structure_mill",
+      "structure_fort"
+    ]
+  },
+  {
+    "key": "content_active_laundry_hangs_between_two_windows_somewh",
+    "set": "content",
+    "column": "active",
+    "text": "Laundry hangs between two windows; somewhere a baby cries.",
+    "tags": [
+      "structure_estate",
+      "structure_fort",
+      "structure_mill"
+    ]
+  },
+  {
+    "key": "content_active_the_smell_of_bread_and_wood_smoke_drifts",
+    "set": "content",
+    "column": "active",
+    "text": "The smell of bread and wood smoke drifts from the kitchens.",
+    "tags": [
+      "structure_estate",
+      "structure_fort",
+      "structure_mill"
+    ]
+  },
+  {
+    "key": "content_active_a_dog_barks_once_then_wags_its_tail_at_y",
+    "set": "content",
+    "column": "active",
+    "text": "A dog barks once, then wags its tail at you."
+  },
+  {
+    "key": "content_active_fresh_flowers_lie_on_a_well_tended_grave",
+    "set": "content",
+    "column": "active",
+    "text": "Fresh flowers lie on a well-tended grave.",
+    "tags": [
+      "structure_cemetery",
+      "structure_monument"
+    ]
+  },
+  {
+    "key": "content_active_picks_ring_on_stone_deep_below_a_lantern",
+    "set": "content",
+    "column": "active",
+    "text": "Picks ring on stone deep below; a lantern bobs up the shaft.",
+    "tags": [
+      "structure_active_mine"
+    ]
+  },
+  {
+    "key": "content_active_the_mill_wheel_turns_steadily_flour_dust",
+    "set": "content",
+    "column": "active",
+    "text": "The mill wheel turns steadily; flour dusts every surface.",
+    "tags": [
+      "structure_mill"
+    ]
+  },
+  {
+    "key": "content_active_a_keeper_polishes_the_great_lamp_s_brass",
+    "set": "content",
+    "column": "active",
+    "text": "A keeper polishes the great lamp's brass mirror.",
+    "tags": [
+      "structure_lighthouse"
+    ]
+  },
+  {
+    "key": "content_active_recent_repairs_new_timbers_fresh_mortar_",
+    "set": "content",
+    "column": "active",
+    "text": "Recent repairs: new timbers, fresh mortar, a door still smelling of pine."
+  },
+  {
+    "key": "content_active_a_caretaker_sweeps_leaves_from_the_steps",
+    "set": "content",
+    "column": "active",
+    "text": "A caretaker sweeps leaves from the steps of the memorial.",
+    "tags": [
+      "structure_monument",
+      "structure_cemetery"
+    ]
+  },
+  {
+    "key": "content_active_sentries_on_the_wall_walk_call_out_the_h",
+    "set": "content",
+    "column": "active",
+    "text": "Sentries on the wall walk call out the hour.",
+    "tags": [
+      "structure_fort",
+      "structure_watchtower"
+    ]
+  },
+  {
+    "key": "content_natural_steam_curls_over_still_water_nothing_els",
+    "set": "content",
+    "column": "natural",
+    "text": "Steam curls over still water; nothing else stirs.",
+    "tags": [
+      "hot_spring",
+      "geyser"
+    ]
+  },
+  {
+    "key": "content_natural_animal_tracks_crowd_the_muddy_edge",
+    "set": "content",
+    "column": "natural",
+    "text": "Animal tracks crowd the muddy edge."
+  },
+  {
+    "key": "content_natural_a_heron_watches_you_then_flaps_away",
+    "set": "content",
+    "column": "natural",
+    "text": "A heron watches you, then flaps away.",
+    "tags": [
+      "waterfall",
+      "lake_island",
+      "hot_spring"
+    ]
+  },
+  {
+    "key": "content_natural_old_offerings_beads_and_bones_hang_from_",
+    "set": "content",
+    "column": "natural",
+    "text": "Old offerings, beads and bones, hang from a branch.",
+    "tags": [
+      "ancient_tree",
+      "lone_peak"
+    ]
+  },
+  {
+    "key": "content_natural_bats_stream_out_at_dusk_the_floor_is_thi",
+    "set": "content",
+    "column": "natural",
+    "text": "Bats stream out at dusk; the floor is thick with droppings.",
+    "tags": [
+      "cave",
+      "sinkhole"
+    ]
+  },
+  {
+    "key": "content_natural_bleached_ribs_arch_overhead_like_a_ruine",
+    "set": "content",
+    "column": "natural",
+    "text": "Bleached ribs arch overhead like a ruined hall.",
+    "tags": [
+      "giant_s_bones"
+    ]
+  },
+  {
+    "key": "content_natural_the_crystals_hum_faintly_when_the_wind_b",
+    "set": "content",
+    "column": "natural",
+    "text": "The crystals hum faintly when the wind blows.",
+    "tags": [
+      "crystal_outcrop",
+      "natural_mineral_deposit"
+    ]
+  },
+  {
+    "key": "content_natural_a_half_sunk_antelope_skull_juts_from_the",
+    "set": "content",
+    "column": "natural",
+    "text": "A half-sunk antelope skull juts from the black tar.",
+    "tags": [
+      "tar_pit"
+    ]
+  },
+  {
+    "key": "content_natural_caps_as_wide_as_tables_glow_pale_in_the_",
+    "set": "content",
+    "column": "natural",
+    "text": "Caps as wide as tables glow pale in the shade.",
+    "tags": [
+      "giant_mushroom_grove"
+    ]
+  },
+  {
+    "key": "content_natural_wind_whistles_over_bare_rock_the_view_go",
+    "set": "content",
+    "column": "natural",
+    "text": "Wind whistles over bare rock; the view goes on for miles.",
+    "tags": [
+      "lone_peak"
+    ]
+  },
+  {
+    "key": "content_natural_veins_of_colour_streak_the_rock_face",
+    "set": "content",
+    "column": "natural",
+    "text": "Veins of colour streak the rock face.",
+    "tags": [
+      "natural_mineral_deposit"
+    ]
+  },
+  {
+    "key": "content_natural_a_lost_traveller_s_pack_empty_and_rotten",
+    "set": "content",
+    "column": "natural",
+    "text": "A lost traveller's pack, empty and rotten."
+  },
+  {
+    "key": "natural_appearance_wreathed_in_mist",
+    "set": "natural",
+    "column": "appearance",
+    "text": "Wreathed in mist"
+  },
+  {
+    "key": "natural_appearance_ringed_by_white_stones",
+    "set": "natural",
+    "column": "appearance",
+    "text": "Ringed by white stones"
+  },
+  {
+    "key": "natural_appearance_bright_with_wildflowers",
+    "set": "natural",
+    "column": "appearance",
+    "text": "Bright with wildflowers"
+  },
+  {
+    "key": "natural_appearance_scarred_by_an_old_fire",
+    "set": "natural",
+    "column": "appearance",
+    "text": "Scarred by an old fire"
+  },
+  {
+    "key": "natural_appearance_strangely_silent",
+    "set": "natural",
+    "column": "appearance",
+    "text": "Strangely silent"
+  },
+  {
+    "key": "natural_appearance_glittering_in_the_sun",
+    "set": "natural",
+    "column": "appearance",
+    "text": "Glittering in the sun"
+  },
+  {
+    "key": "natural_appearance_overhung_by_twisted_trees",
+    "set": "natural",
+    "column": "appearance",
+    "text": "Overhung by twisted trees"
+  },
+  {
+    "key": "natural_appearance_stained_red_with_iron",
+    "set": "natural",
+    "column": "appearance",
+    "text": "Stained red with iron"
+  },
+  {
+    "key": "natural_sound_smell_a_smell_of_sulphur",
+    "set": "natural",
+    "column": "sound_smell",
+    "text": "A smell of sulphur"
+  },
+  {
+    "key": "natural_sound_smell_constant_dripping_water",
+    "set": "natural",
+    "column": "sound_smell",
+    "text": "Constant dripping water"
+  },
+  {
+    "key": "natural_sound_smell_birdsong_everywhere",
+    "set": "natural",
+    "column": "sound_smell",
+    "text": "Birdsong everywhere"
+  },
+  {
+    "key": "natural_sound_smell_a_low_droning_hum",
+    "set": "natural",
+    "column": "sound_smell",
+    "text": "A low droning hum"
+  },
+  {
+    "key": "natural_sound_smell_the_reek_of_rot",
+    "set": "natural",
+    "column": "sound_smell",
+    "text": "The reek of rot"
+  },
+  {
+    "key": "natural_sound_smell_wind_moaning_through_gaps",
+    "set": "natural",
+    "column": "sound_smell",
+    "text": "Wind moaning through gaps"
+  },
+  {
+    "key": "natural_sound_smell_sweet_resin_on_the_air",
+    "set": "natural",
+    "column": "sound_smell",
+    "text": "Sweet resin on the air"
+  },
+  {
+    "key": "natural_sound_smell_the_crack_of_shifting_rock",
+    "set": "natural",
+    "column": "sound_smell",
+    "text": "The crack of shifting rock"
+  },
+  {
+    "key": "natural_traces_old_offerings_left_by_locals",
+    "set": "natural",
+    "column": "traces",
+    "text": "Old offerings left by locals"
+  },
+  {
+    "key": "natural_traces_fresh_claw_marks",
+    "set": "natural",
+    "column": "traces",
+    "text": "Fresh claw marks"
+  },
+  {
+    "key": "natural_traces_a_cold_campfire",
+    "set": "natural",
+    "column": "traces",
+    "text": "A cold campfire"
+  },
+  {
+    "key": "natural_traces_hoofprints_of_many_animals",
+    "set": "natural",
+    "column": "traces",
+    "text": "Hoofprints of many animals"
+  },
+  {
+    "key": "natural_traces_a_broken_cart_wheel",
+    "set": "natural",
+    "column": "traces",
+    "text": "A broken cart wheel"
+  },
+  {
+    "key": "natural_traces_carved_initials_centuries_old",
+    "set": "natural",
+    "column": "traces",
+    "text": "Carved initials, centuries old"
+  },
+  {
+    "key": "natural_traces_scattered_feathers",
+    "set": "natural",
+    "column": "traces",
+    "text": "Scattered feathers"
+  },
+  {
+    "key": "natural_traces_a_snapped_arrow",
+    "set": "natural",
+    "column": "traces",
+    "text": "A snapped arrow"
+  },
+  {
+    "key": "settlement_people_humans",
+    "set": "settlement",
+    "column": "people",
+    "text": "Humans"
+  },
+  {
+    "key": "settlement_people_dwarves",
+    "set": "settlement",
+    "column": "people",
+    "text": "Dwarves"
+  },
+  {
+    "key": "settlement_people_halflings",
+    "set": "settlement",
+    "column": "people",
+    "text": "Halflings"
+  },
+  {
+    "key": "settlement_people_elves",
+    "set": "settlement",
+    "column": "people",
+    "text": "Elves"
+  },
+  {
+    "key": "settlement_people_a_mix_of_peoples",
+    "set": "settlement",
+    "column": "people",
+    "text": "A mix of peoples"
+  },
+  {
+    "key": "settlement_people_humans_and_halflings",
+    "set": "settlement",
+    "column": "people",
+    "text": "Humans and halflings"
+  },
+  {
+    "key": "settlement_livelihood_farming",
+    "set": "settlement",
+    "column": "livelihood",
+    "text": "Farming"
+  },
+  {
+    "key": "settlement_livelihood_fishing",
+    "set": "settlement",
+    "column": "livelihood",
+    "text": "Fishing"
+  },
+  {
+    "key": "settlement_livelihood_mining",
+    "set": "settlement",
+    "column": "livelihood",
+    "text": "Mining"
+  },
+  {
+    "key": "settlement_livelihood_trade",
+    "set": "settlement",
+    "column": "livelihood",
+    "text": "Trade"
+  },
+  {
+    "key": "settlement_livelihood_herding",
+    "set": "settlement",
+    "column": "livelihood",
+    "text": "Herding"
+  },
+  {
+    "key": "settlement_livelihood_logging",
+    "set": "settlement",
+    "column": "livelihood",
+    "text": "Logging"
+  },
+  {
+    "key": "settlement_livelihood_crafts",
+    "set": "settlement",
+    "column": "livelihood",
+    "text": "Crafts"
+  },
+  {
+    "key": "settlement_sight_a_giant_oak",
+    "set": "settlement",
+    "column": "sight",
+    "text": "A giant oak"
+  },
+  {
+    "key": "settlement_sight_a_ruined_tower",
+    "set": "settlement",
+    "column": "sight",
+    "text": "A ruined tower"
+  },
+  {
+    "key": "settlement_sight_a_market_cross",
+    "set": "settlement",
+    "column": "sight",
+    "text": "A market cross"
+  },
+  {
+    "key": "settlement_sight_a_painted_shrine",
+    "set": "settlement",
+    "column": "sight",
+    "text": "A painted shrine"
+  },
+  {
+    "key": "settlement_sight_a_great_stone_bridge",
+    "set": "settlement",
+    "column": "sight",
+    "text": "A great stone bridge"
+  },
+  {
+    "key": "settlement_sight_a_windmill",
+    "set": "settlement",
+    "column": "sight",
+    "text": "A windmill"
+  },
+  {
+    "key": "settlement_sight_a_tall_palisade",
+    "set": "settlement",
+    "column": "sight",
+    "text": "A tall palisade"
+  },
+  {
+    "key": "settlement_sight_a_crowded_harbour",
+    "set": "settlement",
+    "column": "sight",
+    "text": "A crowded harbour"
+  }
+]
