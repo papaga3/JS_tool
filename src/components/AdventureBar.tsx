@@ -16,11 +16,15 @@ import { useWorld } from '../game/WorldContext'
 import { worldHex } from '../rules/world'
 import { resetThresholds } from '../rules/hexChecks'
 import DefyDeathButton from './DefyDeathButton'
+import { useDungeons } from '../game/DungeonContext'
 
 type Props = {
   heroLevel: number
-  /** Called when the player completes the adventure (the sheet adds the XP and records the treasure code, if any). */
-  onComplete: (treasure: string | null) => void
+  /**
+   * Called when the player completes the adventure: the sheet adds the XP and rolls the treasure code, if any.
+   * Returns what the treasure gave (for the end log), or null.
+   */
+  onComplete: (treasure: string | null) => string | null
 }
 
 /**
@@ -43,8 +47,8 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
   const finish = (destination?: Destination) => {
     // A won urban adventure pays a G(hero level) treasure (user, 2026-11-15).
     const treasure = adventure?.type === 'urban' ? urbanTreasureReward(heroLevel) : null
-    onComplete(treasure)
-    endAdventure({ completed: true, destination, treasure })
+    const gained = onComplete(treasure)
+    endAdventure({ completed: true, destination, treasure: gained ?? treasure })
   }
   // A wilderness adventure ends where the hero stands on the world map: in a city (village and up), that
   // city is the destination; anywhere else the hero stays out of town (current city unchanged).
@@ -59,8 +63,13 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
   // Urban adventures end through the Victory Point race (scenes.ts): Complete only once it is won.
   const outcome = adventure?.type === 'urban' ? adventureScenes(adventure).outcome : null
   const urbanUndecided = adventure?.type === 'urban' && outcome === null
+  // An expedition ends in the Dungeon tab (leaving pays XP by rooms explored); abandoning drops it.
+  const dungeons = useDungeons()
+  const expedition = adventure?.type === 'dungeon' && !!adventure.dungeonId
   const abandon = () => {
-    if (window.confirm('Abandon this adventure? You gain no XP for it.')) endAdventure({ completed: false })
+    if (!window.confirm('Abandon this adventure? You gain no XP for it.')) return
+    if (expedition) dungeons.set({ ...dungeons.latest(), expedition: null })
+    endAdventure({ completed: false })
   }
 
   return (
@@ -90,6 +99,15 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
               >
                 End (lost)
               </button>
+            ) : expedition ? (
+              <>
+                <span className="cs-status-none" title="Walk out of the entrance (or leave by magic) in the Dungeon tab">
+                  leave from the Dungeon tab
+                </span>
+                <button type="button" className="cs-adventure-btn" onClick={abandon}>
+                  Abandon
+                </button>
+              </>
             ) : (
               <>
                 <button
@@ -176,6 +194,7 @@ export default function AdventureBar({ heroLevel, onComplete }: Props) {
         heroLevel={heroLevel}
         state={state}
         mapProblem={(t) => {
+          if (t === 'dungeon') return 'Dungeons are entered from the world map: travel to a dungeon and go in.'
           if (t !== 'urban' || !world) return null
           const here = worldHex(world, world.hero)?.f
           if (here?.cityId === city?.id) return null

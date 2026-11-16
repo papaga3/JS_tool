@@ -8,7 +8,7 @@ import {
   type Pos,
 } from '../rules/battleMap'
 import { monsterTokenUrl } from '../rules/monsters'
-import { heroTokenUrl } from '../rules/tokens'
+import { assetUrl, heroTokenUrl } from '../rules/tokens'
 import type { ItemInfo } from '../rules/itemInfo'
 import { usePinItemInfo } from './itemInfo/ItemInfoContext'
 import './BattleMapView.css'
@@ -143,10 +143,12 @@ export default function BattleMapView({
           {map.cells.map((c, i) => {
             const pos = { x: i % map.width, y: Math.floor(i / map.width) }
             const hl = highlights?.get(i)
+            const tile = c.terrain === 'wall' ? map.art?.wall : map.art?.floor
             return (
               <div
                 key={i}
-                className={`bm-cell bm-${c.terrain}${c.water ? ' bm-water' : ''}${hl ? ` bm-hl-${hl}` : ''}`}
+                style={tile ? { backgroundImage: `url(${assetUrl(tile)})`, backgroundSize: 'cover' } : undefined}
+                className={`bm-cell bm-${c.terrain}${c.water ? ' bm-water' : ''}${hl ? ` bm-hl-${hl}` : ''}${tile ? ' bm-tiled' : ''}`}
                 title={`${cellLabel(pos)}: ${TERRAIN_INFO[c.terrain].name}${c.water ? ', water' : ''}${hl === 'dash' ? ' (uses your action)' : ''}`}
                 onPointerDown={(e) => {
                   e.preventDefault()
@@ -159,6 +161,16 @@ export default function BattleMapView({
               />
             )
           })}
+          {map.art?.decor.map((d, n) => (
+            <img
+              key={`decor-${n}`}
+              className="bm-decor"
+              src={assetUrl(d.sprite)}
+              alt=""
+              draggable={false}
+              style={{ left: d.x * px, top: d.y * px, width: px, height: px }}
+            />
+          ))}
           {tokens.map((t) => {
             const side = footprint(t.size) * px
             return (

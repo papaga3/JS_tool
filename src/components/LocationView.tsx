@@ -10,14 +10,15 @@ import PlotPanel from './PlotPanel'
 import ScenePanel from './ScenePanel'
 import { adventureScenes } from '../rules/adventure'
 import { challengeDc } from '../rules/challenges'
+import DungeonView from './DungeonView'
 
-/** The current city or dungeon: its NPCs on the left (and the open one), the (future) local map on the right. */
+/** The current city or dungeon: its NPCs on the left (and the open one); the city's plot or the dungeon on the right. */
 export default function LocationView({ location }: { location: Location | null }) {
   if (!location) {
     return (
       <div className="view-empty">
         <p>You aren't anywhere yet.</p>
-        <p>Start an urban adventure (it names your city) or a dungeon adventure from the character sheet.</p>
+        <p>Start an urban adventure (it names your city), or go into a dungeon from the world map.</p>
       </div>
     )
   }
@@ -53,7 +54,9 @@ function LocationPanels({ location }: { location: Location }) {
         />
       )}
       <div className="map-canvas" aria-label={`${location.kind === 'city' ? 'City' : 'Dungeon'} map`}>
-        {plot ? (
+        {location.kind === 'dungeon' ? (
+          <DungeonView />
+        ) : plot ? (
           <div className="adventure-board">
             <PlotPanel plot={plot} location={location} rLevel={rLevel} rLevelReason={reason} onSelectNpc={setSelectedId} />
             <ScenePanel

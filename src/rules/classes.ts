@@ -1,4 +1,4 @@
-import scarletHeroesClassData from '../../classes/ScarletHeroesClass.json'
+import classData from '../../classes/classes.json'
 import type { Ability } from '../character/character'
 import { isRollStat, STAT_ABILITY } from './rolls'
 import { isTokenPath } from './tokens'
@@ -38,7 +38,7 @@ export type ClassDefinition = {
 export const SPELLS_KNOWN = ['all', 'spellbook', 'none'] as const
 export type SpellsKnown = (typeof SPELLS_KNOWN)[number]
 
-export const CLASSES: readonly ClassDefinition[] = scarletHeroesClassData as ClassDefinition[]
+export const CLASSES: readonly ClassDefinition[] = classData as ClassDefinition[]
 
 for (const c of CLASSES) {
   if (!(SPELLS_KNOWN as readonly string[]).includes(c.spells_known))

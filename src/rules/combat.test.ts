@@ -12,6 +12,8 @@ import {
   heroAttackProblem,
   heroMoveOptions,
   heroMoveTo,
+  quickHeal,
+  quickHealAmount,
   setEnemySize,
   setEnemySpellUsed,
   startCombat,
@@ -336,5 +338,32 @@ describe('on a battle map', () => {
     const boxed = setEnemySize(onMap([enemy('a')], { a: { x: 6, y: 2 } }, map), 'a', 'large')
     expect(boxed.enemies[0].size).toBe('normal')
     expect(boxed.log.at(-1)).toBe("Goblin can't grow: no free 2×2 space around it.")
+  })
+})
+
+describe('after-fight quick heal (user)', () => {
+  const ended = (startHp: number, hp: number, maxHp = 10): CombatState => {
+    const s = startCombat({ ...hero, hp: startHp, maxHp }, [enemy('a')], null, seq(face(1, 8)))
+    return { ...s, hero: { ...s.hero, hp }, outcome: 'won' }
+  }
+
+  it('heals only damage taken in this fight: 7/10 → 6/10 heals back to 7', () => {
+    const s = ended(7, 6)
+    expect(quickHealAmount(s)).toBe(1)
+    expect(quickHeal(s).hero.hp).toBe(7)
+  })
+  it('heals at most 2 HP', () => {
+    expect(quickHeal(ended(10, 4)).hero.hp).toBe(6)
+  })
+  it('works after a lost fight too, once only', () => {
+    const s = quickHeal({ ...ended(5, 1), outcome: 'lost' })
+    expect(s.hero.hp).toBe(3)
+    expect(quickHealAmount(s)).toBe(0)
+    expect(quickHeal(s)).toBe(s)
+  })
+  it('nothing while the fight runs, when no HP was lost, or for an older save', () => {
+    expect(quickHealAmount({ ...ended(7, 5), outcome: null })).toBe(0)
+    expect(quickHealAmount(ended(7, 7))).toBe(0)
+    expect(quickHealAmount({ ...ended(7, 5), startHp: undefined })).toBe(0)
   })
 })

@@ -82,7 +82,7 @@ export default function NpcList({ location, selectedId, onSelect, roles }: Props
       </form>
       {uneTablesOrigin() === 'placeholder' && (
         <p className="npc-placeholder" title="Put your UNE transcription in ref/une/une.json (see src/data/une/README.md)">
-          Using placeholder word tables.
+          Using the app's own word tables (not UNE's).
         </p>
       )}
 

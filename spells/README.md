@@ -1,6 +1,7 @@
 # Spells: `spells/*.json`
 
-Every Basic Fantasy spell (105: 48 on the Cleric list, 69 on the Magic-User list; 12 are on both).
+Every Basic Fantasy spell (105: 48 on the Cleric list, 69 on the Magic-User list; 12 are on both) in
+`spells.json`, plus our own additions in `extra_spells.json` (Misty Step, Magic-User 2, for dungeon movement).
 Same loading rules as `items/` (every `.json` file here is loaded; keys must be unique).
 
 A spell has no mechanics of its own: like a potion, it lists **effect keys** from `Effect/effect.json`.
@@ -11,7 +12,7 @@ result isn't a state (fireball, teleport, create water…) list no effects; thei
 | Field | Required | Meaning |
 |---|---|---|
 | `key`, `name` | yes | Id and display name. |
-| `levels` | yes | Spell list → spell level, e.g. `{"cleric_spell_list": 4, "magic_user_spell_list": 5}`. List keys are the `spell_list` values in `classes/ScarletHeroesClass.json`; an unknown one stops the app with an error. |
+| `levels` | yes | Spell list → spell level, e.g. `{"cleric_spell_list": 4, "magic_user_spell_list": 5}`. List keys are the `spell_list` values in `classes/classes.json`; an unknown one stops the app with an error. |
 | `range` | yes | Text, as in the book (`"touch"`, `"60'"`, `"100'+10'/level"`). |
 | `target` | yes | `"self"`: always the caster (or the caster among allies, like bless). `"any"`: the caster or another creature; the player chooses when casting. `"others"`: other creatures, objects or an area. |
 | `duration` | yes | See below. |

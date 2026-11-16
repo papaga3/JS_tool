@@ -1,0 +1,22 @@
+[
+  {"key": "true_purpose", "text": "Reveals that the place is not what it seemed."},
+  {"key": "warning", "text": "Gives the boss's habits away: the hero gets a free surprise round on the next boss encounter.", "mechanic": {"type": "boss_surprise"}},
+  {"key": "dangerous", "text": "Hurts whoever handles it: roll a hazard.", "mechanic": {"type": "hazard"}},
+  {"key": "supporting", "text": "Holds the roof up. Breaking it brings down 1d6 locations.", "mechanic": {"type": "collapse", "locations": "1d6"}},
+  {"key": "spell_trigger", "text": "Casts a random spell on whoever examines it.", "mechanic": {"type": "random_spell"}},
+  {"key": "venomous", "text": "Coated or breathing with poison: save or die.", "mechanic": {"type": "save_or_die"}},
+  {"key": "pointer", "text": "Shows where something is kept: the treasure in the next room is found without searching.", "mechanic": {"type": "map_clue"}},
+  {"key": "lair", "text": "Something lives inside it: a minion or a beast that fits the place.", "mechanic": {"type": "lair", "roles": ["minion", "beast"]}},
+  {"key": "obstruction", "text": "Bars a way on. Clearing it takes 1d4 noisy turns.", "mechanic": {"type": "blocks_exit", "turns": "1d4", "noisy": true}},
+  {"key": "lovely", "text": "A pleasure to look at, and worth money if it can be carried."},
+  {"key": "maybe_valuable", "text": "Looks worth Td6 × 10 000 cp; even odds it's a fake.", "mechanic": {"type": "valuable", "value_cp": "Td6*10000", "worthless_chance": 50}},
+  {"key": "secret_truth", "text": "Holds a damning secret about someone who matters."},
+  {"key": "snare", "text": "Catches hold of the hero for 1d4 turns.", "mechanic": {"type": "snare", "turns": "1d4"}},
+  {"key": "lever", "text": "Moving it the right way opens a secret door (a check).", "mechanic": {"type": "secret_door", "check": true}},
+  {"key": "repulsive", "text": "Sickening to look at."},
+  {"key": "holy", "text": "Made for worship, or carved with sacred signs."},
+  {"key": "heavy_valuable", "text": "Worth Td6 × 10 000 cp, and heavy to carry.", "mechanic": {"type": "valuable", "value_cp": "Td6*10000", "heavy": true}},
+  {"key": "sought", "text": "A local lord has been looking for this."},
+  {"key": "venerated", "text": "The locals revere it."},
+  {"key": "cruel_relic", "text": "A trophy of, or ruined by, the denizens' cruelty."}
+]

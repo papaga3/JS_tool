@@ -5,8 +5,11 @@ NPCs are generated with the procedures of **UNE: The Universal NPC Emulator** (r
 
 - **`ref/une/une.json`** (gitignored; the user's private transcription from their purchased PDF in `ref/`).
   Loaded at startup if present.
-- **`src/data/une/placeholder.json`** (this folder): original lists written for the app, used when the
-  private file is missing (CI, tests, a public build). The app says when placeholder tables are in use.
+- **`src/data/une/placeholder.json`** (this folder): the app's own **original, full-size** word tables (written
+  2026-11-16 to replace the 20-entry placeholder: 100 modifiers, nouns, verbs and motivation nouns, 8
+  demeanors × 10 words, 25 focuses; not UNE's words, only its procedures). Used when the private file is
+  missing (CI, tests, a public build), so a public build is clean. The NPC list says when they are in use.
+  Motivation noun columns (20 each): people, places, things, ideas, groups.
 
 The dice ranges for power level and conversation mood are mechanics and live in code
 (`src/rules/une.ts`). Only the word lists are data.

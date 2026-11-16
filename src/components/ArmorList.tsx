@@ -43,10 +43,13 @@ export default function ArmorList({
 
   const row = (a: OwnedArmor) => {
     const restriction = a.equipped ? null : restrictionFor(a)
+    const info = armorInfo(toResolved(a), heroClass, a.equipped)
+    // Magic armor found as treasure: its bonus is already in the numbers; show what it is.
+    if (a.magic?.note) info.notes = [...info.notes, { text: a.magic.note, warn: a.magic.bonus <= 0 }]
     return (
       <li
         key={a.id}
-        {...bindItemInfo(armorInfo(toResolved(a), heroClass, a.equipped))}
+        {...bindItemInfo(info)}
         className={restriction ? 'has-item-info cs-armor-restricted' : 'has-item-info'}
       >
         <span className="cs-armor-name">

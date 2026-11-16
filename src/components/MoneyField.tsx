@@ -13,6 +13,8 @@ type Props = {
   /** Total money in copper pieces. */
   moneyCp: number
   onChange: (moneyCp: number) => void
+  /** Infinite wealth (the Endless treasure): shown as ∞; costs are not charged. */
+  endless?: boolean
 }
 
 const emptyAmounts = () => Object.fromEntries(INPUT_CURRENCIES.map((c) => [c.key, '']))
@@ -21,7 +23,7 @@ const emptyAmounts = () => Object.fromEntries(INPUT_CURRENCIES.map((c) => [c.key
  * Shows the purse as gp / sp / cp (each directly editable, normalised on commit),
  * with + / − buttons that ask for a gp/sp/cp combination to add or remove.
  */
-export default function MoneyField({ moneyCp, onChange }: Props) {
+export default function MoneyField({ moneyCp, onChange, endless = false }: Props) {
   const shown = splitCopper(moneyCp)
 
   // Direct edit of one coin box: hold the typed text as a draft, commit on blur/Enter.
@@ -65,6 +67,11 @@ export default function MoneyField({ moneyCp, onChange }: Props) {
         <span className="cs-money-label" id="cs-money-label">
           Money:
         </span>
+        {endless && (
+          <span className="cs-money-endless" title="Infinite wealth (the Endless treasure): nothing costs you money">
+            ∞
+          </span>
+        )}
         <div className="cs-coins" role="group" aria-labelledby="cs-money-label">
           {DISPLAY_CURRENCIES.map((c) => (
             <label key={c.key} className="cs-coin" title={c.name}>

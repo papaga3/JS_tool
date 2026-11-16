@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { coinCount, coinWeightLb } from './money'
+import { coinCount, coinWeightLb, formatMoney, parseMoney, spendMoney } from './money'
 
 describe('coin weight (50 coins = 1 lb)', () => {
   it('counts the displayed gp/sp/cp breakdown', () => {
@@ -15,5 +15,19 @@ describe('coin weight (50 coins = 1 lb)', () => {
     expect(coinWeightLb(9900)).toBe(1) // 99 coins
     expect(coinWeightLb(10000)).toBe(2) // 100 coins
     expect(coinWeightLb(0)).toBe(0)
+  })
+})
+
+describe('parseMoney / spendMoney', () => {
+  it('reads what formatMoney writes', () => {
+    expect(parseMoney(formatMoney(12345))).toBe(12345)
+    expect(parseMoney('3 GP 2 sp')).toBe(320)
+    expect(parseMoney('3 gold')).toBeNull()
+    expect(parseMoney('')).toBeNull()
+  })
+  it('charges the purse, or nothing with infinite wealth', () => {
+    expect(spendMoney({ moneyCp: 100 }, 40)).toBe(60)
+    expect(spendMoney({ moneyCp: 10 }, 40)).toBeNull()
+    expect(spendMoney({ moneyCp: 10, endlessWealth: true }, 1e9)).toBe(10)
   })
 })

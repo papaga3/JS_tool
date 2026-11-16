@@ -82,6 +82,31 @@ export function applyMoneyChange(
   return { ok: true, moneyCp: operation === 'add' ? currentCp + deltaCp : currentCp - deltaCp }
 }
 
+/**
+ * Parses money written as `formatMoney` writes it ("3 gp 2 sp 5 cp", any coin of currency.json, case ignored).
+ * Null if the text holds no amount or anything else.
+ */
+export function parseMoney(text: string): number | null {
+  const parts = text.trim().toLowerCase().split(/\s+/)
+  if (parts.length < 2 || parts.length % 2) return null
+  let cp = 0
+  for (let i = 0; i < parts.length; i += 2) {
+    const coin = CURRENCIES.find((c) => c.key === parts[i + 1])
+    if (!coin || !/^\d+$/.test(parts[i])) return null
+    cp += Number(parts[i]) * coin.value_in_cp
+  }
+  return cp
+}
+
+/**
+ * Endless treasure (user, 2026-11-16): a hero with infinite wealth pays nothing. The purse after paying
+ * `cost` cp, or null if the hero can't afford it.
+ */
+export function spendMoney(hero: { moneyCp: number; endlessWealth?: boolean }, cost: number): number | null {
+  if (hero.endlessWealth) return hero.moneyCp
+  return cost > hero.moneyCp ? null : hero.moneyCp - cost
+}
+
 /** Coin weight (house rule): 50 coins of any kind weigh 1 lb. */
 export const COINS_PER_LB = 50
 

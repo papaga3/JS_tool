@@ -67,10 +67,24 @@ export type HeroActions = {
   openShop: (stock: ShopStock) => void
   /** Adds XP (a completed adventure: +1). */
   addXp: (xp: number) => void
-  /** Notes a treasure code (e.g. "C1") in the sheet's Treasure box (no treasure tables yet). */
-  noteTreasure: (code: string, source: string) => void
+  /**
+   * Rolls a treasure ("C1", "H5 + valuables worth 300 gp", "C4 ×1/10", "Endless"; rules/treasure.ts) and gives
+   * it to the hero. Call it from an event handler (it rolls dice). Returns the log lines (the first sums it up).
+   */
+  gainTreasure: (text: string) => string[]
   /** Adds a potion (found treasure). */
   addPotion: (key: string) => void
+  /** Adds a scroll (found treasure). */
+  addScroll: (key: string) => void
+  /** Heals this many HP (already through the damage table), up to max. Returns a log line. */
+  heal: (points: number) => string
+  /**
+   * Uses one of these spells without its usual effect (dungeon movement, escape): a prepared, uncast slot is
+   * marked cast, or else a scroll of it is used up. Returns a log line, or null if the hero has neither.
+   */
+  spendSpell: (keys: readonly string[]) => string | null
+  /** Which of these spells the hero could spend now (a ready slot or a scroll). */
+  canSpendSpell: (keys: readonly string[]) => boolean
 }
 
 /** An owned ship as the world map sees it. */

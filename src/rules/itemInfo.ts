@@ -10,6 +10,8 @@ import { describeRange, enchantedDamage, weaponAttackBonus, type ResolvedWeapon 
 import { gearTypeRule, type ResolvedGear } from './gear'
 import type { ResolvedPotion } from './potions'
 import { SCROLL_WEIGHT_LB } from './scrolls'
+import { CLERIC_SCROLL_KEY, CLERIC_SCROLL_TEXT, findMagicItem, type MagicItemKind, type OwnedMagicItem } from './magicItems'
+import type { OwnedValuable } from './valuables'
 import { classSpellLevel, describeSpellSave, type ResolvedSpell, type ResolvedSpellForm } from './spells'
 import { SERVICE_TYPE_LABELS, type ServiceDefinition, type ServiceTier } from './services'
 import {
@@ -309,4 +311,41 @@ export function monsterInfo(m: Monster | MonsterInstance): ItemInfo {
   const notes: ItemInfo['notes'] = m.special.map((text) => ({ text }))
   notes.push({ text: shorten(m.description, MONSTER_INFO_DESCRIPTION_MAX) })
   return { title: m.name, subtitle: 'Monster', lines, notes, token: m.token }
+}
+
+const MAGIC_KIND_LABELS: Record<MagicItemKind, string> = {
+  wand: 'Wand',
+  staff: 'Staff',
+  rod: 'Rod',
+  misc: 'Miscellaneous magic item',
+  ring: 'Magic ring',
+  rare: 'Rare magic item',
+  scroll: 'Scroll',
+}
+
+/** A magic item found as treasure: what was rolled for it, then its BFRPG description. */
+export function magicItemInfo(m: OwnedMagicItem): ItemInfo {
+  const def = findMagicItem(m.key)
+  const lines = [{ label: 'Weight', value: `${m.weight} lb` }]
+  if (m.charges !== null) lines.unshift({ label: 'Charges', value: String(m.charges) })
+  const notes: ItemInfo['notes'] = []
+  if (m.note) notes.push({ text: m.note, warn: def?.cursed })
+  const text = m.key === CLERIC_SCROLL_KEY ? CLERIC_SCROLL_TEXT : def?.description
+  if (text) notes.push(...text.split('\n').map((t) => ({ text: t })))
+  notes.push({ text: 'Its effects are not applied by the app: you (the DM) apply them. (BFRPG, CC BY-SA 4.0)' })
+  return { title: m.name, subtitle: MAGIC_KIND_LABELS[m.kind], lines, notes }
+}
+
+/** A valuable found as treasure. */
+export function valuableInfo(v: OwnedValuable, saleCp: number): ItemInfo {
+  return {
+    title: v.name,
+    subtitle: v.grade ? `${v.grade} ${v.type}` : 'Object of value',
+    lines: [
+      { label: 'Worth', value: formatMoney(v.valueCp) },
+      { label: 'Sells for', value: `${formatMoney(saleCp)} (by your Charisma)` },
+      { label: 'Weight', value: `${v.weight} lb` },
+    ],
+    notes: [],
+  }
 }

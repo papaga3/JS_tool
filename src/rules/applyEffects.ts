@@ -139,13 +139,15 @@ export function applyEffects(o: ApplyEffectsOptions): EffectsOutcome {
     if (m?.heal_all_but) {
       const roll = rollDice(m.heal_all_but, rng)
       if (!roll) throw new Error(`effect "${e.key}": can't roll dice "${m.heal_all_but}"`)
+      // Healing is reverse damage (user, 2026-11-16): the HP left unhealed is read through the damage table too.
+      const missing = shDamagePoints(roll.total)
       if (self && hp !== null && o.hero.maxHp !== null) {
-        const to = Math.max(hp, o.hero.maxHp - roll.total)
+        const to = Math.max(hp, o.hero.maxHp - missing)
         out.healing = { roll, healed: to - hp, from: hp, to }
-        out.parts.push(`all but ${describeRoll(roll)} HP → ${hp} → ${to}`)
+        out.parts.push(`all but ${describeRoll(roll)} → ${missing} HP → ${hp} → ${to}`)
         hp = to
       } else {
-        out.parts.push(`the target is healed to all but ${describeRoll(roll)} HP`)
+        out.parts.push(`the target is healed to all but ${describeRoll(roll)} → ${missing} HP`)
       }
       described = true
     }

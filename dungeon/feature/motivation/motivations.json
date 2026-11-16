@@ -1,0 +1,12 @@
+[
+  {"key": "escape", "text": "Wants to get out alive."},
+  {"key": "hunt_boss", "text": "Hunting the boss: 10 % chance per room, cumulative, that it finds it.", "mechanic": {"type": "hunt_boss", "chance_per_room": 10}},
+  {"key": "prey", "text": "Hunts the denizens to feed or for the pleasure of it."},
+  {"key": "rescue", "text": "Came to free someone held here."},
+  {"key": "recover", "text": "Wants back something taken from it; the hero may be the thief."},
+  {"key": "spy", "text": "Sent by some outside power to look the place over."},
+  {"key": "sabotage", "text": "Means to wreck something important 1d4 locations away.", "mechanic": {"type": "sabotage", "locations": "1d4"}},
+  {"key": "trinket", "text": "Seeks a small thing that matters far more than it looks."},
+  {"key": "parley", "text": "Wants to bargain with whoever rules here."},
+  {"key": "wounded", "text": "Roll again, but it has been badly hurt.", "mechanic": {"type": "reroll_wounded"}}
+]

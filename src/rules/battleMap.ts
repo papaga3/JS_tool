@@ -35,7 +35,12 @@ export type BattleMap = {
   height: number
   /** Row-major: index = y × width + x. */
   cells: Cell[]
+  /** Optional art (dungeon rooms): floor / wall tiles and decor sprites, paths under public/assets/. */
+  art?: MapArt
 }
+
+/** Pictures for a map: the terrain still decides the rules; this is only how it looks. */
+export type MapArt = { floor?: string; wall?: string; decor: { x: number; y: number; sprite: string }[] }
 
 export type Pos = { x: number; y: number }
 

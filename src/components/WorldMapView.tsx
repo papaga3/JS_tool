@@ -125,13 +125,15 @@ export default function WorldMapView({ side }: { side?: (selected: Hex | null) =
           const m = FEATURE_MARKERS[data.f.type]
           ctx.beginPath()
           ctx.arc(cx, cy, radius * 0.45, 0, Math.PI * 2)
-          ctx.fillStyle = m.color
+          // A fully explored dungeon is marked complete (user): grey, with a tick.
+          const done = data.f.type === 'dungeon' && data.f.complete
+          ctx.fillStyle = done ? '#7a7a7a' : m.color
           ctx.fill()
           ctx.fillStyle = '#fff'
           ctx.font = `bold ${Math.round(radius * 0.6)}px sans-serif`
           ctx.textAlign = 'center'
           ctx.textBaseline = 'middle'
-          ctx.fillText(m.letter, cx, cy + 1)
+          ctx.fillText(done ? '✓' : m.letter, cx, cy + 1)
         }
       }
     }

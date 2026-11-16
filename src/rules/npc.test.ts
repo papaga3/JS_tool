@@ -60,8 +60,11 @@ describe('currentLocation', () => {
     expect(currentLocation({ ...withCities, current: adv('dungeon') })).toEqual({
       id: 'dungeon:a1',
       kind: 'dungeon',
-      name: 'Dungeon (threat 3)',
+      name: 'Dungeon',
     })
+  })
+  it('keys an expedition by its dungeon, so NPCs stay with the dungeon', () => {
+    expect(currentLocation({ ...withCities, current: { ...adv('dungeon'), dungeonId: '3,-2' } })?.id).toBe('dungeon:3,-2')
   })
 })
 

@@ -22,14 +22,15 @@ const faces = (sides: number, ...f: number[]): Rng => {
 const hero = (currentHp: number | null = 3, maxHp: number | null = 10) => ({ currentHp, maxHp })
 
 describe('spell data', () => {
-  it('has every BF spell: 48 cleric, 69 magic-user, 105 in all', () => {
-    expect(allSpells()).toHaveLength(105)
+  it('has every BF spell (48 cleric, 69 magic-user, 105 in all) plus Misty Step (magic-user 2)', () => {
+    expect(allSpells()).toHaveLength(106)
     expect(spellsOnList('cleric_spell_list')).toHaveLength(48)
-    expect(spellsOnList('magic_user_spell_list')).toHaveLength(69)
+    expect(spellsOnList('magic_user_spell_list')).toHaveLength(70)
+    expect(findSpell('misty_step')!.levels).toEqual({ magic_user_spell_list: 2 })
   })
-  it('has 8 cleric spells per level 1–6, and 12/12/12/12/10/10 magic-user spells (+ read magic)', () => {
+  it('has 8 cleric spells per level 1–6, and 12/12/12/12/10/10 magic-user spells (+ read magic, + misty step)', () => {
     for (let lvl = 1; lvl <= 6; lvl++) expect(spellsOnList('cleric_spell_list', lvl), `C${lvl}`).toHaveLength(8)
-    expect([1, 2, 3, 4, 5, 6].map((l) => spellsOnList('magic_user_spell_list', l).length)).toEqual([13, 12, 12, 12, 10, 10])
+    expect([1, 2, 3, 4, 5, 6].map((l) => spellsOnList('magic_user_spell_list', l).length)).toEqual([13, 13, 12, 12, 10, 10])
   })
   it('spells shared by both lists keep their own level on each', () => {
     expect(findSpell('animate_dead')!.levels).toEqual({ cleric_spell_list: 4, magic_user_spell_list: 5 })
@@ -105,9 +106,11 @@ describe('castSpell', () => {
   it('healing yourself needs current HP filled in', () => {
     expect(castSpell(findSpell('cure_light_wounds')!, { onSelf: true, casterLevel: 1, hero: hero(null) })).toMatchObject({ ok: false })
   })
-  it('heal restores all but 1d4 and cures listed conditions', () => {
+  it('heal restores all but 1d4 (through the damage table) and cures listed conditions', () => {
     const r = castSpell(findSpell('heal')!, { onSelf: true, casterLevel: 11, hero: hero(2, 30) }, faces(4, 3))
-    expect(r.ok && r.healing).toMatchObject({ from: 2, to: 27 })
+    expect(r.ok && r.healing).toMatchObject({ from: 2, to: 29 })
+    const one = castSpell(findSpell('heal')!, { onSelf: true, casterLevel: 11, hero: hero(2, 30) }, faces(4, 1))
+    expect(one.ok && one.healing).toMatchObject({ from: 2, to: 30 })
     expect(r.ok && r.removes).toEqual(['blinded', 'confused', 'diseased', 'feebleminded'])
   })
   it('healing someone else is rolled and described, not applied to the hero', () => {

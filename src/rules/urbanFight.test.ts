@@ -93,7 +93,7 @@ describe('foe stats at a threat level', () => {
 
 describe('generateUrbanFight', () => {
   it('rolls each count with T and spawns the foes', () => {
-    // Difficulty 4 at T 3: 1d4 (2) + 3 = 5 rabble (5 treasure d100 rolls), then 1 veteran (1 treasure roll).
+    // Difficulty 4 at T 3: 1d4 (2) + 3 = 5 rabble, then 1 veteran. Urban foes carry no treasure.
     const rng = dice([2, 4], ...Array<[number, number]>(5).fill([100, 100]), [100, 100])
     const fight = generateUrbanFight(data, 4, 3, 1, [], rng)
     expect(fight.groups.map((g) => [g.foe.key, g.monsters.length])).toEqual([

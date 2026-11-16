@@ -156,3 +156,13 @@
   opacity: 0.5;
   cursor: default;
 }
+/* Dungeon rooms: tiled floor and walls, decor sprites under the tokens. */
+.bm-tiled.bm-floor,
+.bm-tiled.bm-wall {
+  background-color: transparent;
+}
+.bm-decor {
+  position: absolute;
+  pointer-events: none;
+  image-rendering: pixelated;
+}

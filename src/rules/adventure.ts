@@ -49,6 +49,8 @@ export type Adventure = {
   plot?: Plot
   /** Urban adventures: the Victory Point race and the scenes played (scenes.ts). Missing = not started. */
   scenes?: SceneState
+  /** Dungeon adventures (an expedition): the dungeon's id (its world hex key; dungeon.ts). */
+  dungeonId?: string
 }
 
 export const isAdventureType = (v: unknown): v is AdventureType =>

@@ -1,0 +1,14 @@
+[
+  { "key": "size_1", "d12": 1, "parts": "1", "locations": "1d6", "small": true },
+  { "key": "size_2", "d12": 2, "parts": "1", "locations": "2d6", "small": true },
+  { "key": "size_3", "d12": 3, "parts": "1", "locations": "3d6", "small": true },
+  { "key": "size_4", "d12": 4, "parts": "1", "locations": "1d10+10" },
+  { "key": "size_5", "d12": 5, "parts": "1", "locations": "1d10+5" },
+  { "key": "size_6", "d12": 6, "parts": "2", "locations": "3d6" },
+  { "key": "size_7", "d12": 7, "parts": "1", "locations": "1d20" },
+  { "key": "size_8", "d12": 8, "parts": "1", "locations": "2d12" },
+  { "key": "size_9", "d12": 9, "parts": "1d6", "locations": "1d20" },
+  { "key": "size_10", "d12": 10, "parts": "1", "locations": "1d12+10" },
+  { "key": "size_11", "d12": 11, "parts": "1", "locations": "2d20" },
+  { "key": "size_12", "d12": 12, "parts": "1", "locations": "1d100" }
+]

@@ -29,8 +29,6 @@ export type FoeEntry = {
   skill_bonus?: number
   /** Feet per round. */
   movement: number
-  /** As for monsters: absent/"auto" → rolled from HD; null/"none" → none; a code → always that. */
-  treasure?: string | null
   description?: string
   /**
    * A spellcaster: the class (`class_name` in classes/) whose spell slot table and spell list it uses.
@@ -131,7 +129,8 @@ export function foeMonster(foe: FoeEntry, threat: number): Monster {
     movement: `${foe.movement}'`,
     skill_bonus: foe.skill_bonus ?? 0,
     number_appearing: 1,
-    treasure: foe.treasure,
+    // Urban foes carry no treasure (user, 2026-11-16): the hero's reward is the G treasure of a completed adventure.
+    treasure: null,
     morale: foe.morale,
     attacks: [`1 attack ${ab >= 0 ? '+' : '-'}${Math.abs(ab)} ${foe.damage}`],
     description: foe.description?.trim() || `${foe.name}: an urban foe.`,
@@ -199,7 +198,7 @@ export type UrbanFight = {
 
 /**
  * Generates an urban fight: the difficulty's row (11 above 11), each foe's count rolled (at least 1) and
- * each foe spawned at threat T (treasure rolled per foe, as for any monster; spellcasters get their spells).
+ * each foe spawned at threat T (no treasure; spellcasters get their spells).
  */
 export function generateUrbanFight(
   data: UrbanFightData,
@@ -224,8 +223,7 @@ export function generateUrbanFight(
       ? `${x.count} (${roll.rolls.join('+')}${roll.modifier ? `${roll.modifier > 0 ? '+' : ''}${roll.modifier}` : ''}) = ${count}`
       : String(count)
     const monsters = Array.from({ length: count }, () => spawnFoe(foe, monster, heroLevel, weapons, rng))
-    const loot = monsters.filter((m) => m.treasure).map((m) => m.treasure!)
-    const groupLog = [`${foe.name}: ${countLog}`, `Treasure: ${loot.length ? loot.join(', ') : 'none'}`]
+    const groupLog = [`${foe.name}: ${countLog}`]
     if (foe.caster_class)
       for (const m of monsters) {
         const line = `Spells (${foe.caster_class} level ${m.casterLevel}): ${describeSpells(m.spells)}`

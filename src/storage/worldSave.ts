@@ -12,7 +12,7 @@ const isInt = (v: unknown): v is number => isNum(v) && Number.isInteger(v)
 
 function readFeature(v: unknown): Feature | undefined {
   if (!isObject(v)) return undefined
-  const { type, sub, name, details, used, size, cityId, inn } = v
+  const { type, sub, name, details, used, size, cityId, inn, complete } = v
   if (!(FEATURE_TYPES as readonly unknown[]).includes(type) || typeof sub !== 'string' || typeof name !== 'string')
     return undefined
   return {
@@ -24,6 +24,7 @@ function readFeature(v: unknown): Feature | undefined {
     ...((SETTLEMENT_SIZES as readonly unknown[]).includes(size) ? { size: size as Feature['size'] } : {}),
     ...(typeof cityId === 'string' ? { cityId } : {}),
     ...(inn === 'cheap' || inn === 'fancy' ? { inn } : {}),
+    ...(complete === true ? { complete: true } : {}),
   }
 }
 

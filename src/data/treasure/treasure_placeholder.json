@@ -1,0 +1,916 @@
+{
+ "_source": "Original placeholder treasure tables (not the Scarlet Heroes book). Used when ref/sh/treasure.json is absent, e.g. in a public build. Format: src/data/treasure/README.md.",
+ "troves": [
+  {
+   "key": "G1",
+   "name": "Household funds (level 1)",
+   "contents": [
+    {
+     "gp": "2d6x5"
+    },
+    {
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "cheap",
+     "type": "clothing"
+    }
+   ]
+  },
+  {
+   "key": "G2",
+   "name": "Household funds (level 2)",
+   "contents": [
+    {
+     "gp": "2d6x25"
+    },
+    {
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "cheap",
+     "type": "clothing"
+    }
+   ]
+  },
+  {
+   "key": "G3",
+   "name": "Household funds (level 3)",
+   "contents": [
+    {
+     "gp": "2d6x60"
+    },
+    {
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "cheap",
+     "type": "clothing"
+    }
+   ]
+  },
+  {
+   "key": "G4",
+   "name": "Household funds (level 4)",
+   "contents": [
+    {
+     "gp": "2d6x120"
+    },
+    {
+     "n": "1d4",
+     "grade": "costly",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "costly",
+     "type": "clothing"
+    },
+    {
+     "chance": 40,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "G5",
+   "name": "Household funds (level 5)",
+   "contents": [
+    {
+     "gp": "2d6x300"
+    },
+    {
+     "n": "1d4",
+     "grade": "costly",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "costly",
+     "type": "clothing"
+    },
+    {
+     "chance": 50,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "G6",
+   "name": "Household funds (level 6)",
+   "contents": [
+    {
+     "gp": "2d6x800"
+    },
+    {
+     "n": "1d4",
+     "grade": "precious",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "precious",
+     "type": "clothing"
+    },
+    {
+     "chance": 60,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "G7",
+   "name": "Household funds (level 7)",
+   "contents": [
+    {
+     "gp": "2d6x2500"
+    },
+    {
+     "n": "1d4",
+     "grade": "precious",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "precious",
+     "type": "clothing"
+    },
+    {
+     "chance": 70,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "G8",
+   "name": "Household funds (level 8)",
+   "contents": [
+    {
+     "gp": "2d6x6000"
+    },
+    {
+     "n": "1d4",
+     "grade": "precious",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "precious",
+     "type": "clothing"
+    },
+    {
+     "chance": 80,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "n": "1d2",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "G9",
+   "name": "Household funds (level 9)",
+   "contents": [
+    {
+     "gp": "2d6x12000"
+    },
+    {
+     "n": "1d4",
+     "grade": "priceless",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "priceless",
+     "type": "clothing"
+    },
+    {
+     "chance": 90,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "n": "1d2",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "G10",
+   "name": "Household funds (level 10)",
+   "contents": [
+    {
+     "gp": "2d6x40000"
+    },
+    {
+     "n": "1d4",
+     "grade": "priceless",
+     "type": "jewelry"
+    },
+    {
+     "n": "1d3",
+     "grade": "priceless",
+     "type": "clothing"
+    },
+    {
+     "chance": 100,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "n": "1d2",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "C1",
+   "name": "Hidden cache (level 1)",
+   "contents": [
+    {
+     "gp": "2d6x5"
+    },
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "cheap",
+     "type": "furniture"
+    },
+    {
+     "chance": 25,
+     "n": "1d2",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "C2",
+   "name": "Hidden cache (level 2)",
+   "contents": [
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "cheap",
+     "type": "furniture"
+    },
+    {
+     "chance": 35,
+     "n": "1d2",
+     "magic": "lesser"
+    },
+    {
+     "chance": 20,
+     "n": "1",
+     "magic": "wand"
+    }
+   ]
+  },
+  {
+   "key": "C3",
+   "name": "Hidden cache (level 3)",
+   "contents": [
+    {
+     "gp": "2d6x3"
+    },
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "cheap",
+     "type": "furniture"
+    },
+    {
+     "chance": 45,
+     "n": "1d2",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "C4",
+   "name": "Hidden cache (level 4)",
+   "contents": [
+    {
+     "gp": "2d6x50"
+    },
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "costly",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "costly",
+     "type": "furniture"
+    },
+    {
+     "chance": 55,
+     "n": "1d2",
+     "magic": "lesser"
+    },
+    {
+     "chance": 40,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "C5",
+   "name": "Hidden cache (level 5)",
+   "contents": [
+    {
+     "gp": "2d6x500"
+    },
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "costly",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "costly",
+     "type": "furniture"
+    },
+    {
+     "chance": 65,
+     "n": "1d2",
+     "magic": "lesser"
+    },
+    {
+     "chance": 50,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "C6",
+   "name": "Hidden cache (level 6)",
+   "contents": [
+    {
+     "gp": "2d6x40"
+    },
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "precious",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "precious",
+     "type": "furniture"
+    },
+    {
+     "chance": 75,
+     "n": "1d2",
+     "magic": "lesser"
+    },
+    {
+     "chance": 60,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "C7",
+   "name": "Hidden cache (level 7)",
+   "contents": [
+    {
+     "gp": "2d6x200"
+    },
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "precious",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "precious",
+     "type": "furniture"
+    },
+    {
+     "chance": 85,
+     "n": "1d2",
+     "magic": "lesser"
+    },
+    {
+     "chance": 70,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "C8",
+   "name": "Hidden cache (level 8)",
+   "contents": [
+    {
+     "gp": "2d6x600"
+    },
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "priceless",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "priceless",
+     "type": "furniture"
+    },
+    {
+     "chance": 95,
+     "n": "1d2",
+     "magic": "lesser"
+    },
+    {
+     "chance": 80,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "C9",
+   "name": "Hidden cache (level 9)",
+   "contents": [
+    {
+     "gp": "2d6x1000"
+    },
+    {
+     "chance": 60,
+     "n": "1d4",
+     "grade": "priceless",
+     "type": "gem|jewelry"
+    },
+    {
+     "chance": 30,
+     "n": "1d2",
+     "grade": "priceless",
+     "type": "furniture"
+    },
+    {
+     "chance": 100,
+     "n": "1d2",
+     "magic": "lesser"
+    },
+    {
+     "chance": 90,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "H1",
+   "name": "Monster hoard (level 1)",
+   "contents": [
+    {
+     "gp": "2d6x2"
+    },
+    {
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "cheap",
+     "type": "gem"
+    },
+    {
+     "chance": 9,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "H2",
+   "name": "Monster hoard (level 2)",
+   "contents": [
+    {
+     "gp": "2d6x1"
+    },
+    {
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "cheap",
+     "type": "gem"
+    },
+    {
+     "chance": 18,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "H3",
+   "name": "Monster hoard (level 3)",
+   "contents": [
+    {
+     "gp": "2d6x5"
+    },
+    {
+     "n": "1d4",
+     "grade": "cheap",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "cheap",
+     "type": "gem"
+    },
+    {
+     "chance": 27,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "H4",
+   "name": "Monster hoard (level 4)",
+   "contents": [
+    {
+     "gp": "2d6x500"
+    },
+    {
+     "n": "1d4",
+     "grade": "costly",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "costly",
+     "type": "gem"
+    },
+    {
+     "chance": 36,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "H5",
+   "name": "Monster hoard (level 5)",
+   "contents": [
+    {
+     "gp": "2d6x50"
+    },
+    {
+     "n": "1d4",
+     "grade": "costly",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "costly",
+     "type": "gem"
+    },
+    {
+     "chance": 45,
+     "n": "1",
+     "magic": "lesser"
+    }
+   ]
+  },
+  {
+   "key": "H6",
+   "name": "Monster hoard (level 6)",
+   "contents": [
+    {
+     "gp": "2d6x500"
+    },
+    {
+     "n": "1d4",
+     "grade": "costly",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "costly",
+     "type": "gem"
+    },
+    {
+     "chance": 54,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "chance": 20,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "H7",
+   "name": "Monster hoard (level 7)",
+   "contents": [
+    {
+     "gp": "2d6x500"
+    },
+    {
+     "n": "1d4",
+     "grade": "precious",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "precious",
+     "type": "gem"
+    },
+    {
+     "chance": 63,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "chance": 40,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "H8",
+   "name": "Monster hoard (level 8)",
+   "contents": [
+    {
+     "gp": "2d6x1000"
+    },
+    {
+     "n": "1d4",
+     "grade": "precious",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "precious",
+     "type": "gem"
+    },
+    {
+     "chance": 72,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "chance": 60,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "H9",
+   "name": "Monster hoard (level 9)",
+   "contents": [
+    {
+     "gp": "2d6x500"
+    },
+    {
+     "n": "1d4",
+     "grade": "precious",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "precious",
+     "type": "gem"
+    },
+    {
+     "chance": 81,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "chance": 80,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "H10",
+   "name": "Monster hoard (level 10)",
+   "contents": [
+    {
+     "n": "1d4",
+     "grade": "priceless",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "priceless",
+     "type": "gem"
+    },
+    {
+     "chance": 90,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "chance": 100,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "H11",
+   "name": "Monster hoard (level 11)",
+   "contents": [
+    {
+     "gp": "2d6x50"
+    },
+    {
+     "n": "1d4",
+     "grade": "priceless",
+     "type": "jewelry"
+    },
+    {
+     "chance": 50,
+     "n": "1d3",
+     "grade": "priceless",
+     "type": "gem"
+    },
+    {
+     "chance": 99,
+     "n": "1",
+     "magic": "lesser"
+    },
+    {
+     "chance": 100,
+     "n": "1",
+     "magic": "greater"
+    }
+   ]
+  },
+  {
+   "key": "M1",
+   "name": "Coins (level 1)",
+   "contents": [
+    {
+     "gp": "2d6x5"
+    }
+   ]
+  },
+  {
+   "key": "M2",
+   "name": "Coins (level 2)",
+   "contents": [
+    {
+     "gp": "2d6x60"
+    }
+   ]
+  },
+  {
+   "key": "M3",
+   "name": "Coins (level 3)",
+   "contents": [
+    {
+     "gp": "2d6x500"
+    }
+   ]
+  },
+  {
+   "key": "M4",
+   "name": "Coins (level 4)",
+   "contents": [
+    {
+     "gp": "2d6x6000"
+    }
+   ]
+  }
+ ],
+ "objectWorth": {
+  "cheap": {
+   "furniture": "2d6x5",
+   "clothing": "2d6x2",
+   "jewelry": "2d6x5",
+   "gem": "2d6x5"
+  },
+  "costly": {
+   "furniture": "2d6x40",
+   "clothing": "2d6x6",
+   "jewelry": "2d6x50",
+   "gem": "2d6x30"
+  },
+  "precious": {
+   "furniture": "2d6x300",
+   "clothing": "2d6x25",
+   "jewelry": "2d6x600",
+   "gem": "2d6x300"
+  },
+  "priceless": {
+   "furniture": "2d6x1500",
+   "clothing": "2d6x150",
+   "jewelry": "2d6x5000",
+   "gem": "2d6x2500"
+  }
+ },
+ "magicTypes": {
+  "lesser": {
+   "die": 6,
+   "rows": [
+    {
+     "max": 4,
+     "result": "potion"
+    },
+    {
+     "max": 5,
+     "result": "scroll"
+    },
+    {
+     "max": 6,
+     "result": "greater"
+    }
+   ]
+  },
+  "greater": {
+   "die": 10,
+   "rows": [
+    {
+     "max": 3,
+     "result": "weapon"
+    },
+    {
+     "max": 6,
+     "result": "armor"
+    },
+    {
+     "max": 7,
+     "result": "wand"
+    },
+    {
+     "max": 8,
+     "result": "ring"
+    },
+    {
+     "max": 10,
+     "result": "misc"
+    }
+   ]
+  }
+ }
+}

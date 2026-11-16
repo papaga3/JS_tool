@@ -53,6 +53,8 @@ export type Feature = {
   cityId?: string
   /** Road inns. */
   inn?: 'cheap' | 'fancy'
+  /** Dungeons: fully explored (marked on the map). */
+  complete?: boolean
 }
 
 export type WorldHex = {
@@ -267,3 +269,16 @@ export const knownWithin = (world: WorldState, h: Hex, r: number): Hex[] =>
   knownHexes(world)
     .map((k) => k.hex)
     .filter((x) => hexDistance(x, h) <= r)
+
+/** The nearest known settlement to the hero (escaping a dungeon by Teleport / Word of Recall), or null. */
+export function nearestSettlement(world: WorldState): { hex: Hex; feature: Feature } | null {
+  let best: { hex: Hex; feature: Feature; d: number } | null = null
+  for (const [key, wh] of Object.entries(world.hexes)) {
+    if (wh.f?.type !== 'settlement') continue
+    const hex = parseHexKey(key)
+    if (!hex) continue
+    const d = hexDistance(world.hero, hex)
+    if (!best || d < best.d) best = { hex, feature: wh.f, d }
+  }
+  return best && { hex: best.hex, feature: best.feature }
+}

@@ -7,6 +7,8 @@ import type { OwnedGear } from '../rules/gear'
 import type { OwnedPotion } from '../rules/potions'
 import type { OwnedFood } from '../rules/food'
 import type { StatIncreases } from '../rules/statPoints'
+import type { ArmorMagic, OwnedMagicItem, WeaponMagic } from '../rules/magicItems'
+import type { OwnedValuable } from '../rules/valuables'
 
 export const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const
 export type Ability = (typeof ABILITIES)[number]
@@ -27,7 +29,15 @@ export const SPELL_LEVEL_LABELS = ['First', 'Second', 'Third', 'Fourth', 'Fifth'
  * A row in the weapons tray. `weight` is in lb; its total is subtracted from carrying capacity.
  * `itemKey` links rows bought in the shop to items/weapon/*.json (for the item info window).
  */
-export type Weapon = { name: string; atk: string; dmg: string; weight: string; itemKey?: string }
+export type Weapon = {
+  name: string
+  atk: string
+  dmg: string
+  weight: string
+  itemKey?: string
+  /** A magic weapon found as treasure: its bonus on top of the shop weapon (rules/magicItems.ts). */
+  magic?: WeaponMagic
+}
 
 export type Character = {
   name: string
@@ -53,9 +63,16 @@ export type Character = {
    * spent points are counted and a raise can be undone.
    */
   statIncreases: StatIncreases
+  /** Free-text treasure notes (the Treasure box). Found treasure itself goes to the lists below. */
   treasure: string
   /** Total money in copper pieces (cp). */
   moneyCp: number
+  /** Infinite wealth (the Endless treasure of a supreme monster): costs are no longer charged. */
+  endlessWealth: boolean
+  /** Gems, jewelry, clothing, furniture and art found as treasure (rules/valuables.ts). Weight counts. */
+  valuables: OwnedValuable[]
+  /** Magic items found as treasure other than weapons, armor, potions and Magic-User scrolls. Weight counts. */
+  magicItems: OwnedMagicItem[]
   currentHp: string
   weapons: Weapon[]
   /** Armor the character owns. Its weight counts against capacity whether worn or not. */
@@ -100,6 +117,8 @@ export type OwnedArmor = {
   weight: number
   applyDexBonus: boolean
   equipped: boolean
+  /** Magic armor found as treasure (its bonus is already in AC / bonus_AC). */
+  magic?: ArmorMagic
 }
 
 /** Total weight (lb) of owned armor. */
@@ -134,6 +153,9 @@ export function createEmptyCharacter(): Character {
     statIncreases: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
     treasure: '',
     moneyCp: 0,
+    endlessWealth: false,
+    valuables: [],
+    magicItems: [],
     currentHp: '',
     weapons: [emptyWeapon(), emptyWeapon(), emptyWeapon()],
     armors: [],

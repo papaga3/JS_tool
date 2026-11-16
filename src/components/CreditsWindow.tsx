@@ -88,8 +88,9 @@ export default function CreditsWindow({ open, onClose }: Props) {
             <a href="https://github.com/Solomoriah/BFRPG-Bestiary" target="_blank" rel="noreferrer">
               Solomoriah/BFRPG-Bestiary
             </a>
-            , CC BY-SA 4.0): stat format changed, names of same-named monsters given their hit dice. The converted data
-            is shared under the same licence.
+            , CC BY-SA 4.0): stat format changed, names of same-named monsters given their hit dice. The magic items found
+            as treasure (wands, staves, rods, miscellaneous and rare items, scrolls) and their tables are converted from
+            Part 7 (Treasure). The converted data is shared under the same licence.
           </p>
           <p>
             Where monsters live (terrains, encounter level, frequency) and the terrain codes come from the{' '}

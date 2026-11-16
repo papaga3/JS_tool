@@ -102,5 +102,8 @@ export const scrollCostCp = (level: number): number => {
   return Math.max(1, level) * (typeof per === 'number' && per > 0 ? per : 10000)
 }
 
-/** One of the hero's items a shop could buy (`cost`: its shop cost in cp; `magic`: potions, enchanted items). */
-export type SellableItem = { id: string; name: string; cost: number; magic: boolean; kind: string }
+/**
+ * One of the hero's items a shop could buy (`cost`: its shop cost in cp; `magic`: potions, enchanted items).
+ * `price`: a set offer instead of the usual rate (valuables: 25–60 % of their worth by Charisma; valuables.ts).
+ */
+export type SellableItem = { id: string; name: string; cost: number; magic: boolean; kind: string; price?: number }

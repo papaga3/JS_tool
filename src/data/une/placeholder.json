@@ -1,44 +1,83 @@
 {
-  "source": "Original placeholder lists written for this app (not UNE's). Used when ref/une/une.json is missing.",
+  "source": "Original word tables written for this app (not UNE's words; the UNE procedures are used). Used when ref/une/une.json is missing.",
   "npc_modifier": [
     "anxious", "boastful", "weathered", "soft-spoken", "greedy", "honest", "reckless", "bitter", "grieving", "ambitious",
-    "superstitious", "loyal", "sly", "cheerful", "proud", "scarred", "gossiping", "stubborn", "devout", "secretive"
+    "superstitious", "loyal", "sly", "cheerful", "proud", "scarred", "gossiping", "stubborn", "devout", "secretive",
+    "absent-minded", "sharp-eyed", "limping", "silver-tongued", "gruff", "nervous", "haughty", "generous", "miserly", "pious",
+    "drunken", "sober-minded", "vain", "humble", "well-read", "illiterate", "lucky", "ill-starred", "frail", "burly",
+    "soot-stained", "perfumed", "pockmarked", "one-eyed", "tattooed", "shaven-headed", "fat-fingered", "lanky", "stooped", "broad-shouldered",
+    "idealistic", "jaded", "paranoid", "trusting", "vengeful", "forgiving", "lazy", "tireless", "curious", "incurious",
+    "melancholy", "giddy", "brooding", "talkative", "taciturn", "courteous", "rude", "flamboyant", "drab", "fastidious",
+    "slovenly", "homesick", "wandering", "exiled", "disgraced", "newly-rich", "impoverished", "indebted", "retired", "apprenticed",
+    "sickly", "hale", "aging", "youthful", "sleepless", "sunburnt", "frostbitten", "mud-spattered", "ink-stained", "calloused",
+    "pompous", "meek", "cunning", "gullible", "zealous", "doubting", "patient", "hot-tempered", "fearless", "cowardly"
   ],
   "npc_noun": [
     "innkeeper", "smuggler", "guard captain", "fishwife", "scribe", "tanner", "moneylender", "acolyte", "sellsword", "herbalist",
-    "rat-catcher", "bard", "noblewoman", "ferryman", "alchemist", "cutpurse", "stablehand", "magistrate", "sailor", "cartographer"
+    "rat-catcher", "bard", "noblewoman", "ferryman", "alchemist", "cutpurse", "stablehand", "magistrate", "sailor", "cartographer",
+    "blacksmith", "brewer", "chandler", "cooper", "fletcher", "glassblower", "jeweler", "locksmith", "mason", "miller",
+    "potter", "rope-maker", "shipwright", "stonecutter", "tailor", "weaver", "wheelwright", "woodcarver", "bookbinder", "candlemaker",
+    "beggar", "pilgrim", "hermit", "friar", "abbess", "oracle", "exorcist", "gravedigger", "undertaker", "bone-setter",
+    "midwife", "apothecary", "tutor", "archivist", "astrologer", "cook", "washerwoman", "lamplighter", "town crier", "tax collector",
+    "bailiff", "jailer", "executioner", "watchman", "bounty hunter", "duelist", "squire", "knight-errant", "veteran", "deserter",
+    "caravan master", "drover", "trapper", "hunter", "shepherd", "swineherd", "beekeeper", "vintner", "orchard-keeper", "falconer",
+    "peddler", "fence", "pawnbroker", "forger", "gambler", "fortune-teller", "street performer", "puppeteer", "courtesan", "spy",
+    "envoy", "courtier", "heir", "widow", "orphan", "foundling", "hedge-witch", "runaway novice", "dockhand", "toll-keeper"
   ],
   "motivation_verb": [
     "protect", "hoard", "expose", "escape", "avenge", "win", "hide", "restore", "corrupt", "befriend",
-    "ruin", "repay", "uncover", "flee", "earn", "control", "forget", "prove", "rescue", "destroy"
+    "ruin", "repay", "uncover", "flee", "earn", "control", "forget", "prove", "rescue", "destroy",
+    "acquire", "sell", "steal", "smuggle", "forge", "bury", "unearth", "decode", "deliver", "intercept",
+    "marry", "abandon", "reconcile", "betray", "impress", "humiliate", "court", "outwit", "outlast", "replace",
+    "heal", "poison", "cure", "spread", "contain", "summon", "banish", "bind", "break", "free",
+    "build", "burn", "repair", "defend", "claim", "inherit", "renounce", "reclaim", "relocate", "return",
+    "learn", "teach", "master", "copy", "publish", "silence", "spy on", "follow", "lead", "join",
+    "leave", "found", "dissolve", "unite", "divide", "bribe", "blackmail", "threaten", "persuade", "deceive",
+    "confess", "conceal", "investigate", "solve", "preserve", "reform", "overthrow", "serve", "dominate", "tame",
+    "celebrate", "mourn", "honor", "desecrate", "recover", "gamble on", "wager", "survive", "endure", "finish"
   ],
   "motivation_noun": [
-    "a debt", "a rival", "an heirloom", "a guild",
-    "a lost child", "a secret", "the old temple", "a lover",
-    "the harbor", "a curse", "a forged letter", "the city watch",
-    "a buried hoard", "an old oath", "a sickness", "a reputation",
-    "a map", "a prophecy", "the tax rolls", "a stolen relic"
+    "a rival", "a lover", "a lost child", "an old mentor", "a missing brother", "a jilted bride", "a debtor", "a patron", "a former partner", "a sworn enemy", "a sick parent", "an apprentice", "a famous duelist", "a twin", "a stranger from the sea", "a runaway servant", "the guild master", "a foreign prince", "a childhood friend", "the local priest",
+    "the old temple", "the harbor", "the family farm", "a haunted mill", "the city walls", "the guildhall", "a hidden cellar", "the north road", "a flooded mine", "the old bridge", "a ruined tower", "the market square", "the debtors' prison", "a sacred grove", "the border fort", "a mountain shrine", "the sewers", "the lord's manor", "a crossroads inn", "the graveyard",
+    "an heirloom", "a forged letter", "a buried hoard", "a map", "a stolen relic", "a cursed ring", "a ledger", "a signet seal", "a deed of land", "a sealed chest", "a rare herb", "a war banner", "a broken sword", "a book of spells", "a ship", "a racehorse", "a vial of poison", "a portrait", "a golden key", "a hidden will",
+    "a debt", "a secret", "a curse", "an old oath", "a prophecy", "a reputation", "a sickness", "the tax rolls", "a family name", "a blood feud", "a wager", "a promise", "the truth", "a vision", "freedom", "a title", "a scandal", "an alliance", "a lie", "peace",
+    "the city watch", "a guild", "a thieves' ring", "a cult", "the merchant league", "a mercenary company", "the temple council", "a smugglers' crew", "the royal court", "a rebel cell", "a noble house", "the beggars' union", "a band of pilgrims", "a circle of mages", "the village elders", "a pack of wolves", "a caravan", "a dwarven clan", "the harbor gangs", "a secret society"
   ],
   "bearing": [
-    { "demeanor": "calculating", "max": 12, "words": ["deal", "scheme", "leverage", "trade", "trap"] },
-    { "demeanor": "unhinged", "max": 24, "words": ["visions", "panic", "nonsense", "omens", "ravings"] },
-    { "demeanor": "warm", "max": 36, "words": ["thanks", "welcome", "a gift", "kinship", "good news"] },
-    { "demeanor": "menacing", "max": 49, "words": ["threats", "a warning", "a duel", "a ransom", "revenge"] },
-    { "demeanor": "probing", "max": 62, "words": ["a favor", "an inquiry", "a test", "a challenge", "an errand"] },
-    { "demeanor": "informed", "max": 75, "words": ["gossip", "a ledger", "a sighting", "a confession", "old lore"] },
-    { "demeanor": "cryptic", "max": 88, "words": ["a riddle", "half-truths", "a hidden door", "a stranger", "a sign"] },
-    { "demeanor": "judgmental", "max": 100, "words": ["your kind", "your past", "a grudge", "your manners", "your company"] }
+    {"demeanor": "scheming", "max": 12, "words": ["a bargain", "a scheme", "leverage", "a trade", "a trap", "a bribe", "a partnership", "an angle", "a price", "a setup"]},
+    {"demeanor": "unhinged", "max": 24, "words": ["visions", "panic", "nonsense", "omens", "ravings", "laughter", "whispers", "a fixation", "tears", "a delusion"]},
+    {"demeanor": "warm", "max": 36, "words": ["thanks", "welcome", "a gift", "kinship", "good news", "a meal", "a toast", "a favor offered", "praise", "shelter"]},
+    {"demeanor": "menacing", "max": 49, "words": ["threats", "a warning", "a duel", "a ransom", "revenge", "a shove", "a blade shown", "an ultimatum", "a debt called in", "intimidation"]},
+    {"demeanor": "probing", "max": 62, "words": ["a favor", "an inquiry", "a test", "a challenge", "an errand", "your purpose", "your origins", "your business", "your purse", "your allies"]},
+    {"demeanor": "informed", "max": 75, "words": ["gossip", "a ledger", "a sighting", "a confession", "old lore", "a rumor", "directions", "a name", "a warning sign", "news from afar"]},
+    {"demeanor": "cryptic", "max": 88, "words": ["a riddle", "half-truths", "a hidden door", "a stranger", "a sign", "a dream", "a song", "a symbol", "a token", "silence"]},
+    {"demeanor": "judgmental", "max": 100, "words": ["your kind", "your past", "a grudge", "your manners", "your company", "your gear", "your faith", "your accent", "your coin", "your deeds"]}
   ],
   "focus": [
-    { "max": 10, "value": "current task" },
-    { "max": 20, "value": "gear" },
-    { "max": 30, "value": "money" },
-    { "max": 40, "value": "companions" },
-    { "max": 50, "value": "reputation" },
-    { "max": 60, "value": "past deeds" },
-    { "max": 70, "value": "next move" },
-    { "max": 80, "value": "home town" },
-    { "max": 90, "value": "foes" },
-    { "max": 100, "value": "secrets" }
+    {"max": 4, "value": "current task"},
+    {"max": 8, "value": "gear"},
+    {"max": 12, "value": "money"},
+    {"max": 16, "value": "companions"},
+    {"max": 20, "value": "reputation"},
+    {"max": 24, "value": "past deeds"},
+    {"max": 28, "value": "next move"},
+    {"max": 32, "value": "home town"},
+    {"max": 36, "value": "foes"},
+    {"max": 40, "value": "secrets"},
+    {"max": 44, "value": "family"},
+    {"max": 48, "value": "religion"},
+    {"max": 52, "value": "the weather"},
+    {"max": 56, "value": "a recent rumor"},
+    {"max": 60, "value": "the local lord"},
+    {"max": 64, "value": "the hero's weapon"},
+    {"max": 68, "value": "an old wound"},
+    {"max": 72, "value": "food and drink"},
+    {"max": 76, "value": "a debt owed"},
+    {"max": 80, "value": "a lost love"},
+    {"max": 84, "value": "the road ahead"},
+    {"max": 88, "value": "dangers nearby"},
+    {"max": 92, "value": "magic"},
+    {"max": 96, "value": "work"},
+    {"max": 100, "value": "a hobby"}
   ]
 }

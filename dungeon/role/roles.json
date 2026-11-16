@@ -1,0 +1,8 @@
+[
+  { "key": "basic", "avg_hd": 1.43, "name": "Vermin", "hit_dice": 1, "armor_class": 13, "attack_bonus": 1, "damage": "1d4", "attacks": 1, "morale": 7, "skill_bonus": 0, "movement": 30, "token": "dcss_tiles/monster/animals/grey_rat.png" },
+  { "key": "minion", "avg_hd": 1.5, "name": "Minion", "hit_dice": 1, "armor_class": 13, "attack_bonus": 1, "damage": "1d6", "attacks": 1, "morale": 8, "skill_bonus": 1, "movement": 30, "token": "dcss_tiles/monster/human_slave.png" },
+  { "key": "beast", "name": "Beast", "hit_dice": "T", "armor_class": 14, "attack_bonus": "T", "damage": "1d6", "attacks": 2, "morale": 8, "skill_bonus": 1, "movement": 40, "token": "dcss_tiles/monster/animals/jackal_new.png" },
+  { "key": "elite", "avg_hd": 3.25, "name": "Elite", "hit_dice": "T", "armor_class": 15, "attack_bonus": "T", "damage": "1d10", "attacks": 1, "morale": 10, "skill_bonus": 2, "movement": 30, "token": "dcss_tiles/monster/human_new.png" },
+  { "key": "mage", "name": "Mage", "hit_dice": "T", "armor_class": 13, "attack_bonus": 1, "damage": "1d6", "attacks": 1, "morale": 8, "skill_bonus": 2, "movement": 30, "caster_class": "Magic User", "token": "dcss_tiles/monster/wizard.png" },
+  { "key": "boss", "avg_hd": 5.33, "name": "Boss", "hit_dice": "T+3", "armor_class": 15, "attack_bonus": "T+3", "damage": "2d8", "attacks": 1, "morale": 10, "skill_bonus": 3, "movement": 30, "token": "dcss_tiles/monster/vault/vault_warden.png" }
+]

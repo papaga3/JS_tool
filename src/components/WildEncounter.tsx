@@ -64,7 +64,9 @@ export default function WildEncounter({
 
   const finishWon = (lines: string[]) => {
     const t = wildernessTreasure(data.group)
-    onDone([...lines, 'You win the fight.', t.log], 'won')
+    // The treasure is rolled now (rules/treasure.ts) and goes on the sheet.
+    const loot = t.code ? (heroActions.current()?.gainTreasure(t.code) ?? []) : []
+    onDone([...lines, 'You win the fight.', t.log, ...loot], 'won')
   }
 
   const intro = [

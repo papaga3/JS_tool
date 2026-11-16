@@ -27,6 +27,8 @@ import {
   seasonOf,
   stepTo,
   type TravelOptions,
+  WILD_REST_DAYS,
+  WILD_REST_FOOD,
 } from '../rules/travel'
 import { rollEncounter, rollEncounterDistance } from '../rules/wildEncounter'
 import { knownHexes, revealAroundHero, worldHex, type WorldState } from '../rules/world'
@@ -285,6 +287,17 @@ export default function JourneyPanel({ selected }: { selected: Hex | null }) {
   }
 
   const waitDay = () => addLog('You wait until the next morning.', ...passInPlace(restOfDay(world.day)))
+
+  /** Rest in the wilderness (user): a full day and 2 food (1 extra), then a full rest (HP to max, spells). */
+  const restHere = () => {
+    const a = heroActions.current()
+    if (!a || foodDays(a.food()) < WILD_REST_FOOD) return
+    const eaten = eatOrStarve(WILD_REST_FOOD)
+    const day = world.day + WILD_REST_DAYS
+    updateWorld((w) => passDays(w, WILD_REST_DAYS))
+    updatePlayer((p) => expireStatusEffects(p, day))
+    addLog('You make camp and rest for a day.', ...eaten, a.rest())
+  }
 
   const seekFood = (method: FoodMethod) => {
     const a = heroActions.current()
@@ -570,6 +583,20 @@ export default function JourneyPanel({ selected }: { selected: Hex | null }) {
           <button type="button" onClick={waitDay}>
             Wait until tomorrow
           </button>
+          {!inTown && (
+            <button
+              type="button"
+              disabled={food < WILD_REST_FOOD}
+              title={
+                food < WILD_REST_FOOD
+                  ? `Resting needs ${WILD_REST_FOOD} days of food.`
+                  : `Rest for a day: HP to max, spells readied (${WILD_REST_FOOD} food).`
+              }
+              onClick={restHere}
+            >
+              Rest (1 day, {WILD_REST_FOOD} food)
+            </button>
+          )}
         </div>
       )}
 

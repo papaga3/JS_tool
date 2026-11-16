@@ -16,6 +16,7 @@ import { knownSpellLists, resolveSpell, type SpellEntry } from '../rules/spells'
 import { resolveMonster, type MonsterEntry } from '../rules/monsters'
 import { resolveTerrain, type TerrainEntry } from '../rules/terrains'
 import { resolveFood, type FoodEntry } from '../rules/food'
+import { resolveMagicItem, type MagicItemEntry } from '../rules/magicItems'
 import { setItemCatalog, type ItemCatalog } from './catalogRegistry'
 import { itemSource, type ItemSource, type RawEntry, type RawItemData } from './itemSource'
 
@@ -60,6 +61,7 @@ export function buildItemCatalog(raw: RawItemData): ItemCatalog {
   const monsters = withSpawns(raw.monsters as unknown as MonsterEntry[], raw.monsterSpawns).map(resolveMonster)
   const terrains = (raw.terrains as unknown as TerrainEntry[]).map(resolveTerrain)
   const food = ((raw.food ?? []) as unknown as FoodEntry[]).map(resolveFood)
+  const magicItems = ((raw.magicItems ?? []) as unknown as MagicItemEntry[]).map(resolveMagicItem)
 
   return {
     weaponTypes,
@@ -88,6 +90,8 @@ export function buildItemCatalog(raw: RawItemData): ItemCatalog {
     terrainIndex: indexByKey(terrains),
     food,
     foodIndex: indexByKey(food),
+    magicItems,
+    magicItemIndex: indexByKey(magicItems),
   }
 }
 

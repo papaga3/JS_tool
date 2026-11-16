@@ -1,7 +1,10 @@
 [
-  { "key": "local", "name": "Local" },
-  { "key": "culprits_minion", "name": "Culprit's minion" },
-  { "key": "hidden_watcher", "name": "Hidden watcher" },
-  { "key": "random_stranger", "name": "Random stranger" },
-  { "key": "targets_companion", "name": "Target's companion" }
+  {"key": "local", "name": "Local"},
+  {"key": "culprits_minion", "name": "Culprit's minion"},
+  {"key": "hidden_watcher", "name": "Hidden watcher"},
+  {"key": "random_stranger", "name": "Random stranger"},
+  {"key": "targets_companion", "name": "Target's companion"},
+  {"key": "child", "name": "A child"},
+  {"key": "drunkard", "name": "A drunkard"},
+  {"key": "rival_criminal", "name": "A rival criminal"}
 ]

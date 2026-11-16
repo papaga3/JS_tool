@@ -35,6 +35,11 @@ Origin of the entries:
 - Disasters: fire, riot, building collapse, flood, monster outbreak are the user's; **plague outbreak,
   magical accident and explosion were added by Claude** (the user's list ended with "etc."). Remove or
   change them freely.
+- **3 more entries per list added by Claude (user, 2026-11-16):** locations bathhouse, city gate, docks;
+  crime types poisoning, extortion, grave robbing; crime locations place of worship, waterfront, sewers or
+  cellars; disasters famine, earthquake, great storm; marginalized groups the sick, unlicensed spellcasters,
+  street orphans; witnesses a child, a drunkard, a rival criminal; inaction reasons the watch is
+  overstretched, someone else was blamed, the victim kept silent (no `effect`).
 
 
 ## Urban fights (`fight_difficulty/`, `foe/`)
@@ -63,7 +68,6 @@ exactly once (checked at load). Logic: `src/rules/urbanFight.ts`.
 | `morale` | 2–13. |
 | `skill_bonus` | Added to its checks and saves. |
 | `movement` | Feet per round (`20`). |
-| `treasure` | Optional, as for monsters: absent → rolled from HD; `null` → none; a code → that code. |
 | `description` | Optional text. |
 | `icon` | Optional: an icon file name in `public/icons/monsters/` (as for monsters, e.g. `"rat"`). |
 | `token` | Optional: a token PNG path under `public/assets/` (as for monsters, e.g. `"dcss_tiles/monster/animals/grey_rat.png"`); the default token otherwise. |

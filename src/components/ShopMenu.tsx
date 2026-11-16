@@ -106,6 +106,8 @@ type Props = {
   onClose: () => void
   /** Player's money in copper pieces. */
   moneyCp: number
+  /** Infinite wealth (the Endless treasure): everything is affordable and nothing is charged. */
+  endlessWealth?: boolean
   onBuyWeapon: (weapon: ResolvedWeapon) => void
   onBuyArmor: (armor: ResolvedArmor) => void
   /** Hiring pays the first day's wage. */
@@ -136,6 +138,7 @@ export default function ShopMenu({
   open,
   onClose,
   moneyCp,
+  endlessWealth = false,
   onBuyWeapon,
   onBuyArmor,
   onHireSpecialist,
@@ -228,7 +231,7 @@ export default function ShopMenu({
     verb = 'Buy',
     pastVerb = 'Bought',
   ) => {
-    const affordable = cost <= moneyCp
+    const affordable = endlessWealth || cost <= moneyCp
     const reason = restriction ?? (affordable ? null : 'Not enough money')
     if (restriction) {
       return (
@@ -665,7 +668,8 @@ export default function ShopMenu({
       <>
         <p className="shop-section-text">
           They pay {Math.round(sellRate(chaMod) * 100)}% of an item's cost
-          {stock.buys === 'mundane' ? '; no potions or magic items here (only towns buy those)' : ''}.
+          {stock.buys === 'mundane' ? '; no potions or magic items here (only towns buy those)' : ''}. Valuables
+          (gems, jewelry, clothing, furniture, art) fetch 25–60% of their worth, by your Charisma.
         </p>
         <table className="shop-table">
           <thead>
@@ -678,7 +682,7 @@ export default function ShopMenu({
           </thead>
           <tbody>
             {sellables.map((it) => {
-              const price = sellPrice(it.cost, chaMod)
+              const price = it.price ?? sellPrice(it.cost, chaMod)
               const ok = stockBuys(stock, it.magic)
               return (
                 <tr key={it.id}>
@@ -797,7 +801,7 @@ export default function ShopMenu({
       <header className="shop-header">
         <h2 id="shop-title">Shop: {stock.label}</h2>
         <span className="shop-purse">
-          Your money: <strong>{formatMoney(moneyCp)}</strong>
+          Your money: <strong>{endlessWealth ? '∞ (infinite wealth)' : formatMoney(moneyCp)}</strong>
         </span>
         <button type="button" className="shop-close" aria-label="Close shop" onClick={onClose}>
           ×

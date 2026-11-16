@@ -1,0 +1,12 @@
+[
+    {
+        "key": "misty_step",
+        "name": "Misty Step",
+        "levels": {"magic_user_spell_list": 2},
+        "range": "self",
+        "target": "self",
+        "duration": "instantaneous",
+        "effects": [],
+        "description": "The caster dissolves into silvery mist and reforms a short way off, in a place they can see. In a dungeon: move at once to an explored room 1 room away, without spending the turn."
+    }
+]

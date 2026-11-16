@@ -20,7 +20,7 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
 
 function readAdventure(v: unknown): Adventure | null {
   if (!isObject(v)) return null
-  const { id, type, threat, threatChoice, heroLevel, startedAt, cityId } = v
+  const { id, type, threat, threatChoice, heroLevel, startedAt, cityId, dungeonId } = v
   const plot = type === 'urban' ? readPlot(v.plot) : null
   const scenes = type === 'urban' ? readScenes(v.scenes) : null
   if (typeof id !== 'string' || !isAdventureType(type)) return null
@@ -35,6 +35,7 @@ function readAdventure(v: unknown): Adventure | null {
     heroLevel,
     startedAt,
     ...(typeof cityId === 'string' ? { cityId } : {}),
+    ...(type === 'dungeon' && typeof dungeonId === 'string' ? { dungeonId } : {}),
     ...(plot ? { plot } : {}),
     ...(scenes ? { scenes } : {}),
   }

@@ -47,7 +47,8 @@ NPCs (**generated with UNE**, user decision 2026-11-13): the user's purchased PD
 Emulator* (rev., Conjecture Games, © Zach Best) is in `ref/` (gitignored). **UNE is copyrighted like SH/Mythic.**
 - **Word tables:** the user chose a **private transcription** at `ref/une/une.json` (gitignored, loaded at
   startup if present by `src/data/uneTables.ts`, `uneTables()` / `uneTablesOrigin()`). Otherwise the committed
-  **original placeholder** `src/data/une/placeholder.json` is used, and the NPC list says so. Format:
+  **original tables** `src/data/une/placeholder.json` are used (full size, our own words; written by Claude at
+  the user's request 2026-11-16, replacing the 20-entry placeholder), and the NPC list says so. Format:
   `src/data/une/README.md`. ⚠ **A build made on the user's machine bundles the private tables. A public
   release must be built without `ref/une/`.** Dice ranges (Tables 3 and 6) are mechanics, in code.
 - Pure rules: `src/rules/une.ts` (`resolveUneTables`, `generateProfile`, `rollMotivations` with the
@@ -75,7 +76,7 @@ Status: **Character sheet form done** (`src/components/CharacterSheet.tsx`), wit
 community Scarlet Heroes sheet (polyhedralnonsense.com). Ability mods are auto-calculated by
 `src/rules/abilityModifiers.ts`, and a toggle switches between the SH and BFRPG tables. The sheet autosaves (see Persistence).
 
-Class data: `classes/ScarletHeroesClass.json` is **user-authored** (keyed by `class_name`). It is loaded via
+Class data: `classes/classes.json` is **user-authored** (keyed by `class_name`). It is loaded via
 `src/rules/classes.ts`. Confirmed with the user:
 - max HP = initial_HP + HP_gain × **(level − 1)** + CON mod (0 if there is no CON score)
 - attack bonus = floor(attack_bonus + attack_bonus_gain × **(level − 1)**)
@@ -286,6 +287,10 @@ Potions (Shop → Potions; `items/potion/*.json`; logic is in `src/rules/potions
 - **Healing rule (user decision): roll the dice and read the TOTAL through the SH damage table**
   (`rules/healing.ts`, `shDamagePoints`): 1d6+1 → 2–5 heals 1 HP, 6–7 heals 2 HP. HP is capped at max. A
   healing potion needs current HP filled in (otherwise nothing is used). Dice: `rollDice()` in `dice.ts`.
+  **Healing is "reverse damage" (user, 2026-11-16): every healing roll goes through the same table**, including
+  the "all but 1d4" of full healing (*heal*): the HP left unhealed is the table value (1 → 0, 2–4 → 1). Checked
+  2026-11-16: potions, spells, first aid, regeneration all use `shDamagePoints`; the after-fight quick heal (flat
+  2 HP, no dice) and rests (full HP) roll nothing.
 - Owned potions: `character.potions: {id, key}[]`, listed in the Gear box under "Potions" (Drink / ×), with
   the last roll's log line. Weight counts.
 - **Stat mechanics (user decision: "reflect the bonus stat"):** `bonus_AC` (invulnerable +2), `attack`,
@@ -469,10 +474,10 @@ the BFRPG credit).
   converter; all 293 have one); urban foes in `foes.json`. `<MonsterToken token size?>` (pixelated scaling, falls back
   to the default if the file is missing) **replaces the small icon in the combat window**. **Monster sheet:** hovering
   or right-clicking a monster's name there opens `monsterInfo(m)` (stat block, specials, shortened description, the
-  token at 64 px; `ItemInfo.token`). The tiles come from the DCSS pack, still **`temp`** (see Licensing).
+  token at 64 px; `ItemInfo.token`). The tiles come from the DCSS pack, **approved** (see Licensing).
 - **Hero tokens (user, 2026-11-15): each class has a token** for the battle map: optional `token` in
-  `classes/ScarletHeroesClass.json` (validated with `isTokenPath`, helpers in `src/rules/tokens.ts`); without a
-  class or token, `DEFAULT_HERO_TOKEN` (`dcss_tiles/monster/human_new.png`). Claude's picks (DCSS, `temp`):
+  `classes/classes.json` (validated with `isTokenPath`, helpers in `src/rules/tokens.ts`); without a
+  class or token, `DEFAULT_HERO_TOKEN` (`dcss_tiles/monster/human_new.png`). Claude's picks (DCSS):
   Fighter `unique/terence_new`, Cleric `unique/edmund_new` (flail), Magic User `unique/kirke_new` (staff; the
   urban Sorcerer already uses `wizard.png`), Thief `unique/sonja_new`. Carried as `HeroCombatant.token`
   (missing in older saved fights → default). The map draws every token as a PNG (hero: blue frame; enemies: red);
@@ -602,8 +607,9 @@ non-numeric stat). See `traits/README.md`.
   (`heroClass`) to the shop, info windows and the weapons tray. Other class stats still use the raw class.
 - Per-level bonuses are multiplied by the trait's level. One-time bonuses apply once at level ≥ 1.
 - Buying a trait or raising its level costs 1 trait point.
-- **Stat points (user, 2026-11-15):** a trait point can be traded for **2 stat points** ("+2 stat points"
-  next to Stat Points in the Traits box; × trades back while both are unspent). Ability scores are no
+- **Stat points (user, 2026-11-15; nerfed 2026-11-16):** a trait point can be traded for **1 stat point**
+  (was 2; `STAT_POINTS_PER_TRAIT_POINT`), **only for heroes of level 3+** (user, 2026-11-16;
+  `MIN_LEVEL_TO_TRADE`; trading back stays allowed at any level) ("+1 stat point" next to Stat Points in the Traits box; × trades back while both are unspent). Ability scores are no
   longer typed on the sheet: they come from character creation, and **only a stat point raises one**
   (▲ beside the score, 1 point = +1). Claude's defaults: a raise can't go above 18 (the modifier tables end
   there); ▼ undoes a stat-point raise only (refunds the point). The character stores `statPointTraits`
@@ -665,11 +671,11 @@ This is **identical to BFRPG's table**, so the toggle currently changes nothing 
   sources (license stated on the source page; CC0 so far: Dungeon Crawl Stone Soup tiles, Kenney Tiny Town /
   Roguelike Characters / Scribble Dungeons, pixel32 world hex). Each folder keeps its license file. The
   manifest `public/assets/packs.json` (`{key, name, author, source, license, licenseUrl, status}`, rules in
-  `src/rules/assetPacks.ts`) marks every pack **`temp`: usable now, must not ship. Only the user sets
+  `src/rules/assetPacks.ts`) marks each pack **`temp` (usable now, must not ship) or `approved`. Only the user sets
   `"approved"`, after checking the license by hand.** `yarn check-assets` fails while any pack is temp (run it
   before a public release). A test checks the manifest matches the folders. Links for the user's review:
   `asset_link.txt` (repo root, gitignored). A new pack: add the folder, its license file, a manifest entry
-  (`temp`) and its links in `asset_link.txt`.
+  (`temp`) and its links in `asset_link.txt`. **All 5 current packs: `approved` by the user (2026-11-16).**
 
 - BFRPG text and data are **CC BY-SA 4.0**. We may embed them in the app, but we must give attribution and
   share-alike any derived *text or data* files.
@@ -884,8 +890,7 @@ Read **each damage die individually**:
     running adventure and all cities (no XP). Nothing type-specific is played yet.
   - **A successful urban adventure also gives a G(x) treasure, x = hero level, G1–G10** (user, 2026-11-15;
     `urbanTreasureReward`, clamped to G1–G10; level = the hero's level when Complete is pressed, before the
-    +1 XP: Claude's reading, confirmed by the user). Until the G tables exist, the code goes into the end log ("Treasure gained: G3.")
-    and a line is appended to the sheet's Treasure notes for the player to resolve.
+    +1 XP: Claude's reading, confirmed by the user). The G treasure is rolled and given to the hero; the end log shows what it was (see "Treasure").
   - State transitions are pure in `adventure.ts`: `AdventureState = {current, cities, currentCityId,
     mustLeave, lastLog}`, `currentCity`, `findCity`, `startProblem`, `beginAdventure`, `changeHeat`,
     `finishAdventure(state, {completed, destination?})` (the provider pre-draws the random number so a
@@ -996,6 +1001,10 @@ Read **each damage die individually**:
   - **Food check:** if the hero's food won't last the journey, **warn** them. If they go anyway, they move
     along the path **until the food runs out and stop at that hex**, then choose: **stay there to find food**
     (forage / hunt / fish) **or continue and face hunger** (1d6 per day, SH damage table).
+  - **Resting in the wilderness** (user, 2026-11-16): outside a town the hero can **rest: 1 full day and
+    1 extra food (2 food in all)**; it is a full rest (HP to max, spells readied: `HeroActions.rest()`). The
+    button needs 2 food (Claude's choice: no resting while starving). `WILD_REST_DAYS` / `WILD_REST_FOOD` in
+    `travel.ts`, button in `JourneyPanel`.
   - **Terrain modifiers** (user accepted Claude's proposal): plains 0; forest, hills, desert **−17**;
     mountains, jungle, swamp and every snowy terrain **−33** (store on each terrain in `terrain/terrains.json`).
   - **Minimum pace: 0.25 hexes per day** (user).
@@ -1067,8 +1076,8 @@ Read **each damage die individually**:
 - **Hex display (user, 2026-11-15):** each hex shows icons **stacked bottom to top: terrain icon → feature
   icon → token** (the hero's token on top). Every terrain gets an icon (`icon` in `terrains.json`, credited in
   that folder's `CREDITS.md`).
-  - **Terrain icons come from the `pixel32_world_hex` pack** (user; `public/assets/`, CC0, still `temp` until
-    the user approves it). The pack is two sprite sheets (`f32.png`, `f32-xt.png`): implementation needs a
+  - **Terrain icons come from the `pixel32_world_hex` pack** (user; `public/assets/`, CC0, approved by
+    the user 2026-11-16). The pack is two sprite sheets (`f32.png`, `f32-xt.png`): implementation needs a
     sprite map (terrain → sheet + rectangle). It has boreal / temperate / rain forest, snow, tundra, hills,
     grassland, plains, desert, marsh, wetland, mountains (green, snowy, sandy), water, settlement / town /
     city. Gaps (jungle hills / mountains, scrub) get the nearest sprite until the user decides.
@@ -1204,6 +1213,9 @@ Read **each damage die individually**:
     - **Ship passage has no stash** (user): the hero carries only their own inventory.
     - **Placeholder events:** Claude writes original entries for the committed placeholder (user), at
       implementation time; same structure and effect codes as the private file.
+      **Rewritten 2026-11-16 (user):** 108 new original event names; each table keeps the private table's set
+      of mechanics, shuffled to other d12 slots within the same table (so hull damage stays at sea, thirst in
+      dry lands). Built by a one-off script; no book wording.
 - **Features (user, 2026-11-15):** **5 types: ruin, natural, structure, settlement, dungeon** (dungeon is its own
   feature in SH; the hills event "tunnel to a dungeon" places one).
   - **Clicking a hex that has a feature pops up a menu** with the interactions the player can have with it:
@@ -1223,7 +1235,7 @@ Read **each damage die individually**:
     5. **2 Encounters.**
     6. **C1 treasure** (the **second most likely** result).
     7. **C4 treasure.**
-    - The C and H tables are still **[ASK USER]** (see Treasure categories).
+    - The C and H tables: built (see "Treasure").
     - **Weights (user accepted Claude's d20 table):** 1–7 flavor (35 %), 8–11 C1 (20 %), 12–14 traps (15 %),
       15–16 encounter + H2 (10 %), 17–18 two encounters (10 %), 19 encounter + H5 (5 %), 20 C4 (5 %).
     - **Encounter + hoard:** the monster's HD cap is **T + 3**, as for every wilderness encounter (user). If no eligible monster can carry H2 / H5 (existing hoard rule: H(HD−3)…H(HD), HD
@@ -1387,6 +1399,306 @@ Read **each damage die individually**:
   (user). **Still open:** the dungeon flavor set (with the dungeon
   design); treasure (separate agent); placeholder events (at implementation).
 
+### Dungeon adventures (user design, 2026-11-15/16; **built 2026-11-16**)
+**Build (2026-11-16).** Rules (pure, tested in `src/rules/dungeon.test.ts`): `dungeonData.ts` (data types and
+checks), `dungeon.ts` (state, creation rolls, slot-grid layout, wings, levels, secret rooms, collapse, goal roll,
+XP), `dungeonContents.ts` (room type and decor, contents rolls, encounter table and "N HD worth", roles, special
+abilities, unique boss, treasure, hazards, features), `dungeonTurns.ts` (the expedition: turns, wandering checks,
+explore / move / search / first aid / take / leave, hazards, encounters), `dungeonBattleMap.ts` (a room's battle
+map). Data: `dungeon/` (README) and `src/data/dungeonData.ts` (private denizens or the placeholder). State:
+`DungeonProvider` / `useDungeons()`, save slot `dungeons` (`src/storage/dungeonSave.ts`, version 1; reset in
+`newGame()`); `Adventure.dungeonId`; world `Feature.complete`. UI: `DungeonView.tsx` in the location tab (named
+"Dungeon"); `FeatureHere` "Go into the dungeon" creates or resumes the dungeon; the Adventure line sends the
+player to the Dungeon tab to leave. Hero actions added: `spendSpell`, `canSpendSpell`, `addScroll`, `heal`.
+Battle maps can carry art (`BattleMap.art`: floor, wall, decor sprites); `CombatWindow` takes a `presetMap`.
+**Claude's choices made while building (confirm or change):**
+- Dungeon treasure only comes from the room's treasure roll: spawned denizens carry nothing of their own; the
+  "foes' own hoard" result (9–12) gives the encounter one hoard, the highest H its strongest member can carry.
+- The basic-type role fills minion slots (an encounter naming minions picks basic or minion).
+- The 5 % common-group special-ability roll gives 1d6−2 abilities, **at least 1**; the group's first kind of
+  foe gets them.
+- Special abilities change stats where they can at spawn (damage die step, extra attacks, +2 AC, morale 12,
+  one spell, valuables, WIS/INT for the thrall); the others are listed on the monster for the DM (combat
+  doesn't run them yet). Disguised / Unseen foes: a perception check (WIS) before the fight, a failure gives
+  them the surprise round.
+- Lethal hazards: Defy Death or perish (death sets HP 0 and ends the expedition; the full death scene is with
+  the disease rule, not built). A lost fight ends the expedition (no XP).
+- "Every role at least once": when the rooms left are fewer than the denizen types with roles never met, those
+  roles turn up (one type per room; the last room takes all; with the unique boss they join its guard).
+- Leaving by Teleport / Word of Recall moves the hero to the nearest known settlement on the world map.
+- A dungeon is entered only from its world-map feature (the New adventure menu no longer starts dungeons).
+- **Sources:** the user describes the procedure; the SH Quickstart (`ref/sh/ScarletHeroesQuickstart031614.pdf`)
+  is **reference only** (user). Combine the two where possible, and ask before borrowing a Quickstart rule.
+- **Where it is played:** in its own map tab, **"Dungeon"**, like the world map. It is a **plain square grid**
+  for simplicity (user). (Built as the location tab, labelled "Dungeon"; NPCs there are kept per dungeon,
+  `dungeon:<dungeon id>`.)
+- **Step 1, on entering a dungeon, roll its type** (user): **d10 picks the category** (Cavern 1–2,
+  Habitation 3–4, Fortress 5–6, Temple 7–8, Academy 9–10) and **d12 picks the type** in that column
+  (12 per category). **Types are mainly flavor text** (user).
+- **Step 2, roll its size** (user) from the same table, **with the exact formulas** (user): a d12 picks
+  one of 12 size rows. Most rows give one formula for the number of locations (`1d6`, `2d6`, `3d6`,
+  `1d10+5`, `1d10+10`, `1d12+10`, `1d20`, `2d12`, `2d20`, `1d100`). Two rows split the dungeon into
+  **parts**: "2 parts of 3d6 locations each" and "1d6 parts of 1d20 locations each".
+  - **Size is a separate d12 roll**, not the type's row (user). Each part's size is rolled on its own (Claude).
+  - **A part is a different wing of the dungeon** (user).
+  - **1 location is a valid small dungeon** (user): no minimum beyond what the dice give.
+- **Data (licensing):** **keep SH's 5 categories, but use our own lists of dungeon types and rooms**
+  (user, 2026-11-15). Ours: `dungeon/category/`, `dungeon/type/` (12 original types per category) and
+  `dungeon/room/` (20 original rooms per category, with decor), documented in `dungeon/README.md`. The user's transcription of the book's table stays private in `ref/sh/dungeon_types.json`
+  (gitignored), for reference only; the size formulas (dice expressions) come from it.
+- **Rooms: when the hero first enters a room, say which room it is** (user): pick a room **from the
+  dungeon's category** (a die the size of its list). Rooms may repeat (Claude).
+- **Where the next room is** (user): **when the hero has dealt with a room's hazard and encounter, roll 1d10.**
+  **1–8 = a compass direction, clockwise from NW: 1 NW, 2 N, 3 NE, 4 E, 5 SE, 6 S, 7 SW, 8 W** (north is up).
+  **9–10 = the direction that keeps the dungeon most compact** (smallest spread on both x and y). (Claude:
+  the free neighbour that gives the smallest bounding box, area first then width + height; ties at random.)
+  - **If an explored room is already there: connect it to this room, then roll a new direction, or add
+    stairs to another level** (user). **A fixed chance of stairs, otherwise reroll** (user): Claude's
+    number, **1 in 6** (confirm). **Up or down depends on the dungeon type** (a tower goes up, a cave goes
+    down, …): each type in `dungeon/dungeon_types.json` has `stairs: up | down | either` (Claude filled it
+    in, user approved the scheme; `either` = 50/50 each time).
+  - **The hero can choose to explore from an earlier room**, not only the newest one (user). (Claude: the
+    hero must be in that room; the direction roll is made from it.)
+  - **Generation stops when the rolled number of locations is reached** (user) (plus secret rooms).
+  - **Each wing is its own level** (user).
+  - **Extra levels made by stairs belong to their wing** (user). **When a wing's room quota is used up, a
+    stairs to the next wing is created** (user) (Claude: in the wing's last room).
+  - **A room is several squares (at most 4 × 4), joined by corridors** on the dungeon map (user). **Slot
+    grid** (Claude's proposal, accepted by the user): one room per slot, so the direction roll and the
+    compactness rule work on slots; each room is a random rectangle **2–4 × 2–4 squares (2 minimum, user)**
+    inside its 4 × 4 slot, with a 1-square gap between slots for corridors (a 5-square pitch). Diagonal
+    neighbours connect by a corridor that bends once.
+  - **A dungeon-map square is 25' × 25'** (user), i.e. **5 × 5 battle-map squares** (5' each).
+  - **A fight in a room uses a battle map generated from the room's shape** (user): the room scaled ×5
+    (a 4 × 4 room → 20 × 20 battle squares), its corridor openings, walls outside.
+  - **Rooms are furnished by their room type with sprites from `public/assets/`** (user), on the dungeon map
+    and the battle map. Claude's proposal (**accepted by the user**; sprites picked per room when built;
+    packs approved 2026-11-16): each entry in `dungeon/rooms.json` gets a `decor` list
+    `{sprite, terrain, count}`; `sprite` is a path under `public/assets/` (mostly the DCSS tiles: altars,
+    statues, fountains, chests, sarcophagi, traps, floors and walls), `terrain` is the battle-map terrain the
+    object makes (`heavy_cover` for a statue, `partial_cover` for a table, `difficult` for rubble, `wall`,
+    water, or none). Floor and wall tiles follow the dungeon category.
+  - **The map stores levels**; the player switches the shown level with buttons, **like The Sims 4's floor
+    buttons** (user).
+- **Room contents** (user's book; private transcription `ref/sh/dungeon_room_content.json`). On first entry,
+  **four separate d10 rolls, in order**: encounter, treasure, hazard, feature.
+  - **Encounter: yes on 8–10.**
+  - **Treasure: hidden on 8–9, visible on 10; +3 to the roll if there is an encounter.** Hidden treasure is
+    found by searching (the extra turn).
+  - **Hazard: yes on 10; +3 to the roll if there is treasure but no encounter.**
+  - **Feature: yes on 9–10; +1 to the roll if there is no encounter, treasure or hazard.**
+  - **Encounter found (3d6):** 3: a minion or civilian willing to help the hero. 4–5: an unusual foe from
+    the bestiary's tables (Claude, confirm: **this is where the terrain monsters come in**, about 4 % of
+    encounters).
+    6–8: 1d4+T HD worth of minions or civilians, maybe one elite. 9–12: 2d4+T HD of minions and elites.
+    13–15: 1d6+T HD of minions and elites, 50 % chance of T HD of guard beasts or allies. 16–17: 2d4 HD of
+    minions plus 2T HD of elites, mages or bosses. 18: a boss of T+3 HD, 50 % chance of a guard of 3d6 HD of
+    minions, elites and mages. Wandering encounters use this table too, without treasure.
+  - **Treasure found (3d6):** 3: actually a hazard (roll it). 4–5: M1 in coins, furnishings or items. 6–8:
+    no encounter treasure, M2 in room contents. 9–12: the encounter's own treasure (no encounter: M1).
+    13–15: a tenth of the place's C trove. 16–17: a quarter of the dungeon's C trove; if there is no
+    encounter, roll for one again. 18: a full C trove, which takes 1d6 turns to gather (wandering checks).
+  - **Hazard found (d8), save or:** 1 entry trap, Td4; 2 environmental, Td4; 3 decrepit structure, Td6 and
+    leave the room; 4 triggered, Td6 if there is an encounter; 5 dangerous object, Td6; 6 trapped
+    container, Td6 if there is treasure; 7 trapped feature, Td6 if there is a feature; 8 lethal, save or
+    die. Claude's proposal (confirm): save difficulty 9 + ⌊T/2⌋, as for special abilities.
+  - **"N HD worth of foes"** (user): use each monster's **real HD** (its BFRPG stat block, else the generic
+    role table). **Add whole monsters of the named roles while they fit, then fill the rest with generic
+    minions of 1 HD**, so that Σ(monster HD) + number of 1-HD minions = N exactly. (Claude: the roles to
+    add are picked at random among those the result names, and a monster that would overshoot N is not
+    added.)
+  - **Unusual foe (encounter 4–5) = a monster from the hex's terrain** (user), and it gets the special-ability
+    rule (1 in 6 chance of 1d6−2 abilities) (user).
+  - **Hazard saves** (user): difficulty **9 + ⌊T/2⌋**; the app suggests the ability (DEX for traps and
+    collapsing structures, CON for environmental dangers, its pick for the rest) and **the player can change
+    it**. **The hero can always Defy Death** against a failed hazard save, "save or die" included.
+  - **Decrepit structure ("leave the room")** (user): the hero goes **back to the room they came from**; this
+    room counts as **unexplored and must be explored again** (a turn), but **keeps its room type** (not
+    rerolled). **It loses all its contents: it is a dead room now** (user): no encounter, treasure, hazard
+    or feature when re-explored.
+  - **C trove = C*T*** (user): the C table matching the dungeon's threat (Claude: capped at C9).
+  - Treasure codes M1, M2 and C are rolled into loot when taken (see "Treasure").
+  - **Features** (user's book; private transcription `ref/sh/dungeon_features.json`): **nature (d8)**:
+    noncombatant inhabitant, architecture, unusual furnishing, prisoner/victim, dangerous intruder or beast,
+    stolen object, artwork, information. Then **one more roll as needed: a quality (d20) for objects or a
+    motivation (d10) for creatures**. Optional detail: **specific features (d4 group × d10)**: furnishings,
+    architecture and environment, information, creatures. Many entries carry mechanics (a hidden
+    secret door, a collapse, a free surprise on the boss, Td6 × 100 gp of value, snared for 1d4 turns…).
+    - **Our own lists with the book's mechanics** (user): `dungeon/feature/` (8 natures, 20 qualities,
+      10 motivations, 40 specific features; mechanics as `{type, …}`, see `dungeon/README.md`).
+    - **Creature natures roll a motivation, the others a quality; the specific-feature group follows the
+      nature** (Claude's proposal, accepted): furnishing / plunder → furnishings; architecture →
+      architecture; art / knowledge → information; resident / captive / intruder → creatures.
+    - **Non-combatant residents and captives are made with the existing NPC generator; the dangerous
+      intruder is a monster from the hex's terrain** (user).
+    - **A secret room (or a chasm's new place) adds 1 to the rolled size; a secret room can never have
+      another secret room** (user; prevents endless chains). (Claude: the same goes for a chasm's new
+      place, and in those rooms the secret-door / new-place results count as flavor.)
+    - **Collapsed locations become impassable on the grid** (user). (Claude: anything in them is lost.)
+- **Step 3, roll the denizens** (user): the **main kind of monster in the dungeon**, on a **d20 table that is
+  quite thematic**. Each row has a **basic type** and five roles: **minion, elite, boss, mage, civilian**.
+  - **Every denizen type brings all its roles** (user): the dungeon has at least one of each (minion, elite,
+    boss, mage, civilian). Encounters name roles ("2d4 minions plus elites") and the app spawns the matching
+    monster of the dungeon's denizen type. The basic type is the group's name.
+  - The mage column "goes with Academy dungeons" is **only a remark** (user): mages appear in every dungeon.
+  - Some entries are **SH-only monsters** (Shou, Tidespawn, hungry ghosts…) with no BFRPG stat block.
+  - **Civilians are not combatants**; they can become **interactable NPCs** (user). (Claude: the UNE NPC system
+    already stores NPCs per location, `dungeon:<adventure id>`.)
+  - **Small dungeons (size rows 1, 2, 3, i.e. 1d6 / 2d6 / 3d6 locations) have one denizen type; larger ones
+    need more** (user). **The number of denizen types grows with the size**; the user left the numbers to
+    Claude:
+    - size rows 1–3 (1d6 / 2d6 / 3d6): **always 1 type**;
+    - other rows, by the total locations of all wings: **≤ 12 → 1 type, 13–24 → 2, 25+ → 3**;
+    - a repeated d20 result is rerolled (the types are all different).
+  - **Every role of every rolled denizen type appears at least once in the dungeon** (user): basic, minion,
+    elite, boss, mage and civilian. How they are placed is decided with the encounter rules.
+  - **Other monsters can appear by the current terrain** (the hex's terrain, `terrains.ts` / Wizardawn spawn
+    data), **rarer than the denizens** (user). How rare: **open, decided with the encounter rules** (user).
+  - **Monster stats** (user): **SH-only monsters are substituted with the corresponding BFRPG monster, or
+    removed**, using the SH common-monster list as the reference. Mapping is done basic type by basic type.
+    Note: our BFRPG data has **no human, dwarf or elf entries**; the urban foes (`urban/foe/foes.json`:
+    rabble, thug, soldier, veteran, brute, sorcerer, tank, elite slayer; some scale with T) are the only human
+    stat blocks so far.
+  - **AC conversion (user, applies to every SH stat):** SH uses descending AC; **our AC = 20 − SH AC**
+    (SH AC 5 → 15).
+  - **Stats for unique or unstatted foes** (user's book, d6 table; AC already converted; T = threat):
+
+    | Role | HD | AC | Atk | Dmg | MV | ML | Notes |
+    |---|---|---|---|---|---|---|---|
+    | Vermin | 1 | 13 | +1 | 1d4 | 30' | 7 | |
+    | Minion | 1 | 13 | +1 | 1d6 | 30' | 8 | |
+    | Beast | T | 14 | +T | 1d6 / 1d6 | 40' | 8 | two attacks |
+    | Elite | T | 15 | +T | 1d10 | 30' | 10 | |
+    | Mage | T | 13 | +1 | 1d6 | 30' | 8 | as Minion except HD; casts **1d4+1 spells** |
+    | Boss | T+3 | 15 | +T+3 | 2d8 | 30' | 10 | as Elite except HD, Atk, Dmg |
+
+    - **The basic type is a role too; with no stat block available it uses the Vermin stats** (user).
+    - **Beast is its own category** (user), not a denizen column: encounters can add one ("the minion calls
+      a beast to help" → a Beast joins the combat).
+    - **A matching BFRPG stat block wins over this table** (user); the table is for foes we have no stats for.
+    - **Skill bonus and mage spells: as in urban adventures** (user). Spells: `rollFoeSpells` with the
+      caster class's slots at caster level = hero level (`urbanFight.ts`), not SH's "1d4+1 spells".
+      Skill bonus by the closest urban foe (confirmed by the user): Vermin 0, Minion 1, Beast 1, Elite 2,
+      Mage 2, Boss 3.
+  - **Special abilities** (user): **only unique creatures or novel foes have them: 1 in 6 chance of 1d6−2
+    abilities** from a d20 table. **A common enemy group also gets them on a rare 5 % chance, rolled once per
+    group** (user). Private transcription: `ref/sh/special_abilities.json` (gitignored; 20 `{key, name,
+    text}`). They go into the monster's existing `special` list. Conversions: "AC 2 points better" = +2 AC;
+    "100 × T gp" = 10 000 × T cp.
+    - **Unique creatures are their own category, tied to the campaign's narrative** (user): not "any foe
+      without a BFRPG stat block". Not designed yet.
+    - **Save difficulty for abilities = 9 + ⌊T/2⌋** (user; the urban challenge DC).
+    - **Spell-like ability and Unholy: the monster has 1 random spell**, of a random level no higher than a
+      caster of the hero's level can cast (user). **Spell-like draws from the Magic-User list, Unholy from
+      the Cleric list** (user).
+    - **Masquerade and invisibility: the hero rolls a perception check (WIS + best fitting trait, difficulty
+      9 + ⌊T/2⌋); on a failure the monster ambushes** (one free combat round) (user).
+    - **Spreads disease** (user): on a failed save the hero gets a **sick debuff with a 3d6-day deadline**.
+      **When the days run out the hero dies and the campaign ends.** To cure it the hero must reach **at least
+      a town** (town or metropolis) within the time and pay **200 gp (20 000 cp)**. It is a new status (not the
+      wilderness `sick`, which wears off by itself) **with the same penalties as `sick`** until cured (user).
+      **The *Cure Disease* spell (or its scroll) also cures it** (user). **Death by disease shows a death
+      scene and prompts the player to create a new character** (user).
+    - **Enslaving: on a failed mental save the hero loses a turn** (user). **WIS or INT is fixed per monster
+      when it spawns** (user).
+  - Private transcription: `ref/sh/dungeon_denizens.json` (gitignored; 20 rows `{type, minion, elite, boss,
+    mage, civilian}`).
+  - **Role monsters are picked by average HD, not from the list (user, 2026-11-16).** The list still gives the
+    denizen types, their names and the role names (civilians, the generic-stat fallbacks). The average HD of the
+    list's known BFRPG monsters per role became `avg_hd` in `dungeon/role/roles.json`: **basic 1.43, minion 1.5,
+    elite 3.25, boss 5.33** (from the private list; mage 3.0 from one monster, civilian none). **When a dungeon
+    is created, each denizen role with an `avg_hd` gets one BFRPG monster with HD avg_hd − 1 … avg_hd + 1**
+    (whole HD; "1/2" counts as 1), **the hex's terrain monsters first**, else any monster, weighted by
+    frequency, not repeating a monster within the denizen when another fits (`pickRoleMonsters` in
+    `dungeon.ts`; stored as `DungeonState.roleMonsters`, logged at creation; the monster shows under its own
+    name). So basic and minion are HD 1–2, elite 3–4, boss 5–6.
+    - **Mage keeps the generic caster stats for now** (user, 2026-11-16): no `avg_hd`, because a picked
+      BFRPG monster would lose the spellcasting. Add `avg_hd` to the mage row to change that.
+    - Dungeons saved before this have no `roleMonsters` and keep the list's monster keys.
+    - **Any monster may fill a role, animals included** (user, 2026-11-16: a pony or mule can be a minion; no
+      filter).
+- **Step 4, the dungeon's threat T** (user): roll **2d6 on the threat-adjustment table** (L = the hero's
+  level; replaces "T = hero level for now" from the wilderness notes):
+
+  | 2d6 | T |
+  |---|---|
+  | 2 | L + (1d4 − 1d4), min 1 (`rollThreatOptions`' random option) |
+  | 3 | L − 1, min 1 (its dangers were overblown) |
+  | 4 | L, but **after half the locations are explored T rises by 1d4** (a hidden power) |
+  | 5 | L on the first expedition; **every later expedition is at T + 1d4** (they sent for help) |
+  | 6–10 | L |
+  | 11–12 | L + 1d4 + 2 (much worse than expected) |
+
+  - **The dungeon's T is fixed when it is first entered** (user): it is stored on the dungeon and **does not
+    follow the hero's level** later (entered at level 3 → T 3; back at level 10 → still T 3, or T 3 + 1d4
+    on row 5).
+  - Row 5: **the 1d4 is rolled once**, at the second expedition; **every later expedition uses that same
+    T + 1d4** (user).
+  - Row 4: "half the locations" counts **all wings together** (user). The rise is permanent (stored).
+  - **T is visible to the player** (user).
+- **Dungeons persist** (user): the hero can leave and come back, so the dungeon's information and layout
+  (type, size, wings, denizens, T, map, what was explored) are kept, tied to its world-map hex.
+  **Each expedition is its own adventure** (user); the Defy Death die resets.
+- **Dungeon XP is by rooms explored, about 10 rooms = 1 XP** (user, 2026-11-16; replaces the flat +1 XP per
+  completed adventure for dungeons). **A small dungeon (< 10 rooms) fully explored gives 1 XP; 19 rooms
+  also give 1 XP** (user). Claude's reading (confirm): the dungeon counts its explored rooms across all
+  expeditions; XP earned so far = ⌊explored ÷ 10⌋, or 1 if the dungeon is fully explored and that is 0.
+  Each expedition awards the difference from what was already given. **Confirmed by the user:** explored
+  rooms carry over between expeditions (7 rooms and leaving = 0 XP now, the 7 count next time).
+  **XP is paid when the hero leaves the dungeon alive, however they leave** (walking out, teleport, word of
+  recall) (user).
+- **A fully explored dungeon is marked complete on the world map** (user).
+- **Goal hook (built, user asked to leave it abstract):** `DungeonState.goal = {goal, roomId, absent}` with
+  `goal: {kind: 'unique_boss'} | {kind: 'quest', id, label}`. A future quest system sets a `quest` goal; the
+  goal roll then marks the room (`contents.goal`) instead of placing the unique boss.
+- **Dungeon goals (user, side note; build later, with a quest system):** a dungeon can have a goal (kill
+  the villain, find a MacGuffin). **On exploring each room, roll 1d20: on a 20 the goal is in that room.**
+  **Once half the dungeon's rooms are explored, add a cumulative +1 for each room explored after the
+  halfway point.** **Reaching the last room without finding it: roll 1d2; 1 = the goal isn't in this
+  dungeon, 2 = it is in this last room.**
+- **Unique boss (user, 2026-11-16):** each dungeon has **a chance of a unique creature, the dungeon's boss**:
+  a **monster from the hex's terrain with HD from T+3 to T+5**, guarded by **3d6 HD worth of minions, elites
+  and mages** (the "N HD worth" rule). It **always carries the maximum treasure type it can carry**.
+  - **In a dungeon without a goal, the unique encounter is the goal**: the goal's d20 roll (with the
+    halfway bonus and the last-room 1d2) is made **before** the room's contents; **on a hit the unique
+    encounter replaces all the room's other contents**.
+  - **Treasure: always present (100 %), the highest H it can carry** (user). (Claude: which H a monster can
+    carry is set when the treasure tables are built; likely Hn with n by HD, capped at H11.)
+  - **No terrain monster with HD T+3 … T+5 → a generic Boss** (the role table) **with the special-ability
+    roll** (user).
+  - **A dungeon with a goal has no unique boss** (user).
+  - **Unique bosses get the special-ability roll** (1 in 6 chance of 1d6−2 abilities) (user).
+  - **The chance is the goal roll itself** (user): every dungeon without a goal rolls for its unique boss
+    room by room (d20, 20 hits, cumulative +1 per room after the halfway point, then the last-room 1d2).
+    Large dungeons almost always end up with one; small ones often don't (the last-room 1d2 decides).
+- **Exploration is played in turns of about 10 minutes** (user), tied to the world clock (Claude: the
+  world's `day` is already fractional, so a turn adds 1/144 day). **In one turn the hero does one of:**
+  1. **explore a new room**;
+  2. **go back through at most 2 explored rooms**;
+  3. **first aid: heals as a potion of healing** (the `healing` effect, 1d6+1 through the damage table),
+     **once after each fight** (user).
+  - **Exploring a room includes dealing with what is in it** (traps, encounters, features) in that same turn
+    (user). **Searching a room for hidden treasure takes 1 more turn** (user).
+  - **Traps and hazards trigger only once, when the room is first explored** (user).
+  - **Leaving: the hero must backtrack to the entrance** (2 explored rooms per turn, with the usual
+    wandering checks) (user), **or escape with a *Teleport* or *Word of Recall* spell or scroll to the nearest
+    settlement**, if they have one (user).
+  - **Moving by magic inside the dungeon: go at once to an explored room without spending the turn's
+    action; it uses a spell slot (or the scroll)** (user):
+    - ***Misty Step*: range 1 room; a new spell, Magic-User list only, level 2** (user; Claude's level and
+      range, accepted). **Added** in `spells/extra_spells.json` (BFRPG has none; own description);
+    - ***Dimension Door*: range 2 rooms** (user);
+    - ***Teleport***: any explored room (Claude's suggestion, accepted), besides escaping to the nearest
+      settlement (user).
+- **End-of-turn check for wandering encounters** (user): **roll 1d6; on a 1 an encounter happens.** How often
+  the check is made depends on the dungeon's **noisiness**: an active dungeon checks after every turn, a
+  quieter one every 3 or even 6 turns.
+  - **Noisiness = the number of turns between checks, 1–6 on a bell curve, mostly 2–4** (user). Claude's
+    curve: **⌊2d6 ÷ 2⌋**, rolled once when the dungeon is created and kept: 1 → 8 %, 2 → 19 %, 3 → 31 %,
+    4 → 25 %, 5 → 14 %, 6 → 3 % (2–4 = 75 %).
+  - **Wandering encounters use the same encounter table as room encounters** (to be described), but **never
+    give treasure** (user).
+
 ### Urban adventure plots (user rules, 2026-11-13; **built 2026-11-14**, scenes not yet)
 - **Flow: draw plot → draw scenes → resolve scenes → update result.** Plots and scenes are **separate objects**.
   The plot is drawn **once**, at random (one of **8 main plots**), when an urban adventure is created, to set up
@@ -1546,8 +1858,8 @@ Read **each damage die individually**:
     bonus, damage, morale, skill, move) may use T (Brute HD T+2, Swarm HD 2T…). `foeMonster` turns a foe into a
     monster at T (one attack option `"1 attack +AB dmg"`); `generateUrbanFight` rolls the counts (min 1) and
     spawns them. The combat window's setup shows the row and a **Generate these foes** button (fight steps pass
-    `threat`). **Claude's defaults, confirm:** foes roll treasure like monsters (from HD, unless a foe sets
-    `treasure`).
+    `threat`). **Urban foes carry no treasure** (user, 2026-11-16): the hero is rewarded with the G treasure
+    of a completed urban adventure.
   - **The Sorcerer is a spellcaster (user, 2026-11-14): caster level = the hero's level, the spell slots of that
     level, and one random spell of the matching level per slot from the list.** Data: foe `caster_class`
     (`"Magic User"`: its slot table and `spell_list`; Claude's choice of list). `rollFoeSpells`, `spawnFoe`;
@@ -1612,7 +1924,7 @@ Read **each damage die individually**:
   skill names, rules later. **`description`** (user): required text, in the user's own words. **The monster picks one option per action unless stated otherwise**
   (`attack_mode: "all"` for those).
 - **Treasure categories (user):** **G1–G10** NPC treasure, **C1–C9** ruin treasure, **H1–H11** monster hoard
-  (most monsters), **M1–M4** pure money. **The tables are in the book: [ASK USER] when treasure is built.**
+  (most monsters), **M1–M4** pure money. **Built 2026-11-16** from the user's book: see "Treasure".
 - **Monster treasure is rolled when a monster is created** (user, 2026-11-14; `rollMonsterTreasure`, in
   `spawnMonster`, per monster). HD = the hit dice **count** ("3+2" → 3; `hitDiceCount`).
   - **Chance:** HD 1–5: **20%**; higher HD, higher chance, up to 100%. Curve (Claude's): even steps from 20%
@@ -1620,8 +1932,8 @@ Read **each damage die individually**:
   - **Hoard:** uniform in **H(HD − 3)…H(HD)**, within H1–H11; **HD 1–5 at most H3** (the user's "low HD:
     H1 to H3", which with the formula gives HD 4 → H1–H3, HD 5 → H2–H3).
   - **Supreme monsters, HD 25+, are final bosses** (user): they always carry the **Endless** treasure: the
-    hero gains **infinite wealth** (`SUPREME_HD`, `ENDLESS_TREASURE`, `isSupremeMonster`). What infinite wealth
-    does in the app (purse, shop) is **not built yet**: decide with the user when treasure is.
+    hero gains **infinite wealth** (`SUPREME_HD`, `ENDLESS_TREASURE`, `isSupremeMonster`): costs are no longer
+    charged (user, 2026-11-16; see "Treasure").
   - Data `treasure`: absent/`"auto"` → this algorithm (`"endless"` also accepted as a fixed code); `null`/`"none"` → none; a code → always that code
     (Claude's design, e.g. for NPCs with G-treasure). `Monster.treasure` is a `TreasureRule`.
 - Data: `monsters/*.json` (user-entered from their copy; SH is copyrighted), loaded through `ItemSource` like
@@ -1663,6 +1975,12 @@ Read **each damage die individually**:
   **At 0 HP (user): the fight is lost and HP is set to 1**, then the fight's other rules apply.
   In a scene's fight step, won → the step is won; lost → the usual lost-fight rules (DEX save to flee, else
   left for dead / captured), which then set HP (`applyFightLoss`).
+- **After-fight quick heal (user, 2026-11-15):** after each fight (won or lost) the hero may heal **up to 2 HP of
+  the damage suffered in that fight**, never above the HP the fight started with (old wounds can't be quick
+  healed; e.g. 7/10 → takes 1 → 6/10 → heals back to 7/10, not 8). Once per fight, no dice. Button "Catch your
+  breath" on the end screen (`quickHealAmount`, `quickHeal`; `CombatState.startHp`, `quickHealed`).
+  Confirmed by the user: "damage suffered" = start HP − HP at the end (HP healed mid-fight counts against it);
+  on a lost fight, the loss rules that set HP still apply afterwards and override the heal.
 - **Hero snapshot** (`HeroCombatant`, from the sheet via `HeroActionsContext.combatProfile()`): HP (blank →
   max), AC, level, Fray Die, and **one attack per weapons-tray row** (shop weapons: best attack stat, class AB,
   atk + enchantment, class cap, melee effects, trait/specialist roll bonuses; hand-written rows: STR, AB, their
@@ -1716,7 +2034,7 @@ Fights take place on a square grid inside the combat window (made larger). Rules
   scales the squares' pixel size and the tokens with them; the grid keeps its squares. Zoomed-in maps scroll
   inside a frame (max 75% of the window height). The zoom is shared by the setup and fight maps and isn't saved
   (Claude's choices).
-- **Look:** plain coloured squares with the existing monster tokens first; the DCSS tile pack (`temp`)
+- **Look:** plain coloured squares with the existing monster tokens first; the DCSS tile pack (approved)
   may come later.
 - **Claude's defaults while building (not user decisions; change freely):**
   - Cover squares (crates, trees) also **cost double to enter**. Cover counts when it lies on the line between
@@ -1764,6 +2082,54 @@ Fights take place on a square grid inside the combat window (made larger). Rules
   `monsters/spawn/bfrpg_spawn.json`** (merged into monsters at load), so OGL and CC BY-SA content don't mix.
   Details: `docs/reference/wizardawn/SOURCE.md`.
 - Not used yet: encounter level / frequency (for random encounters later), the file's trap and loot lists.
+
+### Treasure (user decisions, 2026-11-16; **built 2026-11-16**)
+Every treasure code the app produces (monster H hoards, urban G rewards, ruin C1/C4/H2/H5, natural features C1
+and "1d3 costly gems", dungeon M1/M2/C×share and the foes' hoards, a feature's valuable object, a gilded
+monster's "valuables worth …", Endless) is **rolled into real loot and put on the sheet** (HeroActions
+`gainTreasure(text)`; it replaced `noteTreasure`). Code: `src/rules/treasure.ts` (tables, codes, troves),
+`valuables.ts`, `magicItems.ts`, `loot.ts` (`applyLoot`), `src/data/treasureData.ts`; UI `TreasureList.tsx` in
+the sheet's Treasure box. The Treasure box text stays as free notes.
+- **SH tables (user's photos `ref/pics/treasure.jpg`, `obejct_worth.jpg`, `magic_item_2.jpg`)**: trove types
+  G1–G10, C1–C9, H1–H11, M1–M4, Object Worth, Type of Magic Item (Lesser d10 / Greater d20), transcribed into the
+  private `ref/sh/treasure.json` (gitignored). Public builds use **our original placeholder**
+  (`src/data/treasure/treasure_placeholder.json`, same format; README there). Coins in the book are gp → cp.
+- **Valuables** (gems, jewelry, clothing, furniture, "art" objects of a set value) are **inventory items** with
+  a value (SH Object Worth table) and a weight; **sold at any shop for 25–60 % of their worth, by Charisma**
+  (user). Claude: linear on the score, CHA 3 → 25 %, 18 → 60 % (`valuableSaleRate`). **Flavor names are our own
+  tables** (user: `treasure/flavor/`), not the book's.
+- **Magic items: SH table picks the category, BFRPG gives the item** (user): Lesser → potion / scroll / Greater;
+  Greater → weapon / armor / wand / ring / misc. Potions → the BFRPG potion table (the app's potions); scrolls →
+  the BFRPG scroll table: **a Magic-User scroll of N spells becomes N app scrolls** (levels from the BFRPG table),
+  Cleric scrolls, protection and cursed scrolls and maps become magic items; weapon / armor → BFRPG magic weapon /
+  armor tables, applied for real (tray row `magic` {atk, dmg}: attack and damage; armor bonus in its AC);
+  wand → BFRPG wands, staves and rods (2d10 / 3d10 charges, a Use button); other magic items keep their BFRPG text
+  (`items/magic/`, generated by `scripts/convert_bfrpg_magic_items.py`) and **their effects are applied by the
+  player**.
+- **Endless treasure (supreme monsters) = infinite wealth** (user): `character.endlessWealth`; the purse shows ∞,
+  every cost is waived (`spendMoney`), the shop shows everything affordable. Coins still count and weigh.
+- **Claude's choices (approved by the user, 2026-11-16: "everything seems fine"):**
+  - A **share of a trove** ("C4 ×1/10"): the trove is rolled whole; coins are scaled, every count is scaled with
+    random rounding.
+  - "Gems **or** jewelry" lines: one of the two, picked once for the line.
+  - SH **"Miscellaneous"**: d% 01–70 a BFRPG miscellaneous item (a form other than a ring: rings are their own
+    Greater result), 71–00 a BFRPG rare item. SH **"Ring"**: a BFRPG miscellaneous effect in ring form (effects
+    that can't be rings are rerolled).
+  - BFRPG **ammunition rows** of the magic weapon table (arrows, quarrels, sling bullets) are rerolled (no
+    ammunition in the app). Weapon names map to the app's weapons (longsword → sword, two-handed sword → greatsword).
+  - **Curses are shown openly** (name and a warning), not hidden until discovered. A cursed weapon's penalty is to
+    attack only (BFRPG); cursed AC 11 armor gives AC 11 whatever its type.
+  - Weights (lb): gem 0, jewelry 0.1, clothing 2, furniture 20, art object 5 (heavy 50); wand 1, staff 4, rod 2,
+    scroll 0.1, ring 0, misc by form (boots 2, cloak 2, crystal ball 5…), rare 2 (flying carpet 20, mirror of
+    imprisonment 50).
+  - **Magic items other than weapons, armor and potions can't be sold** (BFRPG gives them no cost); a magic weapon
+    or armor sells at its base item's cost (towns only). Losing a random item never takes magic weapons or armor;
+    it can take a valuable.
+  - Found magic armor is carried, not worn; a magic weapon takes the first empty tray row. The class's weapon
+    and armor limits still apply when wearing.
+- **Urban-fight foes carry no treasure** (user, 2026-11-16): the reward is the adventure's G treasure.
+- **Magic item effects** (Protection +N, Gauntlets of Ogre Power…) **will be tied to spell effects**, when the
+  user develops them (user, 2026-11-16). Not done either: identifying items.
 
 ### SH solo GM tools (the "virtual GM" — **mostly [ASK USER]**)
 Known shape, from reviews:

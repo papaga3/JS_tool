@@ -146,6 +146,10 @@ export type CombatState = {
   /** Set once half the enemies were dead (everyone has checked morale for it). */
   halfDeadChecked: boolean
   outcome: CombatOutcome | null
+  /** The hero's HP when the fight started (the quick heal's cap); missing in older saves → no quick heal. */
+  startHp?: number
+  /** The after-fight quick heal was taken. */
+  quickHealed?: boolean
   log: string[]
 }
 
@@ -201,6 +205,8 @@ export function startCombat(
     field,
     halfDeadChecked: false,
     outcome: null,
+    startHp: hero.hp,
+    quickHealed: false,
     log: [
       `The fight begins${surprise === 'hero' ? ': you have a surprise round' : surprise === 'enemies' ? ': the enemies surprise you' : ''}.`,
       ...(field ? [`Battle map: ${field.map.width}×${field.map.height}, the nearest enemy ${field.startFeet}' away.`] : []),
@@ -669,6 +675,33 @@ function checkOutcome(s: CombatState): CombatState {
     return { ...s, outcome: 'won', log: [...s.log, `The fight is won${fled ? ` (${fled} fled)` : ''}.`] }
   }
   return s
+}
+
+/** The most HP the after-fight quick heal gives back (user). */
+export const QUICK_HEAL_MAX = 2
+
+/**
+ * After a fight (won or lost), the hero may heal up to 2 HP of the damage suffered **in that fight** (user,
+ * 2026-11-15): never above the HP the fight started with (old wounds aren't healed) nor above max HP.
+ * 0 when the fight isn't over, the heal was taken, or nothing was lost.
+ */
+export function quickHealAmount(s: CombatState): number {
+  if (!s.outcome || s.quickHealed || s.startHp === undefined) return 0
+  const cap = Math.min(s.startHp, s.hero.maxHp)
+  return Math.max(0, Math.min(QUICK_HEAL_MAX, cap - s.hero.hp))
+}
+
+/** Takes the after-fight quick heal (see `quickHealAmount`); no dice. */
+export function quickHeal(s: CombatState): CombatState {
+  const points = quickHealAmount(s)
+  if (points <= 0) return s
+  const hp = s.hero.hp + points
+  return {
+    ...s,
+    hero: { ...s.hero, hp },
+    quickHealed: true,
+    log: [...s.log, `You catch your breath: +${points} HP (${hp}/${s.hero.maxHp}).`],
+  }
 }
 
 /** Checks a Fray Die / damage string is rollable. */

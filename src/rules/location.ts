@@ -16,12 +16,13 @@ export type Location = {
 }
 
 export const cityLocationId = (cityId: string): string => `city:${cityId}`
-export const dungeonLocationId = (adventureId: string): string => `dungeon:${adventureId}`
+/** A dungeon's NPCs stay with the dungeon across expeditions: keyed by the dungeon (else the adventure). */
+export const dungeonLocationId = (dungeonOrAdventureId: string): string => `dungeon:${dungeonOrAdventureId}`
 
 export function currentLocation(state: AdventureState): Location | null {
   const adv = state.current
   if (adv?.type === 'dungeon') {
-    return { id: dungeonLocationId(adv.id), kind: 'dungeon', name: `Dungeon (threat ${adv.threat})` }
+    return { id: dungeonLocationId(adv.dungeonId ?? adv.id), kind: 'dungeon', name: 'Dungeon' }
   }
   const city = (adv?.type === 'urban' && findCity(state, adv.cityId)) || currentCity(state)
   return city ? { id: cityLocationId(city.id), kind: 'city', name: city.name } : null

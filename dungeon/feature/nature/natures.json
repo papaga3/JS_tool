@@ -1,0 +1,10 @@
+[
+  {"key": "resident", "name": "A resident who doesn't fight", "kind": "creature", "group": "creature", "spawn": "npc"},
+  {"key": "architecture", "name": "A part of the building as its makers left it", "kind": "object", "group": "architecture"},
+  {"key": "odd_furnishing", "name": "A strange piece of furniture or equipment that can be moved", "kind": "object", "group": "furnishing"},
+  {"key": "captive", "name": "Someone the denizens hold captive or have hurt", "kind": "creature", "group": "creature", "spawn": "npc"},
+  {"key": "intruder", "name": "A dangerous outsider or animal that got in", "kind": "creature", "group": "creature", "spawn": "terrain_monster"},
+  {"key": "plunder", "name": "Something the denizens carried off from elsewhere", "kind": "object", "group": "furnishing"},
+  {"key": "art", "name": "A work of art, as likely made here as carried in", "kind": "object", "group": "information"},
+  {"key": "knowledge", "name": "A source of knowledge: writing, a carving or loose talk", "kind": "object", "group": "information"}
+]

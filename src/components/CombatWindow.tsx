@@ -20,6 +20,8 @@ import {
   initiativeOrder,
   livingEnemies,
   moveLeft,
+  quickHeal,
+  quickHealAmount,
   setEnemySize,
   setEnemySpellUsed,
   startCombat,
@@ -97,6 +99,8 @@ type Props = {
   startFeet?: number
   /** Who has surprise to begin with (an ambush: the enemies). */
   presetSurprise?: CombatSide | 'none'
+  /** A ready battle map (a dungeon room): used instead of generating one from the terrain. */
+  presetMap?: BattleMap
 }
 
 type Group = {
@@ -158,6 +162,7 @@ export default function CombatWindow({
   presetGroups,
   startFeet,
   presetSurprise = 'none',
+  presetMap,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const heroActions = useHeroActions()
@@ -229,6 +234,22 @@ export default function CombatWindow({
 
   /** Generates a map: rolls the distance (the size follows), lays out the terrain, places everyone. */
   const generate = (terrain: string, list: readonly Group[]): SetupMap => {
+    if (presetMap) {
+      // A dungeon room: 2d6 × 10' as usual, but no farther than the room allows.
+      const roll = startFeet !== undefined ? distanceForFeet(startFeet) : rollStartingDistance()
+      const squares = Math.max(1, Math.min(roll.squares, presetMap.width - 3))
+      const placed = placeCombatants(presetMap, squares, placeables(list))
+      const capped = squares < roll.squares ? ` (the room allows ${squares * SQUARE_FEET}')` : ''
+      return {
+        map: placed.map,
+        terrain,
+        size: 'medium',
+        startFeet: squares * SQUARE_FEET,
+        hero: placed.hero,
+        enemies: placed.enemies,
+        log: [`${roll.log.replace(/: (small|medium|large) map.*$/, '')}${capped}; the room is ${presetMap.width - 2}×${presetMap.height - 2} squares.`, ...placed.log],
+      }
+    }
     const distance = startFeet !== undefined ? distanceForFeet(startFeet) : rollStartingDistance()
     const all = list.flatMap((g) => g.monsters)
     const swimmer = all.find((m) => m.movement.mode === 'swim')
@@ -955,6 +976,15 @@ export default function CombatWindow({
                 <p>
                   <strong>{combat.outcome === 'won' ? 'Victory!' : 'Defeat.'}</strong>
                 </p>
+                {quickHealAmount(combat) > 0 && (
+                  <button
+                    type="button"
+                    title="Heal up to 2 HP of the damage taken in this fight (not older wounds)."
+                    onClick={() => apply(quickHeal(combat))}
+                  >
+                    Catch your breath (+{quickHealAmount(combat)} HP)
+                  </button>
+                )}
                 <button type="button" className="creator-primary" onClick={finish}>
                   {combat.outcome === 'won' ? 'Continue' : 'Face the consequences'}
                 </button>

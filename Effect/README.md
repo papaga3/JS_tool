@@ -20,7 +20,7 @@ Status line whatever the source.
 |---|---|---|
 | `heal` | Instant healing dice. The **total** is read through the Scarlet Heroes damage table (2–5 → 1, 6–9 → 2, 10+ → 4). | healing, regeneration |
 | `heal_per_level` | Added to the `heal` roll per caster level, before the table lookup. | serious healing (2d6 + 1/level) |
-| `heal_all_but` | Instant: HP goes to max minus this roll (never down). | full healing (the heal spell: all but 1d4) |
+| `heal_all_but` | Instant: HP goes to max minus this roll, read through the Scarlet Heroes damage table like all healing (never down). | full healing (the heal spell: all but 1d4) |
 | `removes` | Instant: ends every active status with these keys. | cures (blinded, diseased, cursed, petrified…) |
 | `bonus_AC` | Added to Armor Class. Negative = penalty. | invulnerable (+2), shielded (+3), blinded (−4) |
 | `attack` | Added to every attack roll (shown in Attack Bonus). Negative = penalty. | heroism, blessed (+1), baned (−1) |

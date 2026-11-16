@@ -165,6 +165,10 @@ export function stepTo(world: WorldState, h: Hex, days: number): WorldState {
 /** Passes whole days in place (resting, can't move, waiting). */
 export const passDays = (world: WorldState, days: number): WorldState => ({ ...world, day: world.day + Math.max(0, days) })
 
+/** Resting in the wilderness (user): 1 full day, full rest (HP to max, spells readied), 2 food (1 extra). */
+export const WILD_REST_DAYS = 1
+export const WILD_REST_FOOD = 2
+
 /** Days from now to the start of the next whole day (a full day if the clock is on a day boundary). */
 export const restOfDay = (day: number): number => {
   const left = Math.ceil(day + 1e-9) - day

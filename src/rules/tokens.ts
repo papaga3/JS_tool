@@ -15,3 +15,7 @@ export const DEFAULT_HERO_TOKEN = 'dcss_tiles/monster/human_new.png'
 
 export const heroTokenUrl = (token: string | null | undefined, base: string = import.meta.env.BASE_URL): string =>
   tokenUrl(token, DEFAULT_HERO_TOKEN, base)
+
+/** The URL of any art path under public/assets/ (map tiles, decor). */
+export const assetUrl = (path: string, base: string = import.meta.env.BASE_URL): string =>
+  tokenUrl(path, 'dcss_tiles/dungeon/unseen.png', base)

@@ -1,0 +1,7 @@
+[
+  {"key": "cavern", "name": "Cavern", "d10": [1,2], "floor": "dcss_tiles/dungeon/floor/pebble_brown_0_new.png", "wall": "dcss_tiles/dungeon/wall/lair_0_new.png"},
+  {"key": "habitation", "name": "Habitation", "d10": [3,4], "floor": "dcss_tiles/dungeon/floor/grey_dirt_0_new.png", "wall": "dcss_tiles/dungeon/wall/brick_brown-vines_1.png"},
+  {"key": "fortress", "name": "Fortress", "d10": [5,6], "floor": "dcss_tiles/dungeon/floor/rect_gray_0_new.png", "wall": "dcss_tiles/dungeon/wall/brick_gray_0.png"},
+  {"key": "temple", "name": "Temple", "d10": [7,8], "floor": "dcss_tiles/dungeon/floor/marble_floor_1.png", "wall": "dcss_tiles/dungeon/wall/church_0.png"},
+  {"key": "academy", "name": "Academy", "d10": [9,10], "floor": "dcss_tiles/dungeon/floor/mosaic_0.png", "wall": "dcss_tiles/dungeon/wall/marble_wall_1.png"}
+]

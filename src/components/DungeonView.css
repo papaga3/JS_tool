@@ -1,0 +1,141 @@
+/* The Dungeon tab (DungeonView.tsx). */
+.dungeon {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  min-width: 0;
+}
+.dungeon-empty {
+  padding: 16px;
+}
+.dungeon-head h3 {
+  margin: 0;
+}
+.dungeon-head span {
+  display: block;
+  font-size: 0.9rem;
+}
+.dungeon-denizens {
+  color: #6b5a44;
+}
+.dungeon-body {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.dungeon-map {
+  max-width: 60vw;
+  max-height: 60vh;
+  overflow: auto;
+  border: 2px solid #5a4a38;
+  background: #2b2520;
+}
+.dungeon-map-empty {
+  color: #e9dfc8;
+  padding: 16px;
+}
+.dg-room {
+  fill: #e9dfc8;
+  stroke: #5a4a38;
+  stroke-width: 2;
+  cursor: pointer;
+}
+.dg-unexplored {
+  fill: #8a7d6a;
+  stroke-dasharray: 4 3;
+}
+.dg-collapsed {
+  fill: #555;
+  stroke: #333;
+}
+.dg-here {
+  stroke: #2e8c40;
+  stroke-width: 3;
+}
+.dg-selected {
+  stroke: #c48c1e;
+  stroke-width: 3;
+}
+.dg-corridor {
+  stroke: #b9a988;
+  stroke-width: 6;
+  stroke-linecap: square;
+}
+.dg-label {
+  font-size: 10px;
+  fill: #3b3026;
+  pointer-events: none;
+}
+.dg-hero {
+  fill: #2e8c40;
+  pointer-events: none;
+}
+/* Level buttons, like a building's floor switch. */
+.dungeon-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dungeon-levels button {
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;
+}
+.dungeon-levels button.on {
+  background: #5a4a38;
+  color: #fff;
+}
+.dungeon-room {
+  flex: 1 1 320px;
+  min-width: 280px;
+}
+.dungeon-room h4 {
+  margin: 0 0 6px;
+}
+.dungeon-box {
+  border: 1px solid #b9a988;
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  background: #f6f0e2;
+}
+.dungeon-box p,
+.dungeon-box ul {
+  margin: 4px 0;
+}
+.dungeon-hazard {
+  border-color: #b5482f;
+}
+.dungeon-goal {
+  font-weight: bold;
+  color: #8a2b14;
+}
+.dungeon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.dungeon-magic span {
+  align-self: center;
+  font-size: 0.85rem;
+}
+.dungeon-busy {
+  color: #8a5a14;
+  margin: 4px 0;
+}
+.dungeon-error {
+  color: #8a2b14;
+  margin: 4px 0;
+}
+.dungeon-log ol {
+  max-height: 30vh;
+  overflow: auto;
+  margin: 0;
+  padding-left: 1.6em;
+  font-size: 0.85rem;
+}
+.dungeon-resume {
+  align-self: flex-start;
+}

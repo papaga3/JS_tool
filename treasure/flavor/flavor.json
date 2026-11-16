@@ -1,0 +1,643 @@
+[
+ {
+  "key": "object_furniture_chest",
+  "kind": "object",
+  "type": "furniture",
+  "name": "chest"
+ },
+ {
+  "key": "object_furniture_coffer",
+  "kind": "object",
+  "type": "furniture",
+  "name": "coffer"
+ },
+ {
+  "key": "object_furniture_writing_desk",
+  "kind": "object",
+  "type": "furniture",
+  "name": "writing desk"
+ },
+ {
+  "key": "object_furniture_folding_screen",
+  "kind": "object",
+  "type": "furniture",
+  "name": "folding screen"
+ },
+ {
+  "key": "object_furniture_wall_tapestry",
+  "kind": "object",
+  "type": "furniture",
+  "name": "wall tapestry"
+ },
+ {
+  "key": "object_furniture_candelabrum",
+  "kind": "object",
+  "type": "furniture",
+  "name": "candelabrum"
+ },
+ {
+  "key": "object_furniture_tea_table",
+  "kind": "object",
+  "type": "furniture",
+  "name": "tea table"
+ },
+ {
+  "key": "object_furniture_divan",
+  "kind": "object",
+  "type": "furniture",
+  "name": "divan"
+ },
+ {
+  "key": "object_furniture_censer_stand",
+  "kind": "object",
+  "type": "furniture",
+  "name": "censer stand"
+ },
+ {
+  "key": "object_furniture_wardrobe",
+  "kind": "object",
+  "type": "furniture",
+  "name": "wardrobe"
+ },
+ {
+  "key": "object_furniture_harp",
+  "kind": "object",
+  "type": "furniture",
+  "name": "harp"
+ },
+ {
+  "key": "object_furniture_idol",
+  "kind": "object",
+  "type": "furniture",
+  "name": "idol"
+ },
+ {
+  "key": "object_furniture_carved_panel",
+  "kind": "object",
+  "type": "furniture",
+  "name": "carved panel"
+ },
+ {
+  "key": "object_furniture_floor_rug",
+  "kind": "object",
+  "type": "furniture",
+  "name": "floor rug"
+ },
+ {
+  "key": "object_furniture_reading_lectern",
+  "kind": "object",
+  "type": "furniture",
+  "name": "reading lectern"
+ },
+ {
+  "key": "object_furniture_game_board",
+  "kind": "object",
+  "type": "furniture",
+  "name": "game board"
+ },
+ {
+  "key": "object_clothing_cape",
+  "kind": "object",
+  "type": "clothing",
+  "name": "cape"
+ },
+ {
+  "key": "object_clothing_mantle",
+  "kind": "object",
+  "type": "clothing",
+  "name": "mantle"
+ },
+ {
+  "key": "object_clothing_tunic",
+  "kind": "object",
+  "type": "clothing",
+  "name": "tunic"
+ },
+ {
+  "key": "object_clothing_gown",
+  "kind": "object",
+  "type": "clothing",
+  "name": "gown"
+ },
+ {
+  "key": "object_clothing_sash",
+  "kind": "object",
+  "type": "clothing",
+  "name": "sash"
+ },
+ {
+  "key": "object_clothing_headdress",
+  "kind": "object",
+  "type": "clothing",
+  "name": "headdress"
+ },
+ {
+  "key": "object_clothing_vest",
+  "kind": "object",
+  "type": "clothing",
+  "name": "vest"
+ },
+ {
+  "key": "object_clothing_slippers",
+  "kind": "object",
+  "type": "clothing",
+  "name": "slippers"
+ },
+ {
+  "key": "object_clothing_coat",
+  "kind": "object",
+  "type": "clothing",
+  "name": "coat"
+ },
+ {
+  "key": "object_clothing_veil",
+  "kind": "object",
+  "type": "clothing",
+  "name": "veil"
+ },
+ {
+  "key": "object_clothing_hood",
+  "kind": "object",
+  "type": "clothing",
+  "name": "hood"
+ },
+ {
+  "key": "object_clothing_surcoat",
+  "kind": "object",
+  "type": "clothing",
+  "name": "surcoat"
+ },
+ {
+  "key": "object_jewelry_ring",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "ring"
+ },
+ {
+  "key": "object_jewelry_circlet",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "circlet"
+ },
+ {
+  "key": "object_jewelry_torc",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "torc"
+ },
+ {
+  "key": "object_jewelry_pendant",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "pendant"
+ },
+ {
+  "key": "object_jewelry_chain",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "chain"
+ },
+ {
+  "key": "object_jewelry_hairpin",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "hairpin"
+ },
+ {
+  "key": "object_jewelry_diadem",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "diadem"
+ },
+ {
+  "key": "object_jewelry_cuff",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "cuff"
+ },
+ {
+  "key": "object_jewelry_signet",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "signet"
+ },
+ {
+  "key": "object_jewelry_locket",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "locket"
+ },
+ {
+  "key": "object_jewelry_comb",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "comb"
+ },
+ {
+  "key": "object_jewelry_buckle",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "buckle"
+ },
+ {
+  "key": "object_jewelry_chalice",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "chalice"
+ },
+ {
+  "key": "object_jewelry_figurine",
+  "kind": "object",
+  "type": "jewelry",
+  "name": "figurine"
+ },
+ {
+  "key": "gem_hematite",
+  "kind": "gem",
+  "grade": "cheap",
+  "name": "hematite"
+ },
+ {
+  "key": "gem_tiger_s_eye",
+  "kind": "gem",
+  "grade": "cheap",
+  "name": "tiger's eye"
+ },
+ {
+  "key": "gem_azurite",
+  "kind": "gem",
+  "grade": "cheap",
+  "name": "azurite"
+ },
+ {
+  "key": "gem_rhodochrosite",
+  "kind": "gem",
+  "grade": "cheap",
+  "name": "rhodochrosite"
+ },
+ {
+  "key": "gem_moss_agate",
+  "kind": "gem",
+  "grade": "cheap",
+  "name": "moss agate"
+ },
+ {
+  "key": "gem_smoky_quartz",
+  "kind": "gem",
+  "grade": "cheap",
+  "name": "smoky quartz"
+ },
+ {
+  "key": "gem_garnet",
+  "kind": "gem",
+  "grade": "costly",
+  "name": "garnet"
+ },
+ {
+  "key": "gem_amethyst",
+  "kind": "gem",
+  "grade": "costly",
+  "name": "amethyst"
+ },
+ {
+  "key": "gem_peridot",
+  "kind": "gem",
+  "grade": "costly",
+  "name": "peridot"
+ },
+ {
+  "key": "gem_citrine",
+  "kind": "gem",
+  "grade": "costly",
+  "name": "citrine"
+ },
+ {
+  "key": "gem_zircon",
+  "kind": "gem",
+  "grade": "costly",
+  "name": "zircon"
+ },
+ {
+  "key": "gem_jade",
+  "kind": "gem",
+  "grade": "costly",
+  "name": "jade"
+ },
+ {
+  "key": "gem_topaz",
+  "kind": "gem",
+  "grade": "precious",
+  "name": "topaz"
+ },
+ {
+  "key": "gem_aquamarine",
+  "kind": "gem",
+  "grade": "precious",
+  "name": "aquamarine"
+ },
+ {
+  "key": "gem_opal",
+  "kind": "gem",
+  "grade": "precious",
+  "name": "opal"
+ },
+ {
+  "key": "gem_pearl",
+  "kind": "gem",
+  "grade": "precious",
+  "name": "pearl"
+ },
+ {
+  "key": "gem_tourmaline",
+  "kind": "gem",
+  "grade": "precious",
+  "name": "tourmaline"
+ },
+ {
+  "key": "gem_spinel",
+  "kind": "gem",
+  "grade": "precious",
+  "name": "spinel"
+ },
+ {
+  "key": "gem_diamond",
+  "kind": "gem",
+  "grade": "priceless",
+  "name": "diamond"
+ },
+ {
+  "key": "gem_ruby",
+  "kind": "gem",
+  "grade": "priceless",
+  "name": "ruby"
+ },
+ {
+  "key": "gem_sapphire",
+  "kind": "gem",
+  "grade": "priceless",
+  "name": "sapphire"
+ },
+ {
+  "key": "gem_emerald",
+  "kind": "gem",
+  "grade": "priceless",
+  "name": "emerald"
+ },
+ {
+  "key": "gem_star_sapphire",
+  "kind": "gem",
+  "grade": "priceless",
+  "name": "star sapphire"
+ },
+ {
+  "key": "gem_black_opal",
+  "kind": "gem",
+  "grade": "priceless",
+  "name": "black opal"
+ },
+ {
+  "key": "material_furniture_cheap_pine",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "cheap",
+  "name": "pine"
+ },
+ {
+  "key": "material_furniture_cheap_painted_clay",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "cheap",
+  "name": "painted clay"
+ },
+ {
+  "key": "material_furniture_cheap_rattan",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "cheap",
+  "name": "rattan"
+ },
+ {
+  "key": "material_furniture_cheap_plain_iron",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "cheap",
+  "name": "plain iron"
+ },
+ {
+  "key": "material_furniture_costly_oak",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "costly",
+  "name": "oak"
+ },
+ {
+  "key": "material_furniture_costly_walnut",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "costly",
+  "name": "walnut"
+ },
+ {
+  "key": "material_furniture_costly_soapstone",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "costly",
+  "name": "soapstone"
+ },
+ {
+  "key": "material_furniture_costly_bronze_bound",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "costly",
+  "name": "bronze-bound"
+ },
+ {
+  "key": "material_furniture_precious_ebony",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "precious",
+  "name": "ebony"
+ },
+ {
+  "key": "material_furniture_precious_veined_marble",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "precious",
+  "name": "veined marble"
+ },
+ {
+  "key": "material_furniture_precious_ivory_inlaid",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "precious",
+  "name": "ivory-inlaid"
+ },
+ {
+  "key": "material_furniture_priceless_gold_leafed",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "priceless",
+  "name": "gold-leafed"
+ },
+ {
+  "key": "material_furniture_priceless_carved_jade",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "priceless",
+  "name": "carved jade"
+ },
+ {
+  "key": "material_furniture_priceless_rock_crystal",
+  "kind": "material",
+  "type": "furniture",
+  "grade": "priceless",
+  "name": "rock crystal"
+ },
+ {
+  "key": "material_clothing_cheap_linen",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "cheap",
+  "name": "linen"
+ },
+ {
+  "key": "material_clothing_cheap_wool",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "cheap",
+  "name": "wool"
+ },
+ {
+  "key": "material_clothing_cheap_felt",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "cheap",
+  "name": "felt"
+ },
+ {
+  "key": "material_clothing_costly_fine_wool",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "costly",
+  "name": "fine wool"
+ },
+ {
+  "key": "material_clothing_costly_velvet",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "costly",
+  "name": "velvet"
+ },
+ {
+  "key": "material_clothing_costly_embroidered_linen",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "costly",
+  "name": "embroidered linen"
+ },
+ {
+  "key": "material_clothing_precious_silk",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "precious",
+  "name": "silk"
+ },
+ {
+  "key": "material_clothing_precious_brocade",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "precious",
+  "name": "brocade"
+ },
+ {
+  "key": "material_clothing_precious_ermine_trimmed",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "precious",
+  "name": "ermine-trimmed"
+ },
+ {
+  "key": "material_clothing_priceless_cloth_of_gold",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "priceless",
+  "name": "cloth-of-gold"
+ },
+ {
+  "key": "material_clothing_priceless_pearl_sewn_silk",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "priceless",
+  "name": "pearl-sewn silk"
+ },
+ {
+  "key": "material_clothing_priceless_sable",
+  "kind": "material",
+  "type": "clothing",
+  "grade": "priceless",
+  "name": "sable"
+ },
+ {
+  "key": "material_jewelry_cheap_copper",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "cheap",
+  "name": "copper"
+ },
+ {
+  "key": "material_jewelry_cheap_brass",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "cheap",
+  "name": "brass"
+ },
+ {
+  "key": "material_jewelry_cheap_pewter",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "cheap",
+  "name": "pewter"
+ },
+ {
+  "key": "material_jewelry_costly_silver",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "costly",
+  "name": "silver"
+ },
+ {
+  "key": "material_jewelry_costly_enamelled_bronze",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "costly",
+  "name": "enamelled bronze"
+ },
+ {
+  "key": "material_jewelry_precious_gold",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "precious",
+  "name": "gold"
+ },
+ {
+  "key": "material_jewelry_precious_electrum",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "precious",
+  "name": "electrum"
+ },
+ {
+  "key": "material_jewelry_priceless_platinum",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "priceless",
+  "name": "platinum"
+ },
+ {
+  "key": "material_jewelry_priceless_red_gold",
+  "kind": "material",
+  "type": "jewelry",
+  "grade": "priceless",
+  "name": "red gold"
+ }
+]

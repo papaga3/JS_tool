@@ -6,7 +6,7 @@
     "source": "https://opengameart.org/content/dungeon-crawl-32x32-tiles-supplemental",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "status": "temp"
+    "status": "approved"
   },
   {
     "key": "kenney_tiny_town",
@@ -15,7 +15,7 @@
     "source": "https://opengameart.org/content/tiny-town",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "status": "temp"
+    "status": "approved"
   },
   {
     "key": "kenney_roguelike_characters",
@@ -24,7 +24,7 @@
     "source": "https://opengameart.org/content/roguelike-character-pack",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "status": "temp"
+    "status": "approved"
   },
   {
     "key": "kenney_scribble_dungeons",
@@ -33,7 +33,7 @@
     "source": "https://opengameart.org/content/scribble-dungeons",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "status": "temp"
+    "status": "approved"
   },
   {
     "key": "pixel32_world_hex",
@@ -42,6 +42,6 @@
     "source": "https://opengameart.org/content/pixel-world-hex-tileset",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "status": "temp"
+    "status": "approved"
   }
 ]

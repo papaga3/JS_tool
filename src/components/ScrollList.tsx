@@ -23,7 +23,7 @@ type Props = {
   moneyCp: number
   onLearn: (id: string) => void
   onDrop: (id: string) => void
-  /** Adds a scroll found as a reward (there is no treasure system yet). */
+  /** Adds a scroll by hand (treasure adds found scrolls itself; this is for rewards the DM decides). */
   onFound: (spellKey: string) => void
 }
 

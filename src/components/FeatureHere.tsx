@@ -18,6 +18,10 @@ import { scrollLevel, scrollSpells } from '../rules/scrolls'
 import { isCoastal, shopStockFor } from '../rules/shopStock'
 import { passDays, restOfDay, seasonIndex } from '../rules/travel'
 import { generateTerrain, worldHex, type Feature, type WorldState } from '../rules/world'
+import { useDungeons } from '../game/DungeonContext'
+import { dungeonData } from '../data/dungeonData'
+import { createDungeon, startExpedition } from '../rules/dungeon'
+import { newExpedition } from '../rules/dungeonTurns'
 
 /** Spell master DC: 12 + the spell's level (user). Town: up to level 3; metropolis: any. */
 const spellMasterDc = (level: number) => 12 + level
@@ -39,6 +43,7 @@ export default function FeatureHere({ threat, cb }: { threat: number; cb: HereCa
   const { world, updateWorld } = useWorld()
   const heroActions = useHeroActions()
   const { state: adventureState, endAdventure, startAdventure } = useAdventure()
+  const dungeons = useDungeons()
   const [spellKey, setSpellKey] = useState('')
   if (!world) return null
   const f = worldHex(world, world.hero)?.f
@@ -59,17 +64,15 @@ export default function FeatureHere({ threat, cb }: { threat: number; cb: HereCa
     const pts = shDamagePoints(r?.total ?? 0)
     return `${r?.dice ?? dice} (${r?.total ?? 0}) → ${actions?.damage(pts) ?? pts}`
   }
-  const treasure = (code: string) => {
-    actions?.noteTreasure(code, f.name)
-    return `Treasure: ${code} (noted in your Treasure box).`
-  }
+  // Treasure is rolled now (rules/treasure.ts) and goes on the sheet.
+  const treasure = (code: string): string[] => actions?.gainTreasure(code) ?? [`Treasure: ${code}.`]
 
   // Ruins (and lived-in structures): d20 table.
   const investigate = () => {
     const { d20, result } = rollRuin()
     const lines = [`${f.type === 'ruin' ? 'Investigate' : 'Explore'}: d20 (${d20}).`]
     if (result === 'flavor') lines.push(contentFlavor(wildernessData(), f))
-    else if (result === 'C1' || result === 'C4') lines.push(treasure(result))
+    else if (result === 'C1' || result === 'C4') lines.push('Treasure!', ...treasure(result))
     else if (result === 'trap') {
       const r = roll('dexterity_save', dc)
       lines.push(`A trap! ${describeRoll(r)}.`, ...(r.success ? ['You dodge it.'] : [damage('Td6')]))
@@ -108,7 +111,7 @@ export default function FeatureHere({ threat, cb }: { threat: number; cb: HereCa
     } else if (result === 'potion') {
       if (def?.gems) {
         const n = rollDice('1d3')?.total ?? 1
-        lines.push(treasure(`${n} costly gem${n === 1 ? '' : 's'}`))
+        lines.push(`You find ${n} costly gem${n === 1 ? '' : 's'}.`, ...treasure(`${n} costly gem${n === 1 ? '' : 's'}`))
       } else {
         const list = shopPotions()
         const p = list.length ? list[rollDie(list.length) - 1] : undefined
@@ -117,7 +120,7 @@ export default function FeatureHere({ threat, cb }: { threat: number; cb: HereCa
           lines.push(`You find herbs for a potion: ${p.name}.`)
         }
       }
-    } else lines.push(treasure('C1'))
+    } else lines.push('Treasure!', ...treasure('C1'))
     markUsed()
     cb.log(...lines, ...cb.passWholeDay())
   }
@@ -133,19 +136,30 @@ export default function FeatureHere({ threat, cb }: { threat: number; cb: HereCa
     cb.log(`A night at the inn (${formatMoney(cost)}). ${rested}`)
   }
 
+  // A dungeon is rolled the first time it is entered and kept for later expeditions (DESIGN_NOTES "Dungeon
+  // adventures"); its threat T is the dungeon's own (rolled with the hero's level then, fixed after).
   const goIntoDungeon = () => {
     const a = adventureState.current
-    if (a?.type !== 'wilderness' || !actions) return
-    if (!window.confirm('Go into the dungeon? This completes your wilderness adventure (+1 XP) and starts a dungeon adventure.'))
+    if (a?.type !== 'wilderness' || !actions || !world) return
+    const id = hexKey(world.hero)
+    const known = dungeons.latest().dungeons[id]
+    if (
+      !window.confirm(
+        `Go into ${known ? 'the dungeon again' : 'the dungeon'}? This completes your wilderness adventure (+1 XP) and starts an expedition.`,
+      )
+    )
       return
     const heroLevel = actions.combatProfile().level
+    const fresh = known ?? createDungeon({ id, name: f.name, terrain: worldHex(world, world.hero)?.t ?? 'dungeon', heroLevel }, dungeonData())
+    const exp = startExpedition(fresh)
     actions.addXp(1)
     endAdventure({ completed: true, destination: { kind: 'stay' } })
-    // Dungeon threat has its own rules (user: to be designed): the hero's level for now.
-    const dungeon = createAdventure('dungeon', newAdventureOptions(heroLevel), 'level', heroLevel)
+    const adventure = { ...createAdventure('dungeon', newAdventureOptions(heroLevel), 'level', heroLevel), threat: exp.dungeon.threat.value, dungeonId: id }
     const rested = actions.rest()
-    startAdventure(dungeon)
-    cb.log('Wilderness adventure complete (+1 XP).', `You enter the dungeon. ${rested}`)
+    startAdventure(adventure)
+    const intro = known ? exp.log : [...fresh.log, ...exp.log]
+    dungeons.set({ dungeons: { ...dungeons.latest().dungeons, [id]: exp.dungeon }, expedition: newExpedition(id, intro) })
+    cb.log('Wilderness adventure complete (+1 XP).', `You enter ${f.name} (threat T ${exp.dungeon.threat.value}). ${rested}`, 'Open the Dungeon tab to explore.')
   }
 
   const stock = shopStockFor(f, isCoastal(world, world.hero))

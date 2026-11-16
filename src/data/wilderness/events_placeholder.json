@@ -1,1003 +1,133 @@
 {
-  "_note": "Original placeholder events (Claude, 2026-11-15), used when the private SH transcription (ref/sh/) is absent. Same structure and effect codes.",
+  "_note": "Original wilderness events written for this app (names are our own; the mechanics are shuffled within each table). Used when the private ref/sh/wilderness_events.json is missing.",
   "weather": {
     "wet": [
-      {
-        "text": "Damp gets into the packs; some food turns mouldy",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d6"
-          }
-        ]
-      },
-      {
-        "text": "A cloudburst turns the trail to soup; you shelter for the day",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1"
-          }
-        ]
-      },
-      {
-        "text": "A swollen stream sweeps away your pack animal",
-        "effects": [
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "Soaked boots and blisters; you rest your feet",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "Rain hides every landmark; you wander off course",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1"
-          }
-        ]
-      },
-      {
-        "text": "Deep mud stops all travel",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "Water seeps into the food sacks",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "Something else is sheltering from the rain here",
-        "effects": [
-          {
-            "type": "encounter"
-          }
-        ]
-      },
-      {
-        "text": "A muddy slope gives way under your gear",
-        "effects": [
-          {
-            "type": "lose_item"
-          }
-        ]
-      },
-      {
-        "text": "The ford you crossed is now a torrent behind you",
-        "effects": [
-          {
-            "type": "back_move"
-          }
-        ]
-      },
-      {
-        "text": "A rain-loosened branch crashes down on you",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "Ants swarm the camp and get into the food",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d6"
-          }
-        ]
-      }
+      {"text": "Lightning splits a tree beside the trail and showers you with burning splinters", "effects": [{"type": "damage", "dice": "Td6"}]},
+      {"text": "Others take shelter under the same overhang, and they don't want company", "effects": [{"type": "encounter"}]},
+      {"text": "Your mount slips on a sodden bank and breaks a leg", "effects": [{"type": "lose_mount"}]},
+      {"text": "A cloudburst turns the path to soup; you wait it out", "effects": [{"type": "no_move", "days": "1"}]},
+      {"text": "A swollen stream blocks the way and you must turn back", "effects": [{"type": "back_move"}]},
+      {"text": "Rain soaks through the oilcloth and much of the food spoils", "effects": [{"type": "lose_food", "dice": "2d6"}]},
+      {"text": "Driving rain hides the landmarks and you wander off course", "effects": [{"type": "random_move", "moves": "1"}]},
+      {"text": "Something comes loose in the downpour and is washed away", "effects": [{"type": "lose_item"}]},
+      {"text": "Chills and a cough from days in wet clothes keep you by the fire", "effects": [{"type": "no_move", "days": "1d4"}]},
+      {"text": "Rats in a leaky shelter get into the food bags", "effects": [{"type": "lose_food", "dice": "1d6"}]},
+      {"text": "Mould blooms in the damp packs and ruins a good share of the food", "effects": [{"type": "lose_food", "dice": "1d8"}]},
+      {"text": "The rivers rise and every ford is flooded; you wait for the water to fall", "effects": [{"type": "no_move", "days": "1d4"}]}
     ],
     "dry": [
-      {
-        "text": "Heat spoils part of your rations",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "Your mount collapses from the heat",
-        "effects": [
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "Thirsty creatures gather at the only waterhole",
-        "effects": [
-          {
-            "type": "encounter"
-          }
-        ]
-      },
-      {
-        "text": "A dust devil passes harmlessly by",
-        "effects": []
-      },
-      {
-        "text": "Shimmering heat haze leads you astray",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1"
-          }
-        ]
-      },
-      {
-        "text": "The sun saps your strength; you must rest",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "A starving predator picks up your scent",
-        "effects": [
-          {
-            "type": "encounter"
-          }
-        ]
-      },
-      {
-        "text": "Your waterskins run dry",
-        "effects": [
-          {
-            "type": "forage_or_damage",
-            "penalty": 0,
-            "dice": "1d6",
-            "cause": "thirst"
-          }
-        ]
-      },
-      {
-        "text": "Your mount is spent: rest it or leave it behind",
-        "effects": [
-          {
-            "type": "choice",
-            "options": [
-              [
-                {
-                  "type": "no_move",
-                  "days": "1d4"
-                }
-              ],
-              [
-                {
-                  "type": "lose_mount"
-                }
-              ]
-            ]
-          }
-        ]
-      },
-      {
-        "text": "A hot gust knocks you from a ledge",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "You realise you have been walking in a circle",
-        "effects": [
-          {
-            "type": "back_move"
-          }
-        ]
-      },
-      {
-        "text": "Beetles bore into the food bags",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d6"
-          }
-        ]
-      }
+      {"text": "The heat turns the meat rancid in its wrappings", "effects": [{"type": "lose_food", "dice": "1d6"}]},
+      {"text": "Your mount drinks from a foul pool and doesn't get up again", "effects": [{"type": "lose_mount"}]},
+      {"text": "The waterhole you counted on is dry mud; you go back the way you came", "effects": [{"type": "back_move"}]},
+      {"text": "Others are camped at the only shade for miles", "effects": [{"type": "encounter"}]},
+      {"text": "A blazing day with no water in sight: find some or suffer", "effects": [{"type": "forage_or_damage", "penalty": 0, "dice": "1d6", "cause": "thirst"}]},
+      {"text": "Smoke on the horizon draws something toward you", "effects": [{"type": "encounter"}]},
+      {"text": "A heat shimmer plays tricks on your eyes and you stray from the path", "effects": [{"type": "random_move", "moves": "1"}]},
+      {"text": "A hot, still day; nothing stirs but the flies", "effects": []},
+      {"text": "Heat sickness lays you low in the shade until it passes", "effects": [{"type": "no_move", "days": "1d4"}]},
+      {"text": "A grass fire sweeps down on you and you run through the flames", "effects": [{"type": "damage", "dice": "Td6"}]},
+      {"text": "Ants swarm the packs in the night and carry off the food", "effects": [{"type": "lose_food", "dice": "1d6"}]},
+      {"text": "A choking dust storm rolls in: shelter and wait, or press on and risk your mount", "effects": [{"type": "choice", "options": [[{"type": "no_move", "days": "1d4"}], [{"type": "lose_mount"}]]}]}
     ],
     "cold": [
-      {
-        "text": "Snow slides from the slope above, sweeping you and your mount",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          },
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "Cracking ice ahead forces you back",
-        "effects": [
-          {
-            "type": "back_move"
-          }
-        ]
-      },
-      {
-        "text": "You break through thin ice into freezing water",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "Hungry creatures come sniffing at your camp",
-        "effects": [
-          {
-            "type": "encounter"
-          }
-        ]
-      },
-      {
-        "text": "The frost takes your pack animal in the night",
-        "effects": [
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "Nothing dry to burn: find fuel or freeze",
-        "effects": [
-          {
-            "type": "forage_or_damage",
-            "penalty": 0,
-            "dice": "Td6",
-            "cause": "cold"
-          }
-        ]
-      },
-      {
-        "text": "A buckle snaps in the cold",
-        "effects": [
-          {
-            "type": "lose_item"
-          }
-        ]
-      },
-      {
-        "text": "You slip on ice and something tumbles away",
-        "effects": [
-          {
-            "type": "lose_item"
-          }
-        ]
-      },
-      {
-        "text": "Knee-deep snow: no progress today",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1"
-          }
-        ]
-      },
-      {
-        "text": "Shapes rise out of the snow around you",
-        "effects": [
-          {
-            "type": "encounter",
-            "ambush": true
-          }
-        ]
-      },
-      {
-        "text": "Glare off the snow leaves you squinting",
-        "effects": [
-          {
-            "type": "blind",
-            "days": "1"
-          }
-        ]
-      },
-      {
-        "text": "A blizzard pins you down",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      }
+      {"text": "Fresh snow buries the trail and you retrace your steps to find it", "effects": [{"type": "back_move"}]},
+      {"text": "A sheet of ice gives way under you and you plunge into freezing water", "effects": [{"type": "damage", "dice": "Td6"}]},
+      {"text": "Your mount freezes in the night", "effects": [{"type": "lose_mount"}]},
+      {"text": "Numb fingers fumble something into a snowdrift, never to be seen again", "effects": [{"type": "lose_item"}]},
+      {"text": "The glare of sun on snow sears your eyes", "effects": [{"type": "blind", "days": "1"}]},
+      {"text": "A bitter night with no wood: find fuel or take the cold", "effects": [{"type": "forage_or_damage", "penalty": 0, "dice": "Td6", "cause": "cold"}]},
+      {"text": "Hungry things follow your tracks through the snow and strike at dusk", "effects": [{"type": "encounter", "ambush": true}]},
+      {"text": "A blizzard pins you in your shelter for the day", "effects": [{"type": "no_move", "days": "1"}]},
+      {"text": "Frost cracks something brittle in your pack beyond repair", "effects": [{"type": "lose_item"}]},
+      {"text": "Smoke from your fire carries far in the clear cold air", "effects": [{"type": "encounter"}]},
+      {"text": "An avalanche roars down the slope, catching you and your mount", "effects": [{"type": "damage", "dice": "Td6"}, {"type": "lose_mount"}]},
+      {"text": "The cold settles into your bones and you must rest by the fire to recover", "effects": [{"type": "no_move", "days": "1d4"}]}
     ]
   },
   "terrain": {
     "arid": [
-      {
-        "text": "Your water is gone; find more or suffer",
-        "effects": [
-          {
-            "type": "forage_or_damage",
-            "penalty": -2,
-            "dice": "1d6",
-            "cause": "thirst"
-          }
-        ]
-      },
-      {
-        "text": "Raiders burst from behind a dune",
-        "effects": [
-          {
-            "type": "encounter",
-            "ambush": true
-          }
-        ]
-      },
-      {
-        "text": "A fever burns through you",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "Every dune looks the same; you lose your way",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "A cracked flask leaks dry",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "A false oasis draws you off the path",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1"
-          }
-        ]
-      },
-      {
-        "text": "Grit jams and ruins a piece of gear",
-        "effects": [
-          {
-            "type": "lose_item"
-          }
-        ]
-      },
-      {
-        "text": "Sand gets into the food",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "Your mount founders in soft sand",
-        "effects": [
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "A sandstorm scours you and halts travel",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          },
-          {
-            "type": "no_move",
-            "days": "1"
-          }
-        ]
-      },
-      {
-        "text": "The noon sun forces you to shelter",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1"
-          }
-        ]
-      },
-      {
-        "text": "Blistering heat wears you down",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td4"
-          }
-        ]
-      }
+      {"text": "Every dune looks the same and you lose your bearing", "effects": [{"type": "random_move", "moves": "1"}]},
+      {"text": "Your mount is bitten by something under a rock and dies in the night", "effects": [{"type": "lose_mount"}]},
+      {"text": "The sun's glare and a blistered foot keep you resting in the shade", "effects": [{"type": "no_move", "days": "1d4"}]},
+      {"text": "The waterskin was leaking all morning and you go thirsty", "effects": [{"type": "damage", "dice": "1d4", "cause": "thirst"}]},
+      {"text": "Figures rise from the sand where they lay hidden", "effects": [{"type": "encounter", "ambush": true}]},
+      {"text": "A strap snaps and something tumbles down a crevice too deep to climb", "effects": [{"type": "lose_item"}]},
+      {"text": "Sand gets into everything, the food included", "effects": [{"type": "lose_food", "dice": "1d4"}]},
+      {"text": "Scorpions in your bedroll", "effects": [{"type": "damage", "dice": "Td4"}]},
+      {"text": "A sandstorm forces you to huddle behind the baggage for a day", "effects": [{"type": "no_move", "days": "1"}]},
+      {"text": "The well is poisoned: find clean water before your tongue swells", "effects": [{"type": "forage_or_damage", "penalty": -2, "dice": "1d6", "cause": "thirst"}]},
+      {"text": "A sinkhole swallows you; climbing out takes the day and some skin", "effects": [{"type": "damage", "dice": "Td6"}, {"type": "no_move", "days": "1"}]},
+      {"text": "A mirage of green palms leads you far off your road", "effects": [{"type": "random_move", "moves": "1d4"}]}
     ],
     "forest": [
-      {
-        "text": "Something drops from the branches above",
-        "effects": [
-          {
-            "type": "encounter",
-            "ambush": true
-          }
-        ]
-      },
-      {
-        "text": "Fresh tracks of a large beast cross your path",
-        "effects": [
-          {
-            "type": "encounter",
-            "if_move": true,
-            "check": "stealth_roll"
-          }
-        ]
-      },
-      {
-        "text": "A dead tree topples onto the trail",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "Bad water gives you a fever",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "The canopy hides the sun; you lose your bearings",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1"
-          }
-        ]
-      },
-      {
-        "text": "Your mount eats a poisonous plant",
-        "effects": [
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "Damp rot ruins some gear",
-        "effects": [
-          {
-            "type": "lose_item"
-          }
-        ]
-      },
-      {
-        "text": "A stinging insect swarm",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td4"
-          }
-        ]
-      },
-      {
-        "text": "Undergrowth too thick to pass today",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1"
-          }
-        ]
-      },
-      {
-        "text": "Clouds of pollen leave you wheezing",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "No trails, only trees",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "Squirrels raid your food",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d4"
-          }
-        ]
-      }
+      {"text": "A great dead branch, a widowmaker, crashes down from above", "effects": [{"type": "damage", "dice": "Td6"}]},
+      {"text": "Your mount bolts from a snake and runs off into the trees", "effects": [{"type": "lose_mount"}]},
+      {"text": "A sprained ankle on a hidden root keeps you off your feet", "effects": [{"type": "no_move", "days": "1d4"}]},
+      {"text": "Thorn thickets tear at you as you push through", "effects": [{"type": "damage", "dice": "Td4"}]},
+      {"text": "Every trunk looks the same in the gloom and you lose the path", "effects": [{"type": "random_move", "moves": "1"}]},
+      {"text": "Something is moving between the trees; stay quiet if you push on", "effects": [{"type": "encounter", "if_move": true, "check": "stealth_roll"}]},
+      {"text": "Arrows fly from the undergrowth", "effects": [{"type": "encounter", "ambush": true}]},
+      {"text": "A low branch snags a pack and something falls into a ravine", "effects": [{"type": "lose_item"}]},
+      {"text": "A bear raids the camp in the night and makes off with food", "effects": [{"type": "lose_food", "dice": "1d4"}]},
+      {"text": "Mist settles among the trees and you wander for hours", "effects": [{"type": "random_move", "moves": "1d4"}]},
+      {"text": "A fallen giant blocks the way and it takes a day to get around", "effects": [{"type": "no_move", "days": "1"}]},
+      {"text": "A rash from a strange plant swells your hands and eyes for days", "effects": [{"type": "no_move", "days": "1d4"}]}
     ],
     "plains": [
-      {
-        "text": "Hunters at a campfire wave you over",
-        "effects": [
-          {
-            "type": "encounter",
-            "friendly": true,
-            "check": "charisma_check",
-            "reward_food": "Td4"
-          }
-        ]
-      },
-      {
-        "text": "A strap tears as you travel",
-        "effects": [
-          {
-            "type": "lose_item"
-          }
-        ]
-      },
-      {
-        "text": "Hunting beasts circle in the tall grass",
-        "effects": [
-          {
-            "type": "encounter",
-            "ambush": true
-          }
-        ]
-      },
-      {
-        "text": "Lightning sets the grass alight",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "A burrow breaks your mount's leg",
-        "effects": [
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "A hawk circles overhead; nothing more",
-        "effects": []
-      },
-      {
-        "text": "No streams for miles",
-        "effects": [
-          {
-            "type": "forage_or_damage",
-            "penalty": 0,
-            "dice": "1d6",
-            "cause": "thirst"
-          }
-        ]
-      },
-      {
-        "text": "Heatstroke lays you low",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "A snake bites as you camp",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1"
-          }
-        ]
-      },
-      {
-        "text": "An old snare bites into your leg",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "The wind turns you about",
-        "effects": [
-          {
-            "type": "back_move"
-          }
-        ]
-      },
-      {
-        "text": "Mice get into the rations",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d6"
-          }
-        ]
-      }
+      {"text": "A stampede of wild cattle thunders over the rise", "effects": [{"type": "damage", "dice": "Td6"}]},
+      {"text": "Crows tear open a food bag while you sleep", "effects": [{"type": "lose_food", "dice": "1d6"}]},
+      {"text": "A thunderstorm with nowhere to shelter; you lie flat until it passes", "effects": [{"type": "no_move", "days": "1"}]},
+      {"text": "Riders burst from the tall grass", "effects": [{"type": "encounter", "ambush": true}]},
+      {"text": "Your mount steps in a burrow and breaks a leg", "effects": [{"type": "lose_mount"}]},
+      {"text": "A long, quiet day under an open sky", "effects": []},
+      {"text": "Burnt grassland ahead, still smouldering: you go back and around", "effects": [{"type": "back_move"}]},
+      {"text": "Something slips from your saddle in the long grass and is lost", "effects": [{"type": "lose_item"}]},
+      {"text": "The streams on your map have dried up: find water or suffer", "effects": [{"type": "forage_or_damage", "penalty": 0, "dice": "1d6", "cause": "thirst"}]},
+      {"text": "A herder's camp; a friendly word may earn you a share of their meal", "effects": [{"type": "encounter", "friendly": true, "check": "charisma_check", "reward_food": "Td4"}]},
+      {"text": "A sudden fever keeps you lying in the grass for days", "effects": [{"type": "no_move", "days": "1d4"}]},
+      {"text": "Lightning strikes the ground beside you", "effects": [{"type": "damage", "dice": "Td6"}]}
     ],
     "hills": [
-      {
-        "text": "Loose rocks tumble down on you",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "Shapes wait on the ridge above",
-        "effects": [
-          {
-            "type": "encounter",
-            "ambush": true
-          }
-        ]
-      },
-      {
-        "text": "Your mount slips from a ledge",
-        "effects": [
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "A climbing rope frays and snaps",
-        "effects": [
-          {
-            "type": "lose_item"
-          }
-        ]
-      },
-      {
-        "text": "The springs here are dry",
-        "effects": [
-          {
-            "type": "forage_or_damage",
-            "penalty": -1,
-            "dice": "1d6",
-            "cause": "thirst"
-          }
-        ]
-      },
-      {
-        "text": "The valley ends in a sheer wall",
-        "effects": [
-          {
-            "type": "back_move"
-          }
-        ]
-      },
-      {
-        "text": "Fog in the passes; you wander",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "A turned ankle",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1"
-          }
-        ]
-      },
-      {
-        "text": "A long fall down a scree slope",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td8"
-          }
-        ]
-      },
-      {
-        "text": "Cold wind on the heights",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td4"
-          }
-        ]
-      },
-      {
-        "text": "Something blocks the gully ahead",
-        "effects": [
-          {
-            "type": "encounter"
-          }
-        ]
-      },
-      {
-        "text": "A cave mouth leads deep underground",
-        "effects": [
-          {
-            "type": "dungeon_feature"
-          }
-        ]
-      }
+      {"text": "Loose scree gives way and you slide down the slope", "effects": [{"type": "damage", "dice": "Td4"}]},
+      {"text": "A dark opening in the hillside, half hidden by brush", "effects": [{"type": "dungeon_feature"}]},
+      {"text": "A boulder bounces down from above and slams into you", "effects": [{"type": "damage", "dice": "Td8"}]},
+      {"text": "Your mount falls down a steep slope", "effects": [{"type": "lose_mount"}]},
+      {"text": "You fall from a ledge while scrambling for a shortcut", "effects": [{"type": "damage", "dice": "Td6"}]},
+      {"text": "The pass is blocked by a fresh rockslide; you turn back", "effects": [{"type": "back_move"}]},
+      {"text": "The springs on these slopes are dry: find water or suffer", "effects": [{"type": "forage_or_damage", "penalty": -1, "dice": "1d6", "cause": "thirst"}]},
+      {"text": "Fog fills the valleys and you wait for it to lift", "effects": [{"type": "no_move", "days": "1"}]},
+      {"text": "Figures watching from the ridge come down with weapons drawn", "effects": [{"type": "encounter", "ambush": true}]},
+      {"text": "A shepherd's hut, and its occupants are wary of strangers", "effects": [{"type": "encounter"}]},
+      {"text": "One valley leads into another and you lose your way", "effects": [{"type": "random_move", "moves": "1d4"}]},
+      {"text": "Something falls from your pack into a deep gorge", "effects": [{"type": "lose_item"}]}
     ],
     "water": [
-      {
-        "text": "A strong current pushes you off course",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1"
-          }
-        ]
-      },
-      {
-        "text": "The water barrels go brackish",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "Rot spreads through the hold",
-        "effects": [
-          {
-            "type": "ship_cargo",
-            "percent": -5
-          }
-        ]
-      },
-      {
-        "text": "Worms bore into the hull",
-        "effects": [
-          {
-            "type": "hull_damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "Something huge rises beside the boat",
-        "effects": [
-          {
-            "type": "encounter"
-          }
-        ]
-      },
-      {
-        "text": "Dead calm",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d6"
-          }
-        ]
-      },
-      {
-        "text": "Hidden rocks scrape the keel",
-        "effects": [
-          {
-            "type": "check_or",
-            "check": "athletics_roll",
-            "dm_may_change": true,
-            "then": [
-              {
-                "type": "hull_damage",
-                "dice": "Td6"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "text": "The crew mutter about ill omens",
-        "effects": []
-      },
-      {
-        "text": "A sailor picks a fight",
-        "effects": []
-      },
-      {
-        "text": "A spar breaks; repairs take days",
-        "effects": [
-          {
-            "type": "no_move",
-            "days": "1d4"
-          }
-        ]
-      },
-      {
-        "text": "A ship flying no colours closes in",
-        "effects": [
-          {
-            "type": "encounter"
-          }
-        ]
-      },
-      {
-        "text": "A storm batters the hull",
-        "effects": [
-          {
-            "type": "hull_damage",
-            "dice": "Td6"
-          }
-        ]
-      }
+      {"text": "Bilge water ruins a share of the cargo", "effects": [{"type": "ship_cargo", "percent": -5}]},
+      {"text": "Sails on the horizon close in on you", "effects": [{"type": "encounter"}]},
+      {"text": "A hidden reef: quick work at the lines may save the hull", "effects": [{"type": "check_or", "check": "athletics_roll", "dm_may_change": true, "then": [{"type": "hull_damage", "dice": "Td6"}]}]},
+      {"text": "Something large surfaces beside the boat", "effects": [{"type": "encounter"}]},
+      {"text": "Dead calm: not a breath of wind for days", "effects": [{"type": "no_move", "days": "1d6"}]},
+      {"text": "A strong current pushes you off course", "effects": [{"type": "random_move", "moves": "1"}]},
+      {"text": "The drinking water has gone brackish", "effects": [{"type": "damage", "dice": "1d4", "cause": "thirst"}]},
+      {"text": "Dolphins race alongside the boat", "effects": []},
+      {"text": "A squall batters the hull", "effects": [{"type": "hull_damage", "dice": "Td6"}]},
+      {"text": "Fair winds and blue skies", "effects": []},
+      {"text": "Thick fog; you drop anchor and wait for it to clear", "effects": [{"type": "no_move", "days": "1d4"}]},
+      {"text": "A drifting wreck rams the hull in the night", "effects": [{"type": "hull_damage", "dice": "Td6"}]}
     ],
     "swamp": [
-      {
-        "text": "Rot gets into the food",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "2d6"
-          }
-        ]
-      },
-      {
-        "text": "Something bursts from the mire",
-        "effects": [
-          {
-            "type": "encounter",
-            "ambush": true
-          }
-        ]
-      },
-      {
-        "text": "Foul water turns your stomach",
-        "effects": [
-          {
-            "type": "save_or",
-            "then": [
-              {
-                "type": "no_move",
-                "days": "1d4"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "text": "A bog swallows your mount",
-        "effects": [
-          {
-            "type": "lose_mount"
-          }
-        ]
-      },
-      {
-        "text": "A floating mat of reeds drifts you astray",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1"
-          }
-        ]
-      },
-      {
-        "text": "Every channel looks alike",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1"
-          }
-        ]
-      },
-      {
-        "text": "Mildew spoils the rations",
-        "effects": [
-          {
-            "type": "lose_food",
-            "dice": "1d6"
-          }
-        ]
-      },
-      {
-        "text": "Damp ruins some gear",
-        "effects": [
-          {
-            "type": "lose_item"
-          }
-        ]
-      },
-      {
-        "text": "A rotten trunk falls across you",
-        "effects": [
-          {
-            "type": "damage",
-            "dice": "Td6"
-          }
-        ]
-      },
-      {
-        "text": "Marsh fever",
-        "effects": [
-          {
-            "type": "save_or",
-            "then": [
-              {
-                "type": "no_move",
-                "days": "1d6"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "text": "Spores from a strange fungus",
-        "effects": [
-          {
-            "type": "save_or",
-            "then": [
-              {
-                "type": "status",
-                "effect": "sick",
-                "days": "1d4"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "text": "Twisting waterways",
-        "effects": [
-          {
-            "type": "random_move",
-            "moves": "1d4"
-          }
-        ]
-      }
+      {"text": "The channels all look alike and you take the wrong one", "effects": [{"type": "random_move", "moves": "1"}]},
+      {"text": "Sucking mud drags at your legs: struggle free or lose days", "effects": [{"type": "save_or", "then": [{"type": "no_move", "days": "1d6"}]}]},
+      {"text": "Something in the black water bites deep", "effects": [{"type": "damage", "dice": "Td6"}]},
+      {"text": "The damp rots a share of the food", "effects": [{"type": "lose_food", "dice": "1d6"}]},
+      {"text": "Shapes rise from the reeds", "effects": [{"type": "encounter", "ambush": true}]},
+      {"text": "Something sinks into the bog and is gone", "effects": [{"type": "lose_item"}]},
+      {"text": "Swarms of biting insects: resist or fall sick", "effects": [{"type": "save_or", "then": [{"type": "status", "effect": "sick", "days": "1d4"}]}]},
+      {"text": "Will-o'-wisps lure you off the path", "effects": [{"type": "random_move", "moves": "1"}]},
+      {"text": "Your mount sinks into quicksand", "effects": [{"type": "lose_mount"}]},
+      {"text": "The water rises in the night and the dry ground you knew is gone", "effects": [{"type": "random_move", "moves": "1d4"}]},
+      {"text": "A marsh fever: shake it off or lie shivering for days", "effects": [{"type": "save_or", "then": [{"type": "no_move", "days": "1d4"}]}]},
+      {"text": "Leeches and mould ruin most of the food", "effects": [{"type": "lose_food", "dice": "2d6"}]}
     ]
   }
 }

@@ -1,0 +1,22 @@
+[
+  { "key": "hits_hard", "name": "Hits hard", "text": "Its damage die is one size bigger (d6 → d8 …).", "mechanic": { "type": "damage_step" } },
+  { "key": "many_attacks", "name": "Many attacks", "text": "One more attack each round for every 4 HD (rounded up).", "mechanic": { "type": "extra_attacks", "per_hd": 4 } },
+  { "key": "venom", "name": "Venom", "text": "Its first hit in a fight: save or die.", "mechanic": { "type": "poison_first_hit" } },
+  { "key": "spell_like", "name": "Spell-like power", "text": "Knows one random Magic-User spell, usable once a fight.", "mechanic": { "type": "spell", "class": "Magic User" } },
+  { "key": "dies_hard", "name": "Dies hard", "text": "The first time it drops to 0 HD it gets back up with 1.", "mechanic": { "type": "dies_hard" } },
+  { "key": "spell_proof", "name": "Spell-proof", "text": "Rerolls a failed save against magic.", "mechanic": { "type": "reroll_magic_saves" } },
+  { "key": "disguised", "name": "Disguised", "text": "Passes for a person or something harmless: a perception check, or it ambushes you.", "mechanic": { "type": "ambush_perception" } },
+  { "key": "unseen", "name": "Unseen", "text": "Turns invisible or hides perfectly: a perception check, or it ambushes you.", "mechanic": { "type": "ambush_perception" } },
+  { "key": "plague_bearer", "name": "Plague bearer", "text": "Whoever it touches or hits: save, or die of disease in 3d6 days.", "mechanic": { "type": "disease", "days": "3d6" } },
+  { "key": "deathless", "name": "Deathless", "text": "Undead: morale 12, needs no food, air or sleep.", "mechanic": { "type": "morale", "value": 12 } },
+  { "key": "infernal_gift", "name": "Infernal gift", "text": "Knows one random Cleric spell granted by dark masters.", "mechanic": { "type": "spell", "class": "Cleric" } },
+  { "key": "wrecker", "name": "Wrecker", "text": "Once a fight: save, or your weapon or armor is ruined.", "mechanic": { "type": "ruin_gear" } },
+  { "key": "festering", "name": "Festering wounds", "text": "Each hit also does 1d6 damage the next round.", "mechanic": { "type": "lingering", "damage": "1d6" } },
+  { "key": "armored", "name": "Armored", "text": "+2 AC.", "mechanic": { "type": "ac", "amount": 2 } },
+  { "key": "thick_skinned", "name": "Thick-skinned", "text": "Fray Die rolls against it are −2.", "mechanic": { "type": "fray_penalty", "amount": 2 } },
+  { "key": "berserk", "name": "Berserk", "text": "+1 to hit for every HD it has lost.", "mechanic": { "type": "frenzy" } },
+  { "key": "encrusted", "name": "Encrusted", "text": "Studded with valuables worth T × 10 000 cp.", "mechanic": { "type": "gilded", "value_cp": "T*10000" } },
+  { "key": "blinking", "name": "Blinking", "text": "Once a round it can teleport up to twice its move.", "mechanic": { "type": "teleport" } },
+  { "key": "warded", "name": "Warded", "text": "Only magic weapons and the Fray Die can hurt it.", "mechanic": { "type": "warded" } },
+  { "key": "mind_thrall", "name": "Mind thrall", "text": "As its action: a mental save (WIS or INT, fixed for this monster), or you lose your next turn.", "mechanic": { "type": "enslave" } }
+]
