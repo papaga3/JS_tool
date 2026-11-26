@@ -698,20 +698,14 @@ This is **identical to BFRPG's table**, so the toggle currently changes nothing 
 
 ## Long-term: other game systems (e.g. Vampire: The Masquerade 5e)
 
-- **If this project succeeds, the user wants to support more complex systems, such as VtM V5** (user note,
-  2026-11-13). The user owns many VtM V5 sourcebooks. **Not started; don't build it now.**
-- VtM V5 is fundamentally different: d10 dice pools (Attribute + Skill), successes at 6+, criticals on pairs
-  of 10s, Hunger dice (messy criticals, bestial failures), Willpower rerolls, superficial/aggravated damage
-  tracks, Disciplines and Blood Potency. Little of the BFRPG/SH rules code will carry over.
+- **VtM V5 has its own design file: [VTM_DESIGN_NOTES.md](VTM_DESIGN_NOTES.md)** (user, 2026-11-16): its goal,
+  how it differs from BFRPG/SH, and the World of Darkness Unbound licence rules. Not started; don't build it now.
 - **Cheap habits now that keep that door open** (no speculative abstraction layers):
   - Keep rules pure and data-driven (`src/rules/`, JSON behind `ItemSource`/`SaveStore`).
   - Keep dice generic (`src/rules/dice.ts`, injectable RNG) and let every roll produce an auditable log.
   - Keep "virtual GM" tools swappable (see above).
   - Don't spread BFRPG-specific assumptions into the storage, data-loading or UI shell code.
   - Version saves (`SHEET_SAVE_VERSION`) so a future system field can be added.
-- VtM is copyrighted (Paradox / World of Darkness). Its fan-content policy (the "Dark Pack" program) has
-  conditions; **check the current terms before shipping anything VtM**. As with SH and Mythic: mechanics
-  only, no pasted book text, and ask the user for book details.
 
 ## The user owns the physical Scarlet Heroes book (and Mythic)
 

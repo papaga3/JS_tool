@@ -32,7 +32,8 @@ namespaces**: use unions / `as const`), ESLint, **yarn** (`yarn dev | build | li
   `tsc -b` checks to a subagent on `haiku` or `sonnet` (Agent tool, `model` override) that reports pass/fail
   and the failing output only. Debugging a failure, or writing tests, stays with the main agent.
 - **Licensing.** SH, Mythic, UNE and VtM are copyrighted: implement mechanics only, **never paste their tables,
-  wording or prose**. Write original entries or let the user enter them. BFRPG is CC BY-SA 4.0 (attribute,
+  wording or prose**. VtM work follows the **World of Darkness Unbound** licence (itch.io only). **VtM has its own
+  design file: [docs/VTM_DESIGN_NOTES.md](docs/VTM_DESIGN_NOTES.md)** (goal, licence rules, every VtM decision). Write original entries or let the user enter them. BFRPG is CC BY-SA 4.0 (attribute,
   share-alike derived data). **Wizardawn spawn data / terrain codes are OGL 1.0a**: kept in their own files
   (`monsters/spawn/`, `terrain/` codes); any new Open Game Content must be added to `public/licenses/OGL-1.0a.txt`. `game asset/` is copyrighted: never commit, copy to `public/`, or import.
   `public/assets/` packs: all 5 current ones are `approved` (user, 2026-11-16); a new pack starts `temp` until the user approves it (`public/assets/packs.json`,
